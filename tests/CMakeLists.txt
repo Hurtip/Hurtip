@@ -310,8 +310,11 @@ add_hurtip_success_test(
 add_hurtip_success_test(
     string_tonumber_scientific
     tests/import/string_tonumber_scientific_test.hurtip
-    "1000
+    "true
+true
+true
 1000
+3848192000000
 1.0000000000000001e-250
 -0.00025000000000000001"
 )
