@@ -1,136 +1,330 @@
-# Testes
+# Sistema de módulos e bibliotecas
 
-A Hurtip possui uma estrutura de testes organizada por responsabilidade, separando testes unitários e programas de integração.
+A Hurtip possui mecanismos separados para carregar arquivos da própria linguagem
+e importar bibliotecas nativas.
 
-## Organização
+Essa separação utiliza duas instruções: `load` e `import`.
+
+## 1. Load — arquivos Hurtip
+
+A instrução `load` carrega outros arquivos `.hurtip`:
+
+```hurtip
+load "modules/greeting.hurtip"
+
+view("O módulo foi carregado com sucesso!")
+```
+
+O alias `as` permite associar um nome ao módulo:
+
+```hurtip
+load "modules/math.hurtip" as math
+
+view(math.sum(10, 20))
+```
+
+### Utilização de bibliotecas escritas em Hurtip
+
+O mecanismo `load` também permite utilizar bibliotecas desenvolvidas na própria
+linguagem, desde que estejam disponíveis como arquivos `.hurtip`.
+
+Isso permite que funcionalidades adicionais sejam implementadas e reutilizadas
+sem necessariamente modificar o interpretador em C++.
+
+Exemplo:
+
+```hurtip
+load "libraries/Objetos.hurtip" as obj
+
+create person = obj.objectCreate(["name", "age"], ["João", 24])
+```
+
+## Ambientes persistentes
+
+Cada módulo carregado possui um ambiente persistente associado ao seu caminho de
+identificação.
+
+Variáveis declaradas durante a execução do módulo continuam disponíveis nas
+chamadas posteriores de suas funções.
+
+As funções pertencentes a um módulo utilizam o ambiente correspondente como
+ambiente ancestral. Cada chamada cria seu próprio ambiente local para parâmetros
+e variáveis da função.
+
+Essa estrutura separa o estado de diferentes módulos, mantendo a possibilidade
+de acessar valores do ambiente global por meio da relação entre os ambientes.
+
+Exemplo conceitual:
+
+```hurtip
+load "modules/counter.hurtip" as counter
+
+view(counter.increment())
+view(counter.increment())
+view(counter.value())
+```
+
+O estado mantido pelo módulo pode ser reutilizado entre chamadas.
+
+## Aliases e namespaces
+
+Os módulos podem receber aliases utilizando `as`:
+
+```hurtip
+load "modules/math.hurtip" as mathematics
+
+view(mathematics.sum(10, 20))
+```
+
+O namespace permite acessar funções do módulo sem misturar seus nomes
+diretamente com as funções globais.
+
+O interpretador também controla conflitos entre aliases de módulos e bibliotecas
+nativas.
+
+## Resolução de caminhos
+
+Os caminhos informados em `load` podem ser relativos ao arquivo que contém a
+instrução:
+
+```hurtip
+load "modules/math.hurtip"
+```
+
+Os caminhos são normalizados e, quando possível, canonicalizados para
+identificar módulos de maneira consistente.
+
+## Reutilização de módulos
+
+O interpretador mantém um registro dos módulos carregados.
+
+Quando um módulo já carregado é solicitado novamente, sua estrutura registrada
+pode ser reutilizada, evitando uma nova execução do arquivo.
+
+Um alias adicional pode ser associado ao módulo já registrado.
+
+## Dependências entre módulos
+
+Um módulo pode carregar outros módulos, permitindo organizar dependências em
+diferentes níveis.
+
+Exemplo de organização:
 
 ```text
-tests/
-├── CMakeLists.txt
-├── run_test.cmake
-├── arrays/
-├── environment/
-├── functions/
-├── import/
-├── lexer/
-├── modules/
-├── parser/
-└── scopes/
+modules/
+├── services/
+│   └── math_service.hurtip
+├── helpers/
+│   └── calculator.hurtip
+└── application.hurtip
 ```
 
-## Áreas cobertas
+O interpretador detecta dependências circulares para evitar ciclos de
+carregamento indefinidos.
 
-A suíte contempla verificações para:
+## Recuperação após falhas
 
-- Declaração e atualização de variáveis.
-- Escopos locais e globais.
-- Isolamento de variáveis em blocos.
-- Comportamento de `if` e `else`.
-- Loops, `break` e `continue`.
-- Inicialização, condição e incremento de loops `for`.
-- Incrementos de variáveis com o operador `++`.
-- Funções, parâmetros e recursividade.
-- Sistema de módulos.
-- Isolamento de ambientes entre módulos.
-- Persistência de estado dos módulos.
-- Reutilização de módulos com aliases.
-- Dependências aninhadas e circulares.
-- Falhas durante o carregamento de módulos.
-- Recuperação do interpretador após erros.
-- Importação de bibliotecas nativas.
-- Aliases de bibliotecas.
-- Bibliotecas e funções inexistentes.
-- Argumentos e tipos inválidos.
-- Erros léxicos e sintáticos.
-- Criação, acesso e atribuição em arrays.
-- Arrays com diferentes tipos e arrays aninhados.
-- Índices inválidos e fora dos limites.
+Quando uma operação de carregamento falha, o interpretador restaura o contexto
+anterior.
 
-## Testes unitários
+Isso inclui informações como:
 
-O Lexer possui 13 verificações unitárias, cobrindo palavras reservadas, identificadores, valores, operadores, delimitadores, comentários, posições dos tokens e erros léxicos.
+- Caminho do arquivo atualmente executado.
+- Namespace atual.
+- Ambiente de execução anterior.
+- Estado de carregamento do módulo.
 
-O Parser possui 40 verificações unitárias, cobrindo declarações, expressões, precedência, funções, estruturas de controle, sintaxe inválida e validação da entrada de tokens.
+Quando a inicialização falha, registros temporários são limpos para evitar que
+um módulo parcialmente carregado permaneça registrado como válido.
 
-Essas verificações são executadas pelos respectivos executáveis de testes unitários, não necessariamente como casos independentes do CTest.
+## Recursos de load
 
-## Testes de arrays
+- Carregamento de arquivos `.hurtip`.
+- Aliases com `as`.
+- Registro de funções por namespace.
+- Chamadas de funções utilizando namespace.
+- Resolução de caminhos relativos.
+- Normalização e canonicalização de caminhos.
+- Reutilização de módulos carregados.
+- Ambientes persistentes por módulo.
+- Separação dos ambientes de diferentes módulos.
+- Preservação do estado entre chamadas.
+- Resolução de dependências aninhadas.
+- Detecção de dependências circulares.
+- Verificação de conflitos entre aliases.
+- Restauração do contexto após falhas.
+- Limpeza de registros temporários em carregamentos malsucedidos.
 
-A suíte inclui testes específicos para:
+## 2. Import — bibliotecas nativas
 
-| Teste | Validação |
-|---|---|
-| `array_creation` | Criação de arrays |
-| `array_mixed` | Elementos de diferentes tipos |
-| `array_nested` | Arrays aninhados |
-| `array_assignment` | Modificação de elementos |
-| `array_length` | Propriedade `length` |
-| `array_negative_index` | Índice negativo |
-| `array_fractional_index` | Índice fracionário |
-| `array_out_of_range` | Índice fora dos limites |
-| `array_invalid_object` | Acesso a objeto que não é array |
+A instrução `import` incorpora bibliotecas nativas registradas no interpretador.
 
-## Testes de módulos
+Diferentemente de `load`, que carrega arquivos `.hurtip`, o `import` utiliza
+funções implementadas em C++.
 
-A suíte de módulos cobre:
+Exemplo:
 
-| Área | Validação |
-|---|---|
-| Isolamento | Separação dos ambientes dos módulos |
-| Estado | Persistência de variáveis entre chamadas |
-| Aliases | Associação e reutilização de aliases |
-| Dependências aninhadas | Carregamento de dependências |
-| Dependências circulares | Identificação de ciclos |
-| Dependências ausentes | Tratamento de arquivos inexistentes |
-| Falhas de execução | Erros durante a inicialização |
-| Recuperação | Restauração do estado após falhas |
+```hurtip
+import "math"
 
-## Integração com CTest
+create result = math.sum(10, 20)
 
-O projeto integra os testes ao CMake:
-
-```cmake
-include(CTest)
-
-if(BUILD_TESTING)
-    add_subdirectory(tests)
-endif()
+view(result)
 ```
 
-O arquivo `tests/CMakeLists.txt` cadastra os testes de integração e os executáveis unitários.
+Também é possível utilizar aliases:
 
-## Executar os testes
+```hurtip
+import "math" as mathematics
 
-Compile o projeto:
+create result = mathematics.sum(10, 20)
 
-```bash
-cmake -S . -B build
-cmake --build build
+view(result)
 ```
 
-Execute toda a suíte:
+## Biblioteca math
 
-```bash
-ctest --test-dir build --output-on-failure
+A primeira biblioteca nativa implementada é `math`.
+
+| Função           | Descrição                   | Exemplo            |
+| ---------------- | --------------------------- | ------------------ |
+| `math.sum(a, b)` | Soma dois valores numéricos | `math.sum(10, 20)` |
+
+A função valida a quantidade e os tipos dos argumentos recebidos.
+
+## Biblioteca string
+
+A biblioteca nativa `string` disponibiliza operações para manipulação, consulta,
+busca e conversão de strings.
+
+| Função                            | Descrição                                                                      | Exemplo                              |
+| --------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------ |
+| `string.length(str)`              | Retorna o comprimento da string                                                | `string.length("Hurtip")`            |
+| `string.charAt(str, index)`       | Retorna o caractere na posição indicada                                        | `string.charAt("Hurtip", 0)`         |
+| `string.slice(str, start, end)`   | Extrai uma parte da string utilizando índice final exclusivo                   | `string.slice("Hurtip", 0, 2)`       |
+| `string.reverse(str)`             | Inverte a string                                                               | `string.reverse("Hurtip")`           |
+| `string.includes(str, search)`    | Verifica se a string contém determinado conteúdo                               | `string.includes("Hurtip", "tip")`   |
+| `string.startsWith(str, prefix)`  | Verifica se a string começa com determinado prefixo                            | `string.startsWith("Hurtip", "Hur")` |
+| `string.indexOf(str, search)`     | Retorna a posição da primeira ocorrência                                       | `string.indexOf("Hurtip", "ti")`     |
+| `string.lastIndexOf(str, search)` | Retorna a posição da última ocorrência                                         | `string.lastIndexOf("banana", "a")`  |
+| `string.isNumeric(str)`           | Verifica se a string representa um número válido, incluindo notação científica | `string.isNumeric("3.848192e+12")`   |
+| `string.toNumber(str)`            | Converte uma string numérica em número, incluindo notação científica           | `string.toNumber("1e-250")`          |
+
+As funções realizam validações dos argumentos recebidos, incluindo tipos,
+quantidade de argumentos, índices e intervalos.
+
+A conversão numérica aceita números inteiros, decimais e em notação científica,
+utilizando `e` ou `E`, com expoentes positivos e negativos.
+
+Exemplos:
+
+```hurtip
+import "string"
+
+view(string.isNumeric("1e3"))
+view(string.isNumeric("3.848192e+12"))
+view(string.toNumber("1e-250"))
+view(string.toNumber("-2.5e-4"))
 ```
 
-Execute testes de arrays:
+As operações atuais trabalham com bytes. Caracteres UTF-8 multibyte podem ocupar
+mais de uma posição, e o comportamento Unicode deverá ser definido em uma
+especificação futura da linguagem.
 
-```bash
-ctest --test-dir build -R array --output-on-failure
+## Parser numérico compartilhado
+
+A Hurtip possui uma implementação compartilhada para validação e conversão de
+valores numéricos.
+
+O parser é utilizado pela biblioteca `string` e pelo interpretador,
+centralizando a lógica de reconhecimento e conversão de números.
+
+Arquivos envolvidos:
+
+- `include/hurtip/numeric.hpp`
+- `src/numeric.cpp`
+
+A implementação disponibiliza:
+
+| Função            | Descrição                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| `isValidNumber()` | Verifica se uma string possui uma estrutura numérica válida |
+| `parseNumber()`   | Converte uma string numérica para `double`                  |
+
+A conversão utiliza `std::from_chars` com `std::chars_format::general`.
+
+O parser também trata sinais positivos, entradas inválidas e valores fora do
+intervalo representável.
+
+## Notação científica nos literais numéricos
+
+Além das conversões realizadas pela biblioteca `string`, a própria linguagem
+Hurtip reconhece números escritos em notação científica.
+
+O Lexer identifica expoentes utilizando `e` ou `E`, com sinais positivos ou
+negativos.
+
+Exemplos:
+
+```hurtip
+view(1e+1)
+view(1E-2)
+view(1e-250)
+view(3.848192e+12)
+view(1e3)
+view(2.5E+4)
+view(1.25e-3)
 ```
 
-Execute testes de módulos:
+O reconhecimento e a conversão desses literais utilizam o parser numérico
+compartilhado.
 
-```bash
-ctest --test-dir build -R module --output-on-failure
-```
+Expoentes incompletos ou malformados são rejeitados durante a análise léxica.
 
-Execute os testes unitários individualmente:
+## Registro de bibliotecas
 
-```bash
-./build/tests/lexer_tests
-./build/tests/parser_tests
-```
+As bibliotecas nativas são registradas no interpretador por meio de uma
+interface interna.
 
-Os comandos acima pressupõem que os executáveis estejam sendo gerados nesses caminhos pela configuração atual do CMake.
+O registro centralizado é realizado por `registerStandardLibraries()`, mantendo
+a inicialização das bibliotecas separada do ponto de entrada da aplicação.
+
+Atualmente, o registro contempla as bibliotecas `math` e `string`.
+
+## Diferença entre load e import
+
+| Instrução | Finalidade                               | Origem                |
+| --------- | ---------------------------------------- | --------------------- |
+| `load`    | Carregar módulos e arquivos do projeto   | Arquivos `.hurtip`    |
+| `import`  | Importar bibliotecas nativas registradas | Implementações em C++ |
+
+## Estado atual
+
+| Recurso                                                        | Estado           |
+| -------------------------------------------------------------- | ---------------- |
+| `load` de arquivos `.hurtip`                                   | Implementado     |
+| Alias de módulos com `as`                                      | Implementado     |
+| Namespace de módulos                                           | Implementado     |
+| Resolução de caminhos relativos                                | Implementada     |
+| Normalização de caminhos                                       | Implementada     |
+| Reutilização de módulos carregados                             | Implementada     |
+| Ambientes persistentes por módulo                              | Implementados    |
+| Preservação de estado entre chamadas                           | Implementada     |
+| Dependências aninhadas                                         | Implementadas    |
+| Detecção de dependências circulares                            | Implementada     |
+| Recuperação após falhas                                        | Implementada     |
+| `import` de bibliotecas nativas                                | Implementado     |
+| Importação com alias                                           | Implementada     |
+| Registro de funções nativas                                    | Implementado     |
+| Registro centralizado de bibliotecas                           | Implementado     |
+| Biblioteca nativa `math`                                       | Implementada     |
+| Função `math.sum()`                                            | Implementada     |
+| Biblioteca nativa `string`                                     | Implementada     |
+| Métodos de manipulação e consulta de strings                   | Implementados    |
+| Validação numérica com `string.isNumeric()`                    | Implementada     |
+| Conversão numérica com `string.toNumber()`                     | Implementada     |
+| Parser numérico compartilhado                                  | Implementado     |
+| Reconhecimento de notação científica pelo Lexer                | Implementado     |
+| Conversão de literais em notação científica pelo interpretador | Implementada     |
+| Carregamento dinâmico de bibliotecas                           | Não implementado |
+| API pública para bibliotecas de terceiros                      | Não implementada |

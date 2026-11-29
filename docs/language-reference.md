@@ -12,7 +12,8 @@ create age = 24
 create is_active = true
 ```
 
-As variáveis podem armazenar valores e ser utilizadas em expressões, operações, funções e decisões.
+As variáveis podem armazenar valores e ser utilizadas em expressões, operações,
+funções e decisões.
 
 ## Atribuição
 
@@ -46,16 +47,19 @@ Atualmente, `view()` aceita múltiplos argumentos.
 
 ## Tipos suportados
 
-| Tipo | Exemplo | Representação interna |
-|---|---|---|
-| Texto | `"Hurtip"` | `std::string` |
-| Número | `24` ou `1.5` | `double` |
-| Booleano | `true` | `bool` |
-| Array | `[10, 20, 30]` | `std::shared_ptr<ArrayValue>` |
+| Tipo     | Exemplo               | Representação interna         |
+| -------- | --------------------- | ----------------------------- |
+| Texto    | `"Hurtip"`            | `std::string`                 |
+| Número   | `24`, `1.5` ou `1e+3` | `double`                      |
+| Booleano | `true`                | `bool`                        |
+| Array    | `[10, 20, 30]`        | `std::shared_ptr<ArrayValue>` |
 
-Os valores são armazenados utilizando `std::variant`. Os arrays utilizam uma estrutura própria chamada `ArrayValue`, que armazena uma coleção de valores `RuntimeValue`.
+Os valores são armazenados utilizando `std::variant`. Os arrays utilizam uma
+estrutura própria chamada `ArrayValue`, que armazena uma coleção de valores
+`RuntimeValue`.
 
-O runtime utiliza `double` para representar números. O Lexer reconhece números inteiros e decimais.
+O runtime utiliza `double` para representar números. O Lexer reconhece números
+inteiros, decimais e valores escritos em notação científica.
 
 ## Comentários
 
@@ -73,12 +77,12 @@ Os comentários são ignorados durante a execução.
 
 ## Operadores aritméticos
 
-| Operador | Operação |
-|---|---|
-| `+` | Adição |
-| `-` | Subtração |
-| `*` | Multiplicação |
-| `/` | Divisão |
+| Operador | Operação      |
+| -------- | ------------- |
+| `+`      | Adição        |
+| `-`      | Subtração     |
+| `*`      | Multiplicação |
+| `/`      | Divisão       |
 
 Exemplo:
 
@@ -94,7 +98,8 @@ view(multiplication)
 view(division)
 ```
 
-A precedência matemática é respeitada. Parênteses podem ser utilizados para agrupar expressões.
+A precedência matemática é respeitada. Parênteses podem ser utilizados para
+agrupar expressões.
 
 ```hurtip
 create result = 10 + 5 * 2
@@ -107,6 +112,34 @@ A Hurtip também possui operadores unários positivos e negativos:
 create negative = -10
 create positive = +10
 ```
+
+### Notação científica
+
+A Hurtip permite representar valores numéricos utilizando notação científica.
+
+A letra `e` ou `E` indica o expoente de base 10. O expoente pode ser positivo ou
+negativo.
+
+```hurtip
+view(1e+1)
+view(1E-2)
+view(1e-250)
+view(3.848192e+12)
+```
+
+Também são aceitos expoentes sem sinal explícito:
+
+```hurtip
+view(1e3)
+view(2.5E4)
+```
+
+A notação científica é reconhecida diretamente pelo Lexer. Durante a
+interpretação, os valores são convertidos para `double` utilizando o parser
+numérico compartilhado da Hurtip.
+
+Expoentes com formato inválido são rejeitados. Valores fora do intervalo
+representável pelo tipo numérico geram erros de conversão.
 
 ### Operador de incremento
 
@@ -122,24 +155,24 @@ Resultado: `1`
 
 ## Operadores de comparação
 
-| Operador | Significado |
-|---|---|
-| `==` | Igual |
-| `!=` | Diferente |
-| `>` | Maior que |
-| `<` | Menor que |
-| `>=` | Maior ou igual |
-| `<=` | Menor ou igual |
+| Operador | Significado    |
+| -------- | -------------- |
+| `==`     | Igual          |
+| `!=`     | Diferente      |
+| `>`      | Maior que      |
+| `<`      | Menor que      |
+| `>=`     | Maior ou igual |
+| `<=`     | Menor ou igual |
 
 As comparações produzem valores booleanos.
 
 ## Operadores lógicos
 
-| Operador | Significado |
-|---|---|
-| `and` | E lógico |
-| `or` | OU lógico |
-| `not` | Negação lógica |
+| Operador | Significado    |
+| -------- | -------------- |
+| `and`    | E lógico       |
+| `or`     | OU lógico      |
+| `not`    | Negação lógica |
 
 Exemplo:
 
@@ -149,11 +182,14 @@ view(true or false)
 view(not true)
 ```
 
-O interpretador respeita a precedência lógica e permite agrupamento com parênteses.
+O interpretador respeita a precedência lógica e permite agrupamento com
+parênteses.
 
 ### Avaliação de curto-circuito
 
-Os operadores `and` e `or` utilizam avaliação de curto-circuito. A segunda parte de uma expressão pode não ser avaliada quando o resultado já pode ser determinado pela primeira parte.
+Os operadores `and` e `or` utilizam avaliação de curto-circuito. A segunda parte
+de uma expressão pode não ser avaliada quando o resultado já pode ser
+determinado pela primeira parte.
 
 ```hurtip
 view(false and missing == 1)
@@ -204,7 +240,8 @@ while (counter < 5) {
 
 ### Loop `for`
 
-O `for` permite executar repetições com inicialização, condição e incremento definidos em seu cabeçalho.
+O `for` permite executar repetições com inicialização, condição e incremento
+definidos em seu cabeçalho.
 
 ```hurtip
 for (create i = 0; i < 5; i++) {
@@ -271,7 +308,8 @@ Resultado:
 
 ## Escopos
 
-A Hurtip utiliza ambientes para armazenar variáveis e controlar sua visibilidade.
+A Hurtip utiliza ambientes para armazenar variáveis e controlar sua
+visibilidade.
 
 Atualmente, o sistema oferece:
 
@@ -306,7 +344,9 @@ Resultado:
 
 ### Limitações atuais
 
-Closures e captura de ambientes léxicos ainda não foram implementados. O sistema de escopos das funções também não oferece todos os recursos de um modelo lexical completo.
+Closures e captura de ambientes léxicos ainda não foram implementados. O sistema
+de escopos das funções também não oferece todos os recursos de um modelo lexical
+completo.
 
 ## Recursos ainda não implementados
 
@@ -314,4 +354,5 @@ Closures e captura de ambientes léxicos ainda não foram implementados. O siste
 - Captura completa de ambientes léxicos.
 - Métodos avançados para arrays.
 
-Consulte [Arrays](arrays.md) para os recursos específicos de coleções e [Sistema de módulos](modules.md) para carregamento de arquivos e bibliotecas.
+Consulte [Arrays](arrays.md) para os recursos específicos de coleções e
+[Sistema de módulos](modules.md) para carregamento de arquivos e bibliotecas.

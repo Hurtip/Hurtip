@@ -1,12 +1,15 @@
 # Sistema de diagnóstico
 
-A Hurtip possui mecanismos de identificação e apresentação de erros em diferentes etapas do processamento e da execução de um programa.
+A Hurtip possui mecanismos de identificação e apresentação de erros em
+diferentes etapas do processamento e da execução de um programa.
 
-O objetivo é ajudar a identificar problemas no código e indicar, quando possível, a localização em que ocorreram.
+O objetivo é ajudar a identificar problemas no código e indicar, quando
+possível, a localização em que ocorreram.
 
 ## 1. Localização dos erros
 
-Os tokens produzidos pelo Lexer armazenam informações sobre sua posição no código-fonte:
+Os tokens produzidos pelo Lexer armazenam informações sobre sua posição no
+código-fonte:
 
 - `line`: linha em que o token começa.
 - `column`: coluna em que o token começa.
@@ -90,7 +93,25 @@ Os testes do Parser contemplam situações como:
 - Expressões incompletas.
 - Sequências inválidas de operadores.
 
-O Lexer também possui testes para situações como caracteres inválidos e strings não terminadas.
+O Lexer também possui testes para situações como caracteres inválidos e strings
+não terminadas.
+
+### Erros em notação científica
+
+O Lexer valida a estrutura dos números escritos em notação científica.
+
+Expoentes sem dígitos ou com formato inválido são rejeitados durante a análise
+léxica.
+
+Exemplos:
+
+```hurtip
+view(1e)
+view(1e+)
+view(1e-)
+```
+
+Essas representações não possuem um expoente válido.
 
 ## 4. Erros de bibliotecas nativas
 
@@ -100,6 +121,16 @@ O sistema de importação de bibliotecas nativas possui tratamento para:
 - Funções não registradas.
 - Quantidade inválida de argumentos.
 - Tipos inválidos de argumentos.
+
+A biblioteca `string` também utiliza o parser numérico compartilhado para
+validar e converter representações numéricas.
+
+Entre as situações tratadas estão:
+
+- Representações numéricas inválidas.
+- Expoentes malformados.
+- Valores fora do intervalo representável por `double`.
+- Tentativas de conversão de valores que não seguem a sintaxe numérica aceita.
 
 ## 5. Erros de módulos
 
@@ -111,7 +142,8 @@ O carregamento de módulos contempla tratamento para:
 - Dependências circulares.
 - Falhas durante a execução de um módulo.
 
-Quando o carregamento falha, o interpretador possui mecanismos para restaurar o contexto anterior e limpar registros temporários do módulo malsucedido.
+Quando o carregamento falha, o interpretador possui mecanismos para restaurar o
+contexto anterior e limpar registros temporários do módulo malsucedido.
 
 ## 6. Erros de arrays
 
@@ -133,11 +165,17 @@ Os testes relacionados a diagnósticos estão distribuídos entre:
 - Testes de importação de bibliotecas nativas.
 - Testes de falhas no carregamento de módulos.
 - Testes de validação de arrays.
+- Testes de literais numéricos em notação científica.
+- Testes de validação e conversão de valores numéricos.
 
-Consulte [Testes](testing.md) para conhecer a organização da suíte e os comandos de execução.
+Consulte [Testes](testing.md) para conhecer a organização da suíte e os comandos
+de execução.
 
 ## 8. Limitações
 
-A cobertura dos diagnósticos ainda está em evolução. A existência de mensagens de erro para determinadas situações não significa que todos os erros possíveis sejam identificados com localização precisa.
+A cobertura dos diagnósticos ainda está em evolução. A existência de mensagens
+de erro para determinadas situações não significa que todos os erros possíveis
+sejam identificados com localização precisa.
 
-Novos diagnósticos podem ser adicionados conforme o Lexer, o Parser e o Interpreter evoluírem.
+Novos diagnósticos podem ser adicionados conforme o Lexer, o Parser e o
+Interpreter evoluírem.

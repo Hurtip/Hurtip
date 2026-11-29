@@ -1,0 +1,15 @@
+view(100)
+view(2.5)
+
+view(1e+3)
+view(1e-2)
+view(1E-2)
+view(3.848192e+12)
+
+create integer = 42
+create decimal = 3.14
+create scientific = 1.25e-3
+
+view(integer)
+view(decimal)
+view(scientific)
