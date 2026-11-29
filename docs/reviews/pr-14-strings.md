@@ -1,5 +1,7 @@
 # Revisão do Pull Request #14 — Biblioteca String
 
+**Última atualização:** 29/11/2026
+
 ## Colaboradores
 
 - Implementação: João
@@ -34,7 +36,7 @@ A implementação original utilizava índice final inclusivo.
 
 Comportamento original:
 
-```hurtip
+```
 string.slice("Hurtip", 0, 2) // "Hur"
 ```
 
@@ -43,13 +45,13 @@ convenção de linguagens como JavaScript e Python.
 
 Novo comportamento:
 
-```hurtip
+```
 string.slice("Hurtip", 0, 2) // "Hu"
 ```
 
 Outros exemplos:
 
-```hurtip
+```
 string.slice("Hurtip", 2, 4) // "rt"
 string.slice("Hurtip", 0, 6) // "Hurtip"
 string.slice("", 0, 0)       // ""
@@ -73,11 +75,31 @@ Foram adicionadas validações para `isNumeric()` e `toNumber()`:
 - Rejeição de espaços no início ou no final.
 - Rejeição de valores inválidos.
 - Rejeição de `NaN` e infinito.
-- Rejeição de notação científica e hexadecimal.
+- Rejeição de notação hexadecimal.
+- Suporte à notação científica, utilizando `e` ou `E`.
+- Suporte a expoentes positivos e negativos.
+- Rejeição de expoentes incompletos ou malformados.
 - Tratamento de valores fora do intervalo representável.
 
-`isNumeric()` retorna `false` para entradas inválidas, enquanto `toNumber()`
-lança um erro quando a conversão não é válida.
+`isNumeric()` verifica se a string apresenta uma estrutura numérica válida.
+Portanto, uma expressão como `"1e9999"` pode ser reconhecida sintaticamente,
+mesmo que seu valor esteja fora do intervalo representável.
+
+`toNumber()` realiza a conversão efetiva e lança um erro quando o valor não pode
+ser representado corretamente.
+
+Exemplos:
+
+```
+string.isNumeric("1e3")          // true
+string.isNumeric("3.848192e+12") // true
+string.isNumeric("1e-250")       // true
+
+string.toNumber("1e3")           // 1000
+string.toNumber("3.848192e+12")  // 3848192000000
+string.toNumber("1e-250")
+string.toNumber("-2.5e-4")
+```
 
 ## 2. Testes automatizados
 
@@ -96,10 +118,17 @@ A cobertura inclui:
 - Inversão com `reverse()`.
 - Validação numérica com `isNumeric()`.
 - Conversão com `toNumber()`.
+- Reconhecimento e conversão de notação científica.
 
 Também foram adicionados testes para argumentos ausentes, tipos inválidos,
 índices negativos, fracionários e fora dos limites, intervalos inválidos,
 strings vazias e conversões numéricas inválidas.
+
+Os testes de notação científica verificam formatos como `1e3`, `1E+3`,
+`3.848192e+12`, `1e-250` e `-2.5e-4`.
+
+Também são verificados casos de overflow, hexadecimal, `NaN`, infinito e
+entradas inválidas.
 
 Os testes foram registrados em `tests/CMakeLists.txt`.
 
@@ -166,7 +195,7 @@ linguagem.
 
 Foram executadas as seguintes verificações:
 
-```bash
+```
 cmake --build build -j$(nproc)
 ctest --test-dir build --output-on-failure
 ```
@@ -174,14 +203,35 @@ ctest --test-dir build --output-on-failure
 Resultados:
 
 - Compilação concluída sem erros.
-- 65 testes registrados no CTest.
-- 65 testes aprovados.
+- 81 testes registrados no CTest.
+- 81 testes aprovados.
 - Nenhuma falha.
+
+Também foi executado diretamente o teste de notação científica:
+
+```
+./build/hurtip tests/import/string_tonumber_scientific_test.hurtip
+```
+
+Resultado observado:
+
+```
+true
+true
+true
+1000
+3848192000000
+1.0000000000000001e-250
+-0.00025000000000000001
+```
 
 ## 7. Situação da revisão
 
-As alterações descritas neste documento correspondem aos ajustes realizados
-localmente durante a revisão do Pull Request #14.
+As alterações descritas neste documento foram implementadas, testadas e
+integradas à branch `main` do repositório Hurtip.
 
-A implementação passou pela compilação e pela suíte atual de testes. A aprovação
-e integração do Pull Request permanecem pendentes da revisão final.
+A implementação passou pela compilação e pela suíte de testes, com 81 testes
+aprovados e nenhuma falha.
+
+A revisão do Pull Request #14 resultou na correção de comportamentos existentes
+e na ampliação da cobertura de testes da biblioteca nativa `string`.
