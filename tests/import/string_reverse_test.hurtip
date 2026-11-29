@@ -1,0 +1,6 @@
+import "string"
+
+view(string.reverse("Hurtip"))
+view(string.reverse(""))
+view(string.reverse("A"))
+view(string.reverse("programacao"))
