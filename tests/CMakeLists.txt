@@ -698,7 +698,7 @@ add_test(
 
 add_executable(interpreter_module_recovery_tests
     modules/interpreter_module_recovery_test.cpp
-    ${PROJECT_SOURCE_DIR}/src/numeric.cpp
+    ${PROJECT_SOURCE_DIR}/src/numeric/numeric.cpp
     ${PROJECT_SOURCE_DIR}/src/lexer/lexer.cpp
     ${PROJECT_SOURCE_DIR}/src/parser/parser.cpp
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter.cpp
