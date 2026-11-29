@@ -1,6 +1,7 @@
 # Extensão para Visual Studio Code
 
-A Hurtip possui uma extensão inicial para o Visual Studio Code, criada para reconhecer a linguagem e facilitar a edição de arquivos `.hurtip`.
+A Hurtip possui uma extensão inicial para o Visual Studio Code, criada para
+reconhecer a linguagem e facilitar a edição de arquivos `.hurtip`.
 
 ## Recursos
 
@@ -10,15 +11,19 @@ A Hurtip possui uma extensão inicial para o Visual Studio Code, criada para rec
 - Destaque de palavras-chave.
 - Destaque da função `view()`.
 - Destaque de strings e números.
+- Reconhecimento de números em notação científica, incluindo expoentes positivos
+  e negativos.
 - Destaque de operadores.
 - Fechamento automático de parênteses e aspas.
 - Tema de ícones personalizado.
 
 ## Identidade visual
 
-O projeto possui uma identidade visual própria, incluindo ícone para a Hurtip e variações em diferentes resoluções.
+O projeto possui uma identidade visual própria, incluindo ícone para a Hurtip e
+variações em diferentes resoluções.
 
-O ícone dos arquivos `.hurtip` foi integrado ao tema Seti do VS Code, preservando os ícones existentes para os demais tipos de arquivos.
+O ícone dos arquivos `.hurtip` foi integrado ao tema Seti do VS Code,
+preservando os ícones existentes para os demais tipos de arquivos.
 
 O tema personalizado é identificado como **Seti + Hurtip**.
 
@@ -43,4 +48,5 @@ vscode-extension/
 
 ## Estado atual
 
-A extensão ainda é experimental e está em desenvolvimento local. Sua publicação em um marketplace ainda não foi realizada.
+A extensão ainda é experimental e está em desenvolvimento local. Sua publicação
+em um marketplace ainda não foi realizada.
