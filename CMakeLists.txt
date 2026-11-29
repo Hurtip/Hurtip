@@ -18,6 +18,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Executável principal
 add_executable(hurtip
     src/main.cpp
+    src/numeric.cpp
     src/lexer/lexer.cpp
     src/parser/parser.cpp
     src/interpreter/interpreter.cpp
