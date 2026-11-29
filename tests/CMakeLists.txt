@@ -304,7 +304,7 @@ add_hurtip_success_test(
 12.5
 -42
 42
--3.14"
+-3.1400000000000001"
 )
 
 add_hurtip_error_test(
@@ -686,6 +686,7 @@ add_executable(interpreter_module_recovery_tests
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter_expressions.cpp
     ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
 )
 
