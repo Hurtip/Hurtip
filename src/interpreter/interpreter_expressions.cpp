@@ -1,5 +1,6 @@
 
 #include "hurtip/interpreter/interpreter.hpp"
+#include "hurtip/numeric.hpp"
 #include "interpreter_signals.hpp"
 
 #include <cmath>
@@ -75,7 +76,7 @@ RuntimeValue Interpreter::evaluate(const Expression& expression)
             return literal->value;
 
         case TokenType::Number:
-            return std::stod(literal->value);
+            return parseNumber(literal->value);
 
         case TokenType::True:
             return true;

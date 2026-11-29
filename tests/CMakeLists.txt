@@ -160,6 +160,18 @@ true
 )
 
 add_hurtip_success_test(
+    scientific_literals
+    tests/import/scientific_literals.hurtip
+    [=[10
+0.01
+1.0000000000000001e-250
+3848192000000
+1000
+25000
+0.00125]=]
+)
+
+add_hurtip_success_test(
     string_slice
     tests/import/string_slice_test.hurtip
     [=[
@@ -686,6 +698,7 @@ add_test(
 
 add_executable(interpreter_module_recovery_tests
     modules/interpreter_module_recovery_test.cpp
+    ${PROJECT_SOURCE_DIR}/src/numeric.cpp
     ${PROJECT_SOURCE_DIR}/src/lexer/lexer.cpp
     ${PROJECT_SOURCE_DIR}/src/parser/parser.cpp
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter.cpp

@@ -220,6 +220,31 @@ namespace hurtip
             }
         }
 
+        // Notação científica
+        if (currentChar() == 'e' || currentChar() == 'E')
+        {
+            value += advance();
+
+            if (currentChar() == '+' || currentChar() == '-')
+            {
+                value += advance();
+            }
+
+            if (!std::isdigit(static_cast<unsigned char>(currentChar())))
+            {
+                throw std::runtime_error(
+                    "Invalid scientific notation at line " +
+                    std::to_string(tokenLine) +
+                    ", column " +
+                    std::to_string(tokenColumn));
+            }
+
+            while (std::isdigit(static_cast<unsigned char>(currentChar())))
+            {
+                value += advance();
+            }
+        }
+
         tokens.push_back({TokenType::Number,
                           value,
                           tokenLine,

@@ -1,7 +1,7 @@
 #include "hurtip/libraries/string.hpp"
+#include "hurtip/numeric.hpp"
 
 #include <algorithm>
-#include <cerrno>
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
@@ -12,67 +12,6 @@
 
 namespace hurtip
 {
-    namespace
-    {
-        bool isValidNumericString(const std::string &str)
-        {
-            if (str.empty())
-                return false;
-
-            std::size_t i = 0;
-
-            if (str[i] == '+' || str[i] == '-')
-                i++;
-
-            std::size_t integerStart = i;
-
-            while (i < str.size() &&
-                   std::isdigit(static_cast<unsigned char>(str[i])))
-            {
-                i++;
-            }
-
-            if (i == integerStart)
-                return false;
-
-            if (i < str.size() && str[i] == '.')
-            {
-                i++;
-
-                std::size_t decimalStart = i;
-
-                while (i < str.size() &&
-                       std::isdigit(static_cast<unsigned char>(str[i])))
-                {
-                    i++;
-                }
-
-                if (i == decimalStart)
-                    return false;
-            }
-
-            if (i < str.size() && (str[i] == 'e' || str[i] == 'E'))
-            {
-                i++;
-
-                if (i < str.size() && (str[i] == '+' || str[i] == '-'))
-                    i++;
-
-                std::size_t exponentStart = i;
-
-                while (i < str.size() &&
-                       std::isdigit(static_cast<unsigned char>(str[i])))
-                {
-                    i++;
-                }
-
-                if (i == exponentStart)
-                    return false;
-            }
-
-            return i == str.size();
-        }
-    }
 
     void registerStringLibrary(Interpreter &interpreter)
     {
@@ -312,7 +251,7 @@ namespace hurtip
                         "Function 'isNumeric' expects a string argument");
                 }
 
-                return isValidNumericString(*str);
+                return isValidNumber(*str);
             });
 
         functions.emplace(
@@ -334,31 +273,12 @@ namespace hurtip
                         "Function 'toNumber' expects a string argument");
                 }
 
-                if (!isValidNumericString(*str))
-                {
-                    throw std::runtime_error("Invalid numeric string");
-                }
-                char *end = nullptr;
-                errno = 0;
-
-                const double value = std::strtod(str->c_str(), &end);
-
-                if (end == str->c_str() || *end != '\0')
+                if (!isValidNumber(*str))
                 {
                     throw std::runtime_error("Invalid numeric string");
                 }
 
-                if (errno == ERANGE)
-                {
-                    throw std::runtime_error("Numeric value out of range");
-                }
-
-                if (!std::isfinite(value))
-                {
-                    throw std::runtime_error("Invalid numeric string");
-                }
-
-                return value;
+                return parseNumber(*str);
             });
 
         interpreter.registerLibrary(
