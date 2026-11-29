@@ -1,5 +1,10 @@
 # Revisão do Pull Request #14 — Biblioteca String
 
+## Colaboradores
+
+- Implementação: João
+- Colaboração: J9OOOO
+
 ## Contexto
 
 Este documento registra as alterações realizadas durante a revisão do Pull
