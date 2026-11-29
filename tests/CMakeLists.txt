@@ -144,6 +144,226 @@ add_hurtip_success_test(
     [=[30]=]
 )
 
+add_hurtip_success_test(
+    string_import
+    tests/import/string_import_test.hurtip
+    [=[3
+5
+Hu
+H
+6
+true
+true
+pitruH
+true
+123]=]
+)
+
+add_hurtip_success_test(
+    string_slice
+    tests/import/string_slice_test.hurtip
+    [=[
+Hu
+rt
+Hurtip
+]=]
+)
+
+add_hurtip_success_test(
+    string_search
+    tests/import/string_search_test.hurtip
+    [=[
+6
+-1
+0
+6
+-1
+11]=]
+)
+
+add_hurtip_success_test(
+    string_charat
+    tests/import/string_charat_test.hurtip
+    [=[
+H
+p
+r]=]
+)
+
+add_hurtip_error_test(
+    string_charat_negative
+    tests/import/string_charat_negative_test.hurtip
+    "Native function 'charAt' failed: Index must be a non-negative integer"
+)
+
+add_hurtip_error_test(
+    string_charat_fractional
+    tests/import/string_charat_fractional_test.hurtip
+    "Native function 'charAt' failed: Index must be a non-negative integer"
+)
+
+add_hurtip_error_test(
+    string_charat_out_of_range
+    tests/import/string_charat_out_of_range_test.hurtip
+    "Native function 'charAt' failed: Index exceeds string length"
+)
+
+add_hurtip_error_test(
+    string_charat_invalid_type
+    tests/import/string_charat_invalid_type_test.hurtip
+    "Native function 'charAt' failed: Function 'charAt' expects a string and a numeric argument"
+)
+
+add_hurtip_error_test(
+    string_charat_missing_argument
+    tests/import/string_charat_missing_argument_test.hurtip
+    "Native function 'charAt' failed: Function 'charAt' expects exactly 2 arguments"
+)
+
+add_hurtip_error_test(
+    string_slice_negative
+    tests/import/string_slice_negative_test.hurtip
+    "Native function 'slice' failed: Index must be a non-negative integer"
+)
+
+add_hurtip_error_test(
+    string_slice_fractional
+    tests/import/string_slice_fractional_test.hurtip
+    "Native function 'slice' failed: Index must be a non-negative integer"
+)
+
+add_hurtip_error_test(
+    string_slice_invalid_range
+    tests/import/string_slice_invalid_range_test.hurtip
+    "Native function 'slice' failed: Function 'slice' expects start to be less than or equal to end"
+)
+
+add_hurtip_error_test(
+    string_slice_out_of_range
+    tests/import/string_slice_out_of_range_test.hurtip
+    "Native function 'slice' failed: Function 'slice' indices must not exceed the string length"
+)
+
+
+add_hurtip_success_test(
+    string_length
+    tests/import/string_length_test.hurtip
+    [=[
+6
+0
+11]=]
+)
+
+
+add_hurtip_success_test(
+    string_reverse
+    tests/import/string_reverse_test.hurtip
+    [=[
+pitruH
+
+A
+oacamargorp]=]
+)
+
+add_hurtip_success_test(
+    string_contains
+    tests/import/string_contains_test.hurtip
+    [=[
+true
+false
+true
+true
+false
+true]=]
+)
+
+add_hurtip_success_test(
+    string_isnumeric
+    tests/import/string_isnumeric_test.hurtip
+    "true
+true
+false
+false
+false
+true
+false
+false
+false
+false
+true
+true
+false
+false
+false"
+)
+
+add_hurtip_success_test(
+    string_tonumber
+    tests/import/string_tonumber_test.hurtip
+    "123
+12.5
+-42
+42
+-3.14"
+)
+
+add_hurtip_error_test(
+    string_tonumber_scientific
+    tests/import/string_tonumber_scientific_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+add_hurtip_error_test(
+    string_tonumber_hex
+    tests/import/string_tonumber_hex_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+add_hurtip_error_test(
+    string_tonumber_overflow
+    tests/import/string_tonumber_overflow_test.hurtip
+    "Numeric value out of range"
+)
+
+add_hurtip_error_test(
+    string_tonumber_nan
+    tests/import/string_tonumber_nan_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+
+add_hurtip_error_test(
+    string_tonumber_inf
+    tests/import/string_tonumber_inf_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+add_hurtip_error_test(
+    string_tonumber_space
+    tests/import/string_tonumber_space_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+add_hurtip_error_test(
+    string_tonumber_trailing_space
+    tests/import/string_tonumber_trailing_space_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+add_hurtip_error_test(
+    string_tonumber_empty
+    tests/import/string_tonumber_empty_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+
+add_hurtip_error_test(
+    string_tonumber_invalid
+    tests/import/string_tonumber_invalid_test.hurtip
+    "Native function 'toNumber' failed: Invalid numeric string"
+)
+
+
 add_hurtip_error_test(
     unknown_import
     tests/import/errors/unknown_import_test.hurtip
