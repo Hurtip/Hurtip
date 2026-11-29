@@ -1,0 +1,9 @@
+import "string"
+
+view(string.indexOf("programacao", "ma"))
+view(string.indexOf("programacao", "xyz"))
+view(string.indexOf("programacao", ""))
+
+view(string.lastIndexOf("programacao", "ma"))
+view(string.lastIndexOf("programacao", "xyz"))
+view(string.lastIndexOf("programacao", ""))

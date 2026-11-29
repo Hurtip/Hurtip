@@ -1,0 +1,3 @@
+import "string"
+
+view(string.slice("Hurtip", -1, 2))

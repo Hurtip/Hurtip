@@ -1,12 +1,60 @@
 #include "hurtip/libraries/string.hpp"
 
+#include <algorithm>
+#include <cerrno>
+#include <cctype>
+#include <cmath>
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
-#include <algorithm>
 
 namespace hurtip
 {
+    namespace
+    {
+        bool isValidNumericString(const std::string &str)
+        {
+            if (str.empty())
+                return false;
+
+            std::size_t i = 0;
+
+            if (str[i] == '+' || str[i] == '-')
+                i++;
+
+            std::size_t integerStart = i;
+
+            while (i < str.size() &&
+                   std::isdigit(static_cast<unsigned char>(str[i])))
+            {
+                i++;
+            }
+
+            if (i == integerStart)
+                return false;
+
+            if (i < str.size() && str[i] == '.')
+            {
+                i++;
+
+                std::size_t decimalStart = i;
+
+                while (i < str.size() &&
+                       std::isdigit(static_cast<unsigned char>(str[i])))
+                {
+                    i++;
+                }
+
+                if (i == decimalStart)
+                    return false;
+            }
+
+            return i == str.size();
+        }
+    }
+
     void registerStringLibrary(Interpreter &interpreter)
     {
         Interpreter::NativeFunctionRegistry functions;
@@ -29,8 +77,9 @@ namespace hurtip
                 }
 
                 std::size_t pos = str->find(*search);
-                
-                if (pos == std::string::npos) {
+
+                if (pos == std::string::npos)
+                {
                     return -1.0;
                 }
                 return (double)pos;
@@ -54,47 +103,48 @@ namespace hurtip
                 }
 
                 std::size_t pos = str->rfind(*search);
-                
-                if (pos == std::string::npos) {
+
+                if (pos == std::string::npos)
+                {
                     return -1.0;
                 }
                 return (double)pos;
             });
 
-            functions.emplace(
-                "charAt",
-                [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
+        functions.emplace(
+            "charAt",
+            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
+            {
+                if (arguments.size() != 2)
                 {
-                    if (arguments.size() != 2)
-                    {
-                        throw std::runtime_error(
-                            "Function 'charAt' expects exactly 2 arguments");
-                    }
+                    throw std::runtime_error(
+                        "Function 'charAt' expects exactly 2 arguments");
+                }
 
-                    const std::string *str =
-                        std::get_if<std::string>(&arguments[0]);
+                const std::string *str =
+                    std::get_if<std::string>(&arguments[0]);
 
-                    const double *index =
-                        std::get_if<double>(&arguments[1]);
+                const double *index =
+                    std::get_if<double>(&arguments[1]);
 
-                    if (!str || !index)
-                    {
-                        throw std::runtime_error(
-                            "Function 'charAt' expects a string and a numeric argument");
-                    }
+                if (!str || !index)
+                {
+                    throw std::runtime_error(
+                        "Function 'charAt' expects a string and a numeric argument");
+                }
 
-                    if (*index < 0 || *index != std::floor(*index))
-                    {
-                        throw std::runtime_error("Index must be a non-negative integer");
-                    }
+                if (*index < 0 || *index != std::floor(*index))
+                {
+                    throw std::runtime_error("Index must be a non-negative integer");
+                }
 
-                    if (*index >= str->size())
-                    {
-                        throw std::runtime_error("Index exceeds string length");
-                    }
+                if (*index >= str->size())
+                {
+                    throw std::runtime_error("Index exceeds string length");
+                }
 
-                    return std::string(1, str->at(static_cast<std::size_t>(*index)));
-                });
+                return std::string(1, str->at(static_cast<std::size_t>(*index)));
+            });
 
         functions.emplace(
             "slice",
@@ -111,31 +161,31 @@ namespace hurtip
 
                 if (!str || !l1 || !l2)
                 {
-                    throw std::runtime_error("Function 'slice' expects one string arguments and two numerics arguments");
+                    throw std::runtime_error("Function 'slice' expects one string argument and two numeric arguments");
                 }
 
-                if (*l1 < 0 || *l1 != std::floor(*l1) || *l2 < 0 || *l2 != std::floor(*l2))
+                if (!std::isfinite(*l1) || !std::isfinite(*l2) ||
+                    *l1 < 0 || *l1 != std::floor(*l1) ||
+                    *l2 < 0 || *l2 != std::floor(*l2))
                 {
                     throw std::runtime_error("Index must be a non-negative integer");
                 }
 
-                if (*l1 > (*str).size() - 1 || *l2 > (*str).size() - 1) {
-                    throw std::runtime_error("Function 'slice' expects a start limit and the end less or equal the size of string");
-                }
-
-                if (*l1 > *l2) {
-                    throw std::runtime_error("Function 'slice' expects a start limit less or equal than the end");
-                }
-
-                if (*l1 > std::numeric_limits<std::size_t>::max() || *l2 > std::numeric_limits<std::size_t>::max())
+                if (*l1 > static_cast<double>(str->size()) ||
+                    *l2 > static_cast<double>(str->size()))
                 {
-                    throw std::runtime_error("Index exceeds size_t limit");
+                    throw std::runtime_error("Function 'slice' indices must not exceed the string length");
                 }
 
-                std::size_t start = static_cast<std::size_t>(*l1);
-                std::size_t end = static_cast<std::size_t>(*l2);
+                if (*l1 > *l2)
+                {
+                    throw std::runtime_error("Function 'slice' expects start to be less than or equal to end");
+                }
 
-                return (*str).substr(start, end - start + 1);
+                const std::size_t start = static_cast<std::size_t>(*l1);
+                const std::size_t end = static_cast<std::size_t>(*l2);
+
+                return str->substr(start, end - start);
             });
 
         functions.emplace(
@@ -196,8 +246,9 @@ namespace hurtip
                 {
                     throw std::runtime_error("Function 'includes' expects string arguments");
                 }
-                
-                if (str->find(*search) == std::string::npos) {
+
+                if (str->find(*search) == std::string::npos)
+                {
                     return false;
                 }
                 return true;
@@ -219,7 +270,7 @@ namespace hurtip
                 {
                     throw std::runtime_error("Function 'startsWith' expects string arguments");
                 }
-                
+
                 return str->find(*search) == 0;
             });
 
@@ -242,16 +293,7 @@ namespace hurtip
                         "Function 'isNumeric' expects a string argument");
                 }
 
-                if (str->empty())
-                {
-                    return false;
-                }
-
-                char *end = nullptr;
-                std::strtod(str->c_str(), &end);
-
-                return end != str->c_str() &&
-                    *end == '\0';
+                return isValidNumericString(*str);
             });
 
         functions.emplace(
@@ -273,26 +315,31 @@ namespace hurtip
                         "Function 'toNumber' expects a string argument");
                 }
 
-                try
-                {
-                    std::size_t pos;
-                    double result = std::stod(*str, &pos);
-
-                    if (pos != str->size())
-                    {
-                        throw std::runtime_error("Invalid numeric string");
-                    }
-
-                    return result;
-                }
-                catch (const std::invalid_argument &)
+                if (!isValidNumericString(*str))
                 {
                     throw std::runtime_error("Invalid numeric string");
                 }
-                catch (const std::out_of_range &)
+                char *end = nullptr;
+                errno = 0;
+
+                const double value = std::strtod(str->c_str(), &end);
+
+                if (end == str->c_str() || *end != '\0')
+                {
+                    throw std::runtime_error("Invalid numeric string");
+                }
+
+                if (errno == ERANGE)
                 {
                     throw std::runtime_error("Numeric value out of range");
                 }
+
+                if (!std::isfinite(value))
+                {
+                    throw std::runtime_error("Invalid numeric string");
+                }
+
+                return value;
             });
 
         interpreter.registerLibrary(

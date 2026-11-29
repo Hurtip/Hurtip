@@ -1,0 +1,7 @@
+import "string"
+
+view(string.slice("Hurtip", 0, 0))
+view(string.slice("Hurtip", 0, 2))
+view(string.slice("Hurtip", 2, 4))
+view(string.slice("Hurtip", 0, 6))
+view(string.slice("", 0, 0))
