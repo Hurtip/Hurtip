@@ -292,8 +292,8 @@ false
 false
 true
 true
-false
-false
+true
+true
 false"
 )
 
@@ -307,10 +307,13 @@ add_hurtip_success_test(
 -3.1400000000000001"
 )
 
-add_hurtip_error_test(
+add_hurtip_success_test(
     string_tonumber_scientific
     tests/import/string_tonumber_scientific_test.hurtip
-    "Native function 'toNumber' failed: Invalid numeric string"
+    "1000
+1000
+1.0000000000000001e-250
+-0.00025000000000000001"
 )
 
 add_hurtip_error_test(

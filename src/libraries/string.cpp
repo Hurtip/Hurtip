@@ -51,6 +51,25 @@ namespace hurtip
                     return false;
             }
 
+            if (i < str.size() && (str[i] == 'e' || str[i] == 'E'))
+            {
+                i++;
+
+                if (i < str.size() && (str[i] == '+' || str[i] == '-'))
+                    i++;
+
+                std::size_t exponentStart = i;
+
+                while (i < str.size() &&
+                       std::isdigit(static_cast<unsigned char>(str[i])))
+                {
+                    i++;
+                }
+
+                if (i == exponentStart)
+                    return false;
+            }
+
             return i == str.size();
         }
     }
