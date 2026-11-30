@@ -6,6 +6,12 @@ set(HURTIP_TEST_RUNNER
 )
 
 function(add_hurtip_success_test test_name source_file expected_output)
+    cmake_parse_arguments(TEST "NUMERIC_COMPARISON" "" "" ${ARGN})
+
+    if(TEST_NUMERIC_COMPARISON)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    endif()
+
     add_test(
         NAME ${test_name}
         COMMAND
@@ -14,6 +20,8 @@ function(add_hurtip_success_test test_name source_file expected_output)
             "-DSOURCE=${PROJECT_SOURCE_DIR}/${source_file}"
             "-DEXPECTED_OUTPUT=${expected_output}"
             "-DEXPECTED_ERROR="
+            "-DNUMERIC_COMPARISON=${TEST_NUMERIC_COMPARISON}"
+            "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
             -P "${HURTIP_TEST_RUNNER}"
     )
 endfunction()
@@ -180,6 +188,7 @@ add_hurtip_success_test(
 3.1415926535897931
 2.7182818284590451
 1.6180339887498949]=]
+    NUMERIC_COMPARISON
 )
 
 # Math validation - Edge cases

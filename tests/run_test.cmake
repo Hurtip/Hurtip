@@ -58,7 +58,30 @@ else()
     string(STRIP "${TEST_OUTPUT}" ACTUAL_OUTPUT)
     string(STRIP "${EXPECTED_OUTPUT}" EXPECTED_OUTPUT_STRIPPED)
 
-    if(NOT ACTUAL_OUTPUT STREQUAL EXPECTED_OUTPUT_STRIPPED)
+    if(NUMERIC_COMPARISON)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+        execute_process(
+            COMMAND
+                "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_LIST_DIR}/compare_numeric.py"
+                "${ACTUAL_OUTPUT}"
+                "${EXPECTED_OUTPUT_STRIPPED}"
+            RESULT_VARIABLE COMPARE_RESULT
+            OUTPUT_VARIABLE COMPARE_OUTPUT
+            ERROR_VARIABLE COMPARE_ERROR
+        )
+
+        if(NOT "${COMPARE_RESULT}" STREQUAL "0")
+            message(FATAL_ERROR
+                "Numeric output does not match expected result.\n"
+                "Source: ${SOURCE}\n"
+                "${COMPARE_OUTPUT}\n"
+                "${COMPARE_ERROR}"
+            )
+        endif()
+
+    elseif(NOT ACTUAL_OUTPUT STREQUAL EXPECTED_OUTPUT_STRIPPED)
         message(FATAL_ERROR
             "Output does not match expected result.\n"
             "Source: ${SOURCE}\n"
