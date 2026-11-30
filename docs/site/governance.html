@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<meta name="description" content="Conheça a estrutura de governança, os níveis de responsabilidade e os processos de decisão da Hurtip.">
+<title>Governança — Hurtip</title>
+
+<style>
+:root {
+    --bg:#090b10;
+    --surface:#10141d;
+    --text:#f2f5fa;
+    --muted:#929cad;
+    --accent:#69d5e8;
+    --border:rgba(255,255,255,.09);
+    --max:1000px;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.7;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.container {
+    width:min(var(--max),calc(100% - 44px));
+    margin:auto;
+}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:rgba(9,11,16,.92);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+nav {
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand {
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.nav-links {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:18px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.nav-links a:hover {
+    color:var(--accent);
+}
+
+main {
+    padding:76px 0 100px;
+}
+
+.eyebrow {
+    color:var(--accent);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+}
+
+h1 {
+    font-size:clamp(38px,6vw,58px);
+    line-height:1.1;
+    letter-spacing:-2.5px;
+    margin-bottom:20px;
+}
+
+h1 span {
+    color:var(--accent);
+}
+
+.lead {
+    color:var(--muted);
+    font-size:16px;
+    max-width:760px;
+    margin-bottom:42px;
+}
+
+.content {
+    max-width:800px;
+}
+
+.block {
+    padding:26px 0;
+    border-top:1px solid var(--border);
+    scroll-margin-top:95px;
+}
+
+.block h2 {
+    font-size:22px;
+    letter-spacing:-.6px;
+    margin-bottom:10px;
+}
+
+.block h3 {
+    font-size:16px;
+    margin:22px 0 8px;
+}
+
+.block p,
+.block li {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.block ul,
+.block ol {
+    padding-left:22px;
+    margin-top:12px;
+}
+
+.block li {
+    margin:7px 0;
+}
+
+.block a,
+.note a {
+    color:var(--accent);
+}
+
+.block a:hover,
+.note a:hover {
+    text-decoration:underline;
+}
+
+.roles {
+    display:grid;
+    gap:12px;
+    margin-top:22px;
+}
+
+.role {
+    padding:20px 22px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.role-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.role h3 {
+    margin:0;
+    font-size:16px;
+}
+
+.role-level {
+    color:var(--accent);
+    font-size:10px;
+    letter-spacing:1px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.role p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.role ul {
+    padding-left:20px;
+    margin-top:10px;
+}
+
+.role li {
+    color:var(--muted);
+    font-size:13px;
+    margin:5px 0;
+}
+
+.progression {
+    display:grid;
+    gap:12px;
+    margin-top:20px;
+}
+
+.progression-item {
+    padding:17px 20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:9px;
+}
+
+.progression-item h3 {
+    font-size:14px;
+    margin:0 0 5px;
+}
+
+.progression-item p {
+    font-size:13px;
+}
+
+.requirement {
+    display:inline-block;
+    color:var(--accent);
+    font-size:11px;
+    font-weight:700;
+    margin-top:7px;
+}
+
+.steps {
+    counter-reset:step;
+    list-style:none;
+    padding:0 !important;
+    margin-top:20px;
+}
+
+.steps li {
+    counter-increment:step;
+    position:relative;
+    padding:0 0 20px 42px;
+    margin:0;
+}
+
+.steps li::before {
+    content:counter(step);
+    position:absolute;
+    left:0;
+    top:1px;
+    width:27px;
+    height:27px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:var(--accent);
+    font-size:11px;
+    font-weight:700;
+}
+
+.steps strong {
+    color:var(--text);
+}
+
+.note {
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-top:18px;
+}
+
+.note p {
+    margin:0;
+}
+
+.documents {
+    display:grid;
+    gap:12px;
+    margin-top:20px;
+}
+
+.document {
+    display:block;
+    padding:17px 20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:9px;
+    transition:border-color .2s ease;
+}
+
+.document:hover {
+    border-color:rgba(105,213,232,.35);
+}
+
+.document strong {
+    display:block;
+    color:var(--accent);
+    font-size:13px;
+    margin-bottom:4px;
+}
+
+.document span {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:32px;
+}
+
+.button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    padding:12px 17px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid var(--border);
+    transition:border-color .2s ease;
+}
+
+.primary {
+    background:var(--accent);
+    color:#071116;
+    border-color:var(--accent);
+}
+
+.button:hover {
+    border-color:var(--accent);
+}
+
+footer {
+    border-top:1px solid var(--border);
+    padding:26px 0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:720px) {
+    nav {
+        align-items:flex-start;
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    .nav-links {
+        gap:12px;
+    }
+
+    main {
+        padding-top:55px;
+    }
+
+    .role {
+        padding:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a class="brand" href="index.html">Hurtip</a>
+
+        <div class="nav-links">
+            <a href="index.html">Início</a>
+            <a href="objectives.html">Objetivos</a>
+            <a href="getting-started.html">Instalação</a>
+            <a href="updates.html">Atualizações</a>
+            <a href="contribute.html">Contribuir</a>
+            <a href="governance.html">Governança</a>
+            <a href="https://github.com/joao01020/Hurtip"
+               target="_blank"
+               rel="noopener">GitHub ↗</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="content">
+
+        <p class="eyebrow">08 — Governança</p>
+
+        <h1>Responsabilidade para construir <span>em conjunto.</span></h1>
+
+        <p class="lead">
+            A Hurtip adota um modelo estruturado de governança para organizar
+            responsabilidades, avaliar contribuições e preservar a qualidade,
+            a segurança e a direção técnica do projeto.
+        </p>
+
+        <section class="block" id="estrutura">
+            <h2>Estrutura de governança</h2>
+
+            <p>
+                A participação na Hurtip é organizada em níveis de
+                responsabilidade. Cada nível representa uma ampliação de
+                atribuições, confiança e envolvimento na manutenção do projeto.
+            </p>
+
+            <div class="roles">
+
+                <article class="role">
+                    <div class="role-header">
+                        <h3>Contributor</h3>
+                        <span class="role-level">Nível 01</span>
+                    </div>
+                    <p>Participa do desenvolvimento por meio de sugestões,
+                    correções, melhorias, documentação e novas funcionalidades.</p>
+                    <ul>
+                        <li>Reporta problemas e propõe melhorias.</li>
+                        <li>Envia alterações por Pull Requests.</li>
+                        <li>Segue os padrões e as políticas do projeto.</li>
+                    </ul>
+                </article>
+
+                <article class="role">
+                    <div class="role-header">
+                        <h3>Reviewer</h3>
+                        <span class="role-level">Nível 02</span>
+                    </div>
+                    <p>Analisa tecnicamente as contribuições e ajuda a manter
+                    a qualidade do código.</p>
+                    <ul>
+                        <li>Revisa Pull Requests.</li>
+                        <li>Identifica erros e possíveis regressões.</li>
+                        <li>Fornece feedback técnico construtivo.</li>
+                    </ul>
+                </article>
+
+                <article class="role">
+                    <div class="role-header">
+                        <h3>Senior Reviewer</h3>
+                        <span class="role-level">Nível 03</span>
+                    </div>
+                    <p>Realiza avaliações técnicas aprofundadas e auxilia
+                    nas decisões que afetam a arquitetura.</p>
+                    <ul>
+                        <li>Avalia alterações complexas.</li>
+                        <li>Analisa impactos arquiteturais.</li>
+                        <li>Orienta outros revisores.</li>
+                    </ul>
+                </article>
+
+                <article class="role">
+                    <div class="role-header">
+                        <h3>Maintainer</h3>
+                        <span class="role-level">Nível 04</span>
+                    </div>
+                    <p>Auxilia na administração, organização e manutenção
+                    contínua do projeto.</p>
+                    <ul>
+                        <li>Coordena atividades e contribuições.</li>
+                        <li>Acompanha revisões e decisões técnicas.</li>
+                        <li>Pode integrar alterações dentro das permissões delegadas.</li>
+                    </ul>
+                </article>
+
+                <article class="role">
+                    <div class="role-header">
+                        <h3>Founder / Lead Maintainer</h3>
+                        <span class="role-level">Liderança</span>
+                    </div>
+                    <p>Responsável pela direção estratégica e pela autoridade
+                    final de governança da Hurtip.</p>
+                    <ul>
+                        <li>Define objetivos e direção de longo prazo.</li>
+                        <li>Designa funções e delega permissões.</li>
+                        <li>Decide sobre a integração final na branch <code>main</code>.</li>
+                        <li>Resolve questões estratégicas e de governança.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="block" id="responsabilidades">
+            <h2>Responsabilidades e autoridade</h2>
+
+            <p>
+                Os níveis de participação definem responsabilidades, mas não
+                concedem automaticamente permissões administrativas ou acesso
+                irrestrito ao repositório.
+            </p>
+
+            <p style="margin-top:12px">
+                Revisores e revisores sêniores podem recomendar aprovação ou
+                solicitar alterações. Essa avaliação técnica, por si só,
+                não autoriza a integração de uma contribuição na branch
+                principal.
+            </p>
+
+            <div class="note">
+                <p>
+                    <strong>Autoridade final:</strong> as decisões estratégicas,
+                    as alterações de governança e a integração na
+                    <code>main</code> permanecem sob autoridade do
+                    Founder / Lead Maintainer, respeitando as permissões
+                    efetivamente configuradas no repositório.
+                </p>
+            </div>
+        </section>
+
+        <section class="block" id="progressao">
+            <h2>Progressão de responsabilidades</h2>
+
+            <p>
+                A progressão reconhece conhecimento técnico, consistência,
+                responsabilidade e capacidade de assumir novas atribuições.
+                Os requisitos abaixo são mínimos para consideração, não
+                garantias de promoção.
+            </p>
+
+            <div class="progression">
+
+                <article class="progression-item">
+                    <h3>Contributor → Reviewer</h3>
+                    <p>
+                        Exige conhecimento dos padrões da Hurtip, compreensão
+                        da arquitetura e capacidade de avaliar alterações
+                        realizadas por outras pessoas.
+                    </p>
+                    <span class="requirement">Mínimo: 3 Pull Requests aceitos</span>
+                </article>
+
+                <article class="progression-item">
+                    <h3>Reviewer → Senior Reviewer</h3>
+                    <p>
+                        Exige domínio mais aprofundado da arquitetura,
+                        independência técnica e capacidade de avaliar
+                        alterações complexas e orientar outros revisores.
+                    </p>
+                    <span class="requirement">Mínimo: 5 revisões técnicas relevantes</span>
+                </article>
+
+                <article class="progression-item">
+                    <h3>Senior Reviewer → Maintainer</h3>
+                    <p>
+                        Exige participação consistente, experiência técnica,
+                        capacidade de coordenação, responsabilidade
+                        administrativa e confiança demonstrada.
+                    </p>
+                    <span class="requirement">Sem quantidade fixa de contribuições</span>
+                </article>
+
+                <article class="progression-item">
+                    <h3>Maintainer → Founder / Lead Maintainer</h3>
+                    <p>
+                        A liderança é uma posição de fundação e designação
+                        expressa, não uma promoção convencional nem um
+                        resultado automático da progressão.
+                    </p>
+                    <span class="requirement">Designação expressa</span>
+                </article>
+
+            </div>
+
+            <p style="margin-top:18px">
+                Toda progressão depende de avaliação. Qualidade, conhecimento,
+                maturidade, colaboração e responsabilidade são considerados
+                em conjunto com os requisitos mínimos.
+            </p>
+        </section>
+
+        <section class="block" id="revisao">
+            <h2>Revisão de contribuições</h2>
+
+            <p>
+                Pull Requests destinados à branch <code>main</code> passam
+                por análise antes da integração. A profundidade da revisão
+                é proporcional à complexidade e ao risco da alteração.
+            </p>
+
+            <ol class="steps">
+                <li>
+                    <strong>Proposta:</strong>
+                    um Contributor abre um Pull Request descrevendo
+                    claramente as alterações.
+                </li>
+                <li>
+                    <strong>Revisão técnica:</strong>
+                    um Reviewer analisa o código, os testes, a documentação
+                    e possíveis regressões.
+                </li>
+                <li>
+                    <strong>Avaliação adicional:</strong>
+                    um Senior Reviewer pode analisar mudanças complexas
+                    ou decisões arquiteturais.
+                </li>
+                <li>
+                    <strong>Acompanhamento:</strong>
+                    um Maintainer acompanha o processo dentro das
+                    responsabilidades delegadas.
+                </li>
+                <li>
+                    <strong>Decisão final:</strong>
+                    o Founder / Lead Maintainer decide sobre a integração
+                    na branch principal.
+                </li>
+            </ol>
+
+            <p>
+                Uma revisão pode resultar em <strong>Approved</strong>,
+                <strong>Changes requested</strong> ou
+                <strong>Commented</strong>. Problemas conhecidos devem ser
+                tratados antes da integração.
+            </p>
+
+            <p style="margin-top:12px">
+                A aprovação técnica não substitui os testes, e os testes
+                automatizados não substituem a revisão humana.
+            </p>
+        </section>
+
+        <section class="block" id="seguranca">
+            <h2>Segurança e integridade</h2>
+
+            <p>
+                A integridade do repositório é uma responsabilidade
+                compartilhada. As contribuições devem ser avaliadas
+                considerando possíveis riscos técnicos e de segurança.
+            </p>
+
+            <ul>
+                <li>Modificações inesperadas em arquivos.</li>
+                <li>Scripts ou comandos suspeitos.</li>
+                <li>Operações não autorizadas de rede ou sistema de arquivos.</li>
+                <li>Exposição de credenciais e dados sensíveis.</li>
+                <li>Riscos relacionados a dependências.</li>
+                <li>Possível presença de código malicioso.</li>
+                <li>Alterações que comprometam a estabilidade do projeto.</li>
+            </ul>
+
+            <h3>Proteção da branch principal</h3>
+
+            <ul>
+                <li>Alterações devem ser enviadas por Pull Requests.</li>
+                <li>Commits diretos na <code>main</code> não são permitidos.</li>
+                <li>Revisões obrigatórias devem ser concluídas.</li>
+                <li>Testes e verificações obrigatórias devem passar.</li>
+                <li>Conversas de revisão devem ser resolvidas.</li>
+                <li>Pushes forçados e exclusão da branch devem ser restritos.</li>
+                <li>Permissões devem seguir o princípio do menor privilégio necessário.</li>
+            </ul>
+
+            <div class="note">
+                <p>
+                    Verificações automatizadas ajudam a identificar alterações
+                    suspeitas, mas não garantem a detecção de todas as ameaças.
+                    Revisão humana, testes e restrições de permissões devem
+                    trabalhar em conjunto.
+                </p>
+            </div>
+        </section>
+
+        <section class="block" id="responsabilidades-manutencao">
+            <h2>Manutenção das responsabilidades</h2>
+
+            <p>
+                A disponibilidade dos colaboradores pode variar. A inatividade,
+                isoladamente, não representa uma violação nem resulta
+                automaticamente na remoção de um cargo.
+            </p>
+
+            <p style="margin-top:12px">
+                Quando necessário, responsabilidades e permissões podem ser
+                reavaliadas, reorganizadas, suspensas ou revogadas conforme
+                o contexto, as evidências disponíveis e a necessidade de
+                proteger o projeto.
+            </p>
+
+            <p style="margin-top:12px">
+                Situações como abuso de permissões, comprometimento intencional
+                do repositório, exposição indevida de credenciais ou introdução
+                deliberada de código malicioso podem justificar medidas
+                preventivas ou remoção de responsabilidades.
+            </p>
+        </section>
+
+        <section class="block" id="documentos">
+            <h2>Documentos oficiais</h2>
+
+            <p>
+                Esta página apresenta um resumo da governança. As políticas
+                completas do repositório são as referências oficiais para
+                critérios, procedimentos e decisões.
+            </p>
+
+            <div class="documents">
+
+                <a class="document"
+                   href="../../GOVERNANCE.md"
+                   target="_blank"
+                   rel="noopener">
+                    <strong>GOVERNANCE.md ↗</strong>
+                    <span>Estrutura de governança, responsabilidades,
+                    autoridade, segurança e administração do projeto.</span>
+                </a>
+
+                <a class="document"
+                   href="../governance/ROLE-PROGRESSION.md"
+                   target="_blank"
+                   rel="noopener">
+                    <strong>ROLE-PROGRESSION.md ↗</strong>
+                    <span>Critérios mínimos, avaliação e progressão
+                    entre níveis de responsabilidade.</span>
+                </a>
+
+                <a class="document"
+                   href="../governance/REVIEW-POLICY.md"
+                   target="_blank"
+                   rel="noopener">
+                    <strong>REVIEW-POLICY.md ↗</strong>
+                    <span>Procedimentos, critérios de aprovação,
+                    testes e revisão de código.</span>
+                </a>
+
+            </div>
+        </section>
+
+        <div class="actions">
+            <a class="button primary"
+               href="contribute.html">Como contribuir</a>
+
+            <a class="button"
+               href="https://github.com/joao01020/Hurtip"
+               target="_blank"
+               rel="noopener">Repositório no GitHub ↗</a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Hurtip. Linguagem de programação independente.
+    </div>
+</footer>
+
+</body>
+</html>
