@@ -1,0 +1,16 @@
+import "string"
+
+view(string.indexOf("Hurtip", "tip"))
+view(string.lastIndexOf("banana", "a"))
+view(string.slice("Hurtip", 0, 2))
+view(string.slice("Hurtip", 0, 0))
+view(string.slice("Hurtip", 0, 5))
+view(string.slice("Hurtip", 2, 4))
+view(string.slice("", 0, 0))
+view(string.charAt("Hurtip", 0))
+view(string.length("Hurtip"))
+view(string.includes("Hurtip", "tip"))
+view(string.startsWith("Hurtip", "Hur"))
+view(string.reverse("Hurtip"))
+view(string.isNumeric("123"))
+view(string.toNumber("123"))

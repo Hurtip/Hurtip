@@ -1,0 +1,10 @@
+import "string"
+
+view(string.isNumeric("1e3"))
+view(string.isNumeric("3.848192e+12"))
+view(string.isNumeric("1e-250"))
+
+view(string.toNumber("1e3"))
+view(string.toNumber("3.848192e+12"))
+view(string.toNumber("1e-250"))
+view(string.toNumber("-2.5e-4"))

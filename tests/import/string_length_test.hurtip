@@ -1,0 +1,5 @@
+import "string"
+
+view(string.length("Hurtip"))
+view(string.length(""))
+view(string.length("Hello World"))

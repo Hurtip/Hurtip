@@ -1,6 +1,7 @@
 # Arquitetura
 
-A Hurtip está sendo desenvolvida em C++17 e utiliza uma arquitetura dividida em etapas.
+A Hurtip está sendo desenvolvida em C++17 e utiliza uma arquitetura dividida em
+etapas.
 
 ## Fluxo de execução
 
@@ -28,7 +29,8 @@ Arquivo .hurtip
 
 ## Lexer — análise léxica
 
-O Lexer lê o código-fonte e identifica os elementos da linguagem, transformando o texto em uma sequência de tokens.
+O Lexer lê o código-fonte e identifica os elementos da linguagem, transformando
+o texto em uma sequência de tokens.
 
 Por exemplo:
 
@@ -36,11 +38,14 @@ Por exemplo:
 create name = "Hurtip"
 ```
 
-Gera tokens que representam a palavra reservada `create`, o identificador `name`, o operador de atribuição e o texto.
+Gera tokens que representam a palavra reservada `create`, o identificador
+`name`, o operador de atribuição e o texto.
 
 ### Tokens reconhecidos
 
-- Palavras reservadas: `create`, `true`, `false`, `if`, `else`, `while`, `function`, `return`, `load`, `import`, `as`, `break`, `continue`, `and`, `or`, `not`.
+- Palavras reservadas: `create`, `true`, `false`, `if`, `else`, `while`,
+  `function`, `return`, `load`, `import`, `as`, `break`, `continue`, `and`,
+  `or`, `not`.
 - Identificadores.
 - Strings e números.
 - Valores booleanos.
@@ -49,7 +54,22 @@ Gera tokens que representam a palavra reservada `create`, o identificador `name`
 - Quebras de linha e fim de arquivo.
 - Instruções de controle de fluxo.
 
-O Lexer também reconhece comentários iniciados por `//` e números decimais.
+O Lexer também reconhece comentários iniciados por `//` e números inteiros,
+decimais e escritos em notação científica.
+
+A notação científica aceita as letras `e` e `E`, com expoentes positivos ou
+negativos.
+
+Exemplos:
+
+```hurtip
+view(1e+1)
+view(1E-2)
+view(1e-250)
+view(3.848192e+12)
+```
+
+Expoentes com formato inválido são rejeitados durante a análise léxica.
 
 ### Rastreamento de posição
 
@@ -62,7 +82,8 @@ Essas informações auxiliam na apresentação de diagnósticos.
 
 ## Parser — análise sintática
 
-O Parser recebe os tokens, verifica se seguem as regras gramaticais e constrói a AST (*Abstract Syntax Tree*).
+O Parser recebe os tokens, verifica se seguem as regras gramaticais e constrói a
+AST (_Abstract Syntax Tree_).
 
 Atualmente, possui suporte para:
 
@@ -82,7 +103,8 @@ Atualmente, possui suporte para:
 - Acesso por índice e acesso encadeado.
 - Atribuição a elementos indexados.
 
-O Parser possui mecanismos de diagnóstico para identificar estruturas sintáticas inválidas.
+O Parser possui mecanismos de diagnóstico para identificar estruturas sintáticas
+inválidas.
 
 ## AST — árvore sintática abstrata
 
@@ -110,7 +132,8 @@ Atualmente, existem estruturas para representar:
 
 ## Interpreter — interpretador
 
-O interpretador percorre as estruturas produzidas pelo Parser e executa as instruções.
+O interpretador percorre as estruturas produzidas pelo Parser e executa as
+instruções.
 
 Atualmente, ele consegue:
 
@@ -133,10 +156,36 @@ Atualmente, ele consegue:
 - Importar e executar funções de bibliotecas nativas.
 - Identificar variáveis não declaradas.
 - Informar a localização de determinados erros de execução.
+- Converter literais numéricos utilizando o parser numérico compartilhado.
+- Interpretar números inteiros, decimais e valores em notação científica.
+
+## Parser numérico compartilhado
+
+A Hurtip possui um parser numérico compartilhado, implementado em
+`include/hurtip/numeric.hpp` e `src/numeric.cpp`.
+
+Ele centraliza a validação e a conversão de valores numéricos, evitando
+implementações diferentes entre os componentes da linguagem.
+
+As principais funções são:
+
+- `isValidNumber`: verifica se uma representação textual segue a sintaxe
+  numérica aceita.
+- `parseNumber`: converte uma representação textual válida para `double`.
+
+A implementação utiliza `std::from_chars` com `std::chars_format::general`,
+permitindo conversões independentes da configuração regional.
+
+Esse parser é utilizado pela biblioteca `string` e pelo interpretador para
+converter literais numéricos.
+
+A conversão também identifica valores fora do intervalo representável, gerando
+erros específicos em vez de aceitar silenciosamente resultados inválidos.
 
 ## Representação dos valores
 
-O interpretador utiliza `std::variant` para representar valores em tempo de execução.
+O interpretador utiliza `std::variant` para representar valores em tempo de
+execução.
 
 ```cpp
 using RuntimeValue = std::variant<
@@ -152,16 +201,22 @@ struct ArrayValue
 };
 ```
 
-A estrutura `ArrayValue` utiliza `std::vector` para armazenar elementos e `std::shared_ptr` para representar arrays como valores do runtime.
+A estrutura `ArrayValue` utiliza `std::vector` para armazenar elementos e
+`std::shared_ptr` para representar arrays como valores do runtime.
+
+Os valores numéricos, incluindo aqueles escritos em notação científica, são
+representados internamente como `double`.
 
 ## Tecnologias
 
-| Tecnologia | Utilização |
-|---|---|
-| C++17 | Implementação da linguagem |
-| CMake | Configuração e compilação |
-| GCC / G++ | Compilador |
-| CTest | Testes automatizados |
-| Git | Controle de versão |
+| Tecnologia | Utilização                 |
+| ---------- | -------------------------- |
+| C++17      | Implementação da linguagem |
+| CMake      | Configuração e compilação  |
+| GCC / G++  | Compilador                 |
+| CTest      | Testes automatizados       |
+| Git        | Controle de versão         |
 
-A escolha do C++ permite explorar estruturas de dados, gerenciamento de memória e desempenho, além de oferecer uma base para futuras experiências com compiladores e sistemas embarcados.
+A escolha do C++ permite explorar estruturas de dados, gerenciamento de memória
+e desempenho, além de oferecer uma base para futuras experiências com
+compiladores e sistemas embarcados.

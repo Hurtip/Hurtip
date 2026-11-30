@@ -1,12 +1,16 @@
 # Arrays
 
-A Hurtip possui uma implementação de arrays integrada ao Parser, à AST e ao runtime.
+A Hurtip possui uma implementação de arrays integrada ao Parser, à AST e ao
+runtime.
 
-Os arrays permitem armazenar coleções de valores em uma única variável. Podem conter números, textos, booleanos e diferentes tipos na mesma estrutura. Também podem armazenar outros arrays.
+Os arrays permitem armazenar coleções de valores em uma única variável. Podem
+conter números, textos, booleanos e diferentes tipos na mesma estrutura. Também
+podem armazenar outros arrays.
 
 ## Criação
 
-Arrays são declarados utilizando colchetes `[]`, com elementos separados por vírgulas:
+Arrays são declarados utilizando colchetes `[]`, com elementos separados por
+vírgulas:
 
 ```hurtip
 create numbers = [10, 20, 30, 40, 50]
@@ -24,6 +28,17 @@ create mixed = [10, "Hurtip", true, false]
 
 view(mixed)
 ```
+
+Os arrays também podem armazenar números escritos em notação científica:
+
+```hurtip
+create scientific_numbers = [1e+1, 1E-2, 3.848192e+12]
+
+view(scientific_numbers)
+```
+
+Esses valores são representados internamente como `double`, assim como os demais
+números da linguagem.
 
 ## Acesso por índice
 
@@ -108,7 +123,8 @@ view(matrix[0].length)
 
 ## Exibição
 
-A função `view()` permite exibir arrays completos, incluindo estruturas aninhadas:
+A função `view()` permite exibir arrays completos, incluindo estruturas
+aninhadas:
 
 ```hurtip
 create numbers = [10, 20, 30]
@@ -130,26 +146,27 @@ O interpretador valida o acesso aos arrays. Atualmente, são tratados:
 
 ## Estado dos recursos
 
-| Recurso | Estado |
-|---|---|
-| Criação de arrays | Implementada |
-| Arrays vazios | Implementados |
-| Arrays numéricos | Implementados |
-| Arrays de strings | Implementados |
-| Arrays booleanos | Implementados |
-| Arrays com diferentes tipos | Implementados |
-| Arrays aninhados | Implementados |
-| Acesso por índice | Implementado |
-| Acesso encadeado | Implementado |
-| Atribuição por índice | Implementada |
-| Modificação de arrays aninhados | Implementada |
-| Propriedade `length` | Implementada |
-| Exibição com `view()` | Implementada |
-| Validação de índices | Implementada |
+| Recurso                                      | Estado            |
+| -------------------------------------------- | ----------------- |
+| Criação de arrays                            | Implementada      |
+| Arrays vazios                                | Implementados     |
+| Arrays numéricos                             | Implementados     |
+| Arrays de strings                            | Implementados     |
+| Arrays booleanos                             | Implementados     |
+| Arrays com diferentes tipos                  | Implementados     |
+| Arrays com números em notação científica     | Implementados     |
+| Arrays aninhados                             | Implementados     |
+| Acesso por índice                            | Implementado      |
+| Acesso encadeado                             | Implementado      |
+| Atribuição por índice                        | Implementada      |
+| Modificação de arrays aninhados              | Implementada      |
+| Propriedade `length`                         | Implementada      |
+| Exibição com `view()`                        | Implementada      |
+| Validação de índices                         | Implementada      |
 | `push()`, `pop()`, `remove()` e `contains()` | Não implementados |
-| Iteração com `for` | Não implementada |
-| Concatenação de arrays | Não implementada |
-| Comparação estrutural | Não implementada |
+| Iteração com `for`                           | Não implementada  |
+| Concatenação de arrays                       | Não implementada  |
+| Comparação estrutural                        | Não implementada  |
 
 ## Próximas funcionalidades
 

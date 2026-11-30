@@ -1,6 +1,7 @@
 # Primeiros passos
 
-Este documento explica como preparar o ambiente, compilar o interpretador e executar programas escritos em Hurtip.
+Este documento explica como preparar o ambiente, compilar o interpretador e
+executar programas escritos em Hurtip.
 
 ## Requisitos
 
@@ -50,13 +51,28 @@ Execute:
 
 ### Utilizando loops e incremento
 
-A Hurtip permite executar repetições utilizando `for` e incrementar variáveis com o operador `++`.
+A Hurtip permite executar repetições utilizando `for` e incrementar variáveis
+com o operador `++`.
 
 ```hurtip
 for (create i = 0; i < 5; i++) {
     view(i)
 }
 ```
+
+### Utilizando notação científica
+
+A Hurtip também permite escrever números utilizando notação científica, com `e`
+ou `E` para indicar o expoente de base 10.
+
+```hurtip
+view(1e+1)
+view(1E-2)
+view(3.848192e+12)
+```
+
+Os valores são reconhecidos diretamente pelo Lexer e representados internamente
+como `double`.
 
 ## Executar os testes
 

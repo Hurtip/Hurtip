@@ -1,0 +1,9 @@
+import "string"
+
+view(string.includes("programacao", "grama"))
+view(string.includes("programacao", "xyz"))
+view(string.includes("programacao", ""))
+
+view(string.startsWith("programacao", "pro"))
+view(string.startsWith("programacao", "grama"))
+view(string.startsWith("programacao", ""))

@@ -1,0 +1,7 @@
+import "string"
+
+view(string.toNumber("123"))
+view(string.toNumber("12.5"))
+view(string.toNumber("-42"))
+view(string.toNumber("+42"))
+view(string.toNumber("-3.14"))
