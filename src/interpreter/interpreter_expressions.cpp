@@ -542,23 +542,21 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         if (imported != importedLibraries.end())
         {
-            auto library = nativeLibraries.find(imported->second);
-
-            if (library == nativeLibraries.end())
+            if (!nativeRegistry.hasLibrary(imported->second))
             {
                 throw std::runtime_error("Native library not registered: " + imported->second);
             }
 
-            auto native = library->second.find(functionName);
+            const auto* native = nativeRegistry.findFunction(imported->second, functionName);
 
-            if (native == library->second.end())
+            if (!native)
             {
                 throw std::runtime_error("Line " + std::to_string(expression.line) +
                                          ": Unknown function '" + functionName + "' in library '" +
                                          imported->second + "'");
             }
 
-            nativeFunction = native->second;
+            nativeFunction = *native;
         }
         else
         {

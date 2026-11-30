@@ -805,6 +805,7 @@ add_executable(interpreter_module_recovery_tests
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter.cpp
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter_expressions.cpp
     ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
@@ -1292,4 +1293,27 @@ add_hurtip_error_test(
     math_PHI_invalid_arguments
     tests/import/math/validation/invalid_arguments/math_PHI_invalid_arguments_test.hurtip
     "PHI takes no arguments"
+)
+
+# Native registry unit tests
+
+add_executable(native_registry_tests
+    modules/native_registry_test.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
+)
+
+target_include_directories(native_registry_tests
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+)
+
+if(MSVC)
+    target_compile_options(native_registry_tests PRIVATE /W4)
+else()
+    target_compile_options(native_registry_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(
+    NAME native_registry_unit_tests
+    COMMAND native_registry_tests
 )

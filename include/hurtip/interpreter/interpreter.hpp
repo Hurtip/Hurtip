@@ -1,11 +1,10 @@
-
 #pragma once
 
 #include "hurtip/ast/ast.hpp"
 #include "hurtip/environment/environment.hpp"
+#include "hurtip/modules/native_registry.hpp"
 
 #include <filesystem>
-#include <functional>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -14,95 +13,76 @@
 
 namespace hurtip
 {
-    class Interpreter
-    {
-    public:
-        using NativeFunction =
-            std::function<RuntimeValue(
-                const std::vector<RuntimeValue> &)>;
 
-        using NativeFunctionRegistry =
-            std::unordered_map<std::string, NativeFunction>;
+class Interpreter
+{
+public:
+    using NativeFunction = hurtip::NativeFunction;
 
-        void interpret(
-            const std::vector<std::unique_ptr<ASTNode>> &statements);
+    using NativeFunctionRegistry = hurtip::NativeFunctionRegistry;
 
-        void interpret(
-            const std::vector<std::unique_ptr<ASTNode>> &statements,
-            const std::filesystem::path &sourcePath);
+    void interpret(const std::vector<std::unique_ptr<ASTNode>>& statements);
 
-        void registerLibrary(
-            const std::string &name,
-            NativeFunctionRegistry functions);
+    void interpret(const std::vector<std::unique_ptr<ASTNode>>& statements,
+                   const std::filesystem::path& sourcePath);
 
-    private:
-        using FunctionRegistry =
-            std::unordered_map<
-                std::string,
-                const FunctionDeclaration *>;
+    void registerLibrary(const std::string& name, NativeFunctionRegistry functions);
 
-        // Variable environments
-        std::shared_ptr<Environment> globalEnvironment =
-            std::make_shared<Environment>();
+private:
+    using FunctionRegistry = std::unordered_map<std::string, const FunctionDeclaration*>;
 
-        std::shared_ptr<Environment> currentEnvironment =
-            globalEnvironment;
+    // Variable environments
+    std::shared_ptr<Environment> globalEnvironment = std::make_shared<Environment>();
 
-        // Global functions
-        FunctionRegistry functions;
+    std::shared_ptr<Environment> currentEnvironment = globalEnvironment;
 
-        // Hurtip module namespaces
-        std::unordered_map<std::string, FunctionRegistry> namespaces;
+    // Global functions
+    FunctionRegistry functions;
 
-        // Native libraries
-        std::unordered_map<
-            std::string,
-            NativeFunctionRegistry>
-            nativeLibraries;
+    // Hurtip module namespaces
+    std::unordered_map<std::string, FunctionRegistry> namespaces;
 
-        // Imported library aliases
-        std::unordered_map<std::string, std::string> importedLibraries;
+    // Native library registry
+    NativeRegistry nativeRegistry;
 
-        // Module path -> functions declared by that module
-        std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
+    // Imported library aliases
+    std::unordered_map<std::string, std::string> importedLibraries;
 
-        // Module path -> persistent variable environment
-        std::unordered_map<
-            std::string,
-            std::shared_ptr<Environment>>
-            moduleEnvironments;
+    // Module path -> functions declared by that module
+    std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
 
-        // Namespace alias -> module path
-        std::unordered_map<std::string, std::string> namespaceModuleKeys;
+    // Module path -> persistent variable environment
+    std::unordered_map<std::string, std::shared_ptr<Environment>> moduleEnvironments;
 
-        // Keeps module ASTs alive at stable addresses.
-        std::vector<
-            std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>>>
-            moduleStatements;
+    // Namespace alias -> module path
+    std::unordered_map<std::string, std::string> namespaceModuleKeys;
 
-        // Module execution context
-        std::filesystem::path currentFilePath;
-        std::string currentNamespace;
+    // Keeps module ASTs alive at stable addresses.
+    std::vector<std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>>> moduleStatements;
 
-        // Module loading state
-        std::unordered_set<std::string> loadedModules;
-        std::unordered_set<std::string> loadingModules;
+    // Module execution context
+    std::filesystem::path currentFilePath;
+    std::string currentNamespace;
 
-        void execute(const ASTNode &statement);
+    // Module loading state
+    std::unordered_set<std::string> loadedModules;
+    std::unordered_set<std::string> loadingModules;
 
-        void executeStatements(
-            const std::vector<std::unique_ptr<ASTNode>> &statements);
+    void execute(const ASTNode& statement);
 
-        void executeLoad(const LoadStatement &statement);
+    void executeStatements(const std::vector<std::unique_ptr<ASTNode>>& statements);
 
-        void executeImport(const ImportStatement &statement);
+    void executeLoad(const LoadStatement& statement);
 
-        RuntimeValue evaluate(const Expression &expression);
+    void executeImport(const ImportStatement& statement);
 
-        RuntimeValue evaluateBinary(const BinaryExpression &expression);
+    RuntimeValue evaluate(const Expression& expression);
 
-        RuntimeValue evaluateUnary(const UnaryExpression &expression);
+    RuntimeValue evaluateBinary(const BinaryExpression& expression);
 
-        RuntimeValue executeCall(const CallExpression &expression);
-    };
-}
+    RuntimeValue evaluateUnary(const UnaryExpression& expression);
+
+    RuntimeValue executeCall(const CallExpression& expression);
+};
+
+} // namespace hurtip
