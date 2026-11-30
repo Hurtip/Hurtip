@@ -4,9 +4,11 @@
 
 namespace hurtip
 {
-    void registerStandardLibraries(Interpreter &interpreter)
-    {
-        registerMathLibrary(interpreter);
-        registerStringLibrary(interpreter);
-    }
+
+void registerStandardLibraries(NativeRegistry& registry)
+{
+    registerMathLibrary(registry);
+    registerStringLibrary(registry);
 }
+
+} // namespace hurtip

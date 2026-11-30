@@ -26,6 +26,13 @@ struct ContinueSignal
 };
 } // namespace
 
+// Interpreter construction
+
+Interpreter::Interpreter(NativeRegistry registry)
+    : nativeRegistry(std::move(registry))
+{
+}
+
 // Interpreter entry points
 
 void Interpreter::interpret(const std::vector<std::unique_ptr<ASTNode>>& statements)

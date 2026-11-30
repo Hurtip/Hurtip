@@ -1,3 +1,4 @@
+
 #pragma once
 
 #include "hurtip/ast/ast.hpp"
@@ -20,6 +21,11 @@ public:
     using NativeFunction = hurtip::NativeFunction;
 
     using NativeFunctionRegistry = hurtip::NativeFunctionRegistry;
+
+    // Constructors
+    Interpreter() = default;
+
+    explicit Interpreter(NativeRegistry registry);
 
     void interpret(const std::vector<std::unique_ptr<ASTNode>>& statements);
 

@@ -1,8 +1,10 @@
 #pragma once
 
-#include "hurtip/interpreter/interpreter.hpp"
+#include "hurtip/modules/native_registry.hpp"
 
 namespace hurtip
 {
-    void registerMathLibrary(Interpreter &interpreter);
-}
+
+void registerMathLibrary(NativeRegistry& registry);
+
+} // namespace hurtip

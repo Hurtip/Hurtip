@@ -1317,3 +1317,31 @@ add_test(
     NAME native_registry_unit_tests
     COMMAND native_registry_tests
 )
+
+
+# Standard library unit tests
+
+add_executable(standard_library_tests
+    modules/standard_library_test.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
+    ${PROJECT_SOURCE_DIR}/src/numeric/numeric.cpp
+)
+
+target_include_directories(standard_library_tests
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+)
+
+if(MSVC)
+    target_compile_options(standard_library_tests PRIVATE /W4)
+else()
+    target_compile_options(standard_library_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(
+    NAME standard_library_unit_tests
+    COMMAND standard_library_tests
+)

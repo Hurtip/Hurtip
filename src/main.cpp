@@ -1,18 +1,20 @@
 
-#include <iostream>
-#include <fstream>
-#include <sstream>
-#include <string>
-#include <vector>
 #include <exception>
 #include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
 
-#include "hurtip/lexer/lexer.hpp"
-#include "hurtip/parser/parser.hpp"
 #include "hurtip/interpreter/interpreter.hpp"
+#include "hurtip/lexer/lexer.hpp"
 #include "hurtip/libraries/standard_library.hpp"
+#include "hurtip/modules/native_registry.hpp"
+#include "hurtip/parser/parser.hpp"
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     if (argc < 2)
     {
@@ -26,8 +28,7 @@ int main(int argc, char *argv[])
 
     if (!file.is_open())
     {
-        std::cerr << "Error: Could not open file: "
-                  << filePath << '\n';
+        std::cerr << "Error: Could not open file: " << filePath << '\n';
         return 1;
     }
 
@@ -46,20 +47,20 @@ int main(int argc, char *argv[])
         hurtip::Parser parser(tokens);
         auto statements = parser.parse();
 
-        // Interpreter
-        hurtip::Interpreter interpreter;
+        // Native library registry
+        hurtip::NativeRegistry registry;
 
         // Register standard libraries
-        hurtip::registerStandardLibraries(interpreter);
+        hurtip::registerStandardLibraries(registry);
 
-        interpreter.interpret(
-            statements,
-            std::filesystem::absolute(filePath));
+        // Interpreter
+        hurtip::Interpreter interpreter(std::move(registry));
+
+        interpreter.interpret(statements, std::filesystem::absolute(filePath));
     }
-    catch (const std::exception &error)
+    catch (const std::exception& error)
     {
-        std::cerr << "Hurtip Error: "
-                  << error.what() << '\n';
+        std::cerr << "Hurtip Error: " << error.what() << '\n';
 
         return 1;
     }
