@@ -1,22 +1,14 @@
 
 #pragma once
 
+#include "hurtip/runtime/value.hpp"
+
 #include <memory>
 #include <string>
 #include <unordered_map>
-#include <variant>
-#include <vector>
 
 namespace hurtip
 {
-struct ArrayValue;
-
-using RuntimeValue = std::variant<std::string, double, bool, std::shared_ptr<ArrayValue>>;
-
-struct ArrayValue
-{
-    std::vector<RuntimeValue> elements;
-};
 
 class Environment
 {
@@ -36,4 +28,5 @@ private:
 
     std::shared_ptr<Environment> parent;
 };
+
 } // namespace hurtip
