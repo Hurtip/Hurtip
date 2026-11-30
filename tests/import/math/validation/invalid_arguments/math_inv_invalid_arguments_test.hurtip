@@ -1,0 +1,2 @@
+import "math"
+view(math.inv(1, 1))

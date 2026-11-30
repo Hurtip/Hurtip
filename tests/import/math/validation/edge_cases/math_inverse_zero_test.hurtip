@@ -1,0 +1,4 @@
+import "math"
+
+create result = math.inv(0)
+view(result)

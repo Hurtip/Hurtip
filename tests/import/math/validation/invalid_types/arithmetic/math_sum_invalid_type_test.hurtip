@@ -1,0 +1,3 @@
+import "math"
+
+view(math.sum("hello", 10))
