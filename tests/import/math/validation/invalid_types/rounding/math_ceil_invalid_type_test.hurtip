@@ -1,0 +1,2 @@
+import "math"
+view(math.ceil("invalid"))
