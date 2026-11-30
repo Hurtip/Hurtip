@@ -4,6 +4,7 @@
 #include "hurtip/ast/ast.hpp"
 #include "hurtip/environment/environment.hpp"
 #include "hurtip/modules/module_manager.hpp"
+#include "hurtip/modules/function_registry.hpp"
 
 #include <filesystem>
 #include <memory>
@@ -35,8 +36,6 @@ public:
     void registerLibrary(const std::string& name, NativeFunctionRegistry functions);
 
 private:
-    using FunctionRegistry = std::unordered_map<std::string, const FunctionDeclaration*>;
-
     // Variable environments
     std::shared_ptr<Environment> globalEnvironment = std::make_shared<Environment>();
 
@@ -45,23 +44,14 @@ private:
     // Global functions
     FunctionRegistry functions;
 
-    // Hurtip module namespaces
-    std::unordered_map<std::string, FunctionRegistry> namespaces;
-
     // Module manager
     ModuleManager moduleManager;
-
-    // Imported library aliases
-    std::unordered_map<std::string, std::string> importedLibraries;
 
     // Module path -> functions declared by that module
     std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
 
     // Module path -> persistent variable environment
     std::unordered_map<std::string, std::shared_ptr<Environment>> moduleEnvironments;
-
-    // Namespace alias -> module path
-    std::unordered_map<std::string, std::string> namespaceModuleKeys;
 
     // Keeps module ASTs alive at stable addresses.
     std::vector<std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>>> moduleStatements;

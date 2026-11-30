@@ -1,0 +1,3 @@
+load "first.hurtip" as first
+load "second.hurtip" as second
+load "second.hurtip" as first

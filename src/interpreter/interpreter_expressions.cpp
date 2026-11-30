@@ -493,13 +493,13 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         if (!currentNamespace.empty())
         {
-            auto namespaceIterator = namespaces.find(currentNamespace);
+            const auto* namespaceFunctions = moduleManager.findModuleNamespace(currentNamespace);
 
-            if (namespaceIterator != namespaces.end())
+            if (namespaceFunctions != nullptr)
             {
-                auto functionIterator = namespaceIterator->second.find(functionName);
+                auto functionIterator = namespaceFunctions->find(functionName);
 
-                if (functionIterator != namespaceIterator->second.end())
+                if (functionIterator != namespaceFunctions->end())
                 {
                     function = functionIterator->second;
                     targetNamespace = currentNamespace;
@@ -538,22 +538,22 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         // Check imported native libraries first.
 
-        auto imported = importedLibraries.find(targetNamespace);
+        const auto* imported = moduleManager.findNativeAlias(targetNamespace);
 
-        if (imported != importedLibraries.end())
+        if (imported != nullptr)
         {
-            if (!moduleManager.hasNativeLibrary(imported->second))
+            if (!moduleManager.hasNativeLibrary(*imported))
             {
-                throw std::runtime_error("Native library not registered: " + imported->second);
+                throw std::runtime_error("Native library not registered: " + *imported);
             }
 
-            const auto* native = moduleManager.findNativeFunction(imported->second, functionName);
+            const auto* native = moduleManager.findNativeFunction(*imported, functionName);
 
             if (!native)
             {
                 throw std::runtime_error("Line " + std::to_string(expression.line) +
                                          ": Unknown function '" + functionName + "' in library '" +
-                                         imported->second + "'");
+                                         *imported + "'");
             }
 
             nativeFunction = *native;
@@ -562,17 +562,17 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
         {
             // Existing Hurtip module namespace.
 
-            auto namespaceIterator = namespaces.find(targetNamespace);
+            const auto* namespaceFunctions = moduleManager.findModuleNamespace(targetNamespace);
 
-            if (namespaceIterator == namespaces.end())
+            if (namespaceFunctions == nullptr)
             {
                 throw std::runtime_error("Line " + std::to_string(expression.line) +
                                          ": Unknown namespace: " + targetNamespace);
             }
 
-            auto functionIterator = namespaceIterator->second.find(functionName);
+            auto functionIterator = namespaceFunctions->find(functionName);
 
-            if (functionIterator == namespaceIterator->second.end())
+            if (functionIterator == namespaceFunctions->end())
             {
                 throw std::runtime_error("Line " + std::to_string(expression.line) +
                                          ": Unknown function '" + functionName +
@@ -658,11 +658,11 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         if (!targetNamespace.empty())
         {
-            auto moduleKey = namespaceModuleKeys.find(targetNamespace);
+            const auto* moduleKey = moduleManager.findModuleKey(targetNamespace);
 
-            if (moduleKey != namespaceModuleKeys.end())
+            if (moduleKey != nullptr)
             {
-                auto moduleEnvironment = moduleEnvironments.find(moduleKey->second);
+                auto moduleEnvironment = moduleEnvironments.find(*moduleKey);
 
                 if (moduleEnvironment != moduleEnvironments.end())
                 {

@@ -253,15 +253,15 @@ void Interpreter::execute(const ASTNode& statement)
 
         if (!currentNamespace.empty())
         {
-            auto namespaceIterator = namespaces.find(currentNamespace);
+            auto* namespaceFunctions = moduleManager.findModuleNamespace(currentNamespace);
 
-            if (namespaceIterator == namespaces.end())
+            if (namespaceFunctions == nullptr)
             {
                 throw std::runtime_error("Line " + std::to_string(function->line) +
                                          ": Namespace not initialized: " + currentNamespace);
             }
 
-            registry = &namespaceIterator->second;
+            registry = namespaceFunctions;
         }
 
         if (registry->find(function->name) != registry->end())
@@ -509,9 +509,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     // A module cannot reuse an alias assigned to a native library.
 
-    auto existingImport = importedLibraries.find(alias);
-
-    if (existingImport != importedLibraries.end())
+    if (moduleManager.hasNativeAlias(alias))
     {
         throw std::runtime_error("Line " + std::to_string(statement.line) +
                                  ": Namespace already imported: " + alias);
@@ -519,14 +517,12 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     // A namespace cannot be reused for a different module.
 
-    auto existingNamespace = namespaces.find(alias);
+    const auto* existingModuleKey = moduleManager.findModuleKey(alias);
 
-    if (existingNamespace != namespaces.end())
+    if (existingModuleKey != nullptr)
     {
-        auto existingModule = moduleFunctions.find(moduleKey);
-
-        if (existingModule == moduleFunctions.end() ||
-            existingNamespace->second != existingModule->second)
+        if (*existingModuleKey != moduleKey ||
+            loadedModules.find(moduleKey) == loadedModules.end())
         {
             throw std::runtime_error("Line " + std::to_string(statement.line) +
                                      ": Namespace already declared: " + alias);
@@ -537,8 +533,12 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     if (loadedModules.find(moduleKey) != loadedModules.end())
     {
-        namespaces[alias] = moduleFunctions.at(moduleKey);
-        namespaceModuleKeys[alias] = moduleKey;
+        if (!moduleManager.registerModuleNamespace(
+                alias, moduleKey, moduleFunctions.at(moduleKey)))
+        {
+            throw std::runtime_error("Line " + std::to_string(statement.line) +
+                                     ": Namespace already declared: " + alias);
+        }
 
         return;
     }
@@ -570,24 +570,48 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     const std::string source = buffer.str();
 
-    loadingModules.insert(moduleKey);
+    std::filesystem::path previousFilePath = currentFilePath;
 
-    const std::filesystem::path previousFilePath = currentFilePath;
+    std::string previousNamespace = currentNamespace;
 
-    const std::string previousNamespace = currentNamespace;
+    auto previousEnvironment = currentEnvironment;
 
-    const auto previousEnvironment = currentEnvironment;
+    bool contextRestored = false;
 
-    // Create the namespace and persistent environment.
+    // Restore the previous context without allocating memory.
 
-    namespaces.emplace(alias, FunctionRegistry{});
+    const auto restoreContext = [&]() noexcept
+    {
+        if (contextRestored)
+        {
+            return;
+        }
 
-    namespaceModuleKeys[alias] = moduleKey;
+        currentFilePath.swap(previousFilePath);
+        currentNamespace.swap(previousNamespace);
+        currentEnvironment.swap(previousEnvironment);
 
-    moduleEnvironments[moduleKey] = std::make_shared<Environment>(globalEnvironment);
+        contextRestored = true;
+    };
+
+    // Keep the module AST alive during failure recovery.
+
+    std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>> module;
 
     try
     {
+        loadingModules.insert(moduleKey);
+
+        // Create the namespace and persistent environment.
+
+        if (!moduleManager.registerModuleNamespace(alias, moduleKey))
+        {
+            throw std::runtime_error("Line " + std::to_string(statement.line) +
+                                     ": Namespace already declared: " + alias);
+        }
+
+        moduleEnvironments[moduleKey] = std::make_shared<Environment>(globalEnvironment);
+
         Lexer lexer(source);
 
         std::vector<Token> tokens = lexer.tokenize();
@@ -598,7 +622,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         // Keep the module AST locally until execution succeeds.
 
-        auto module =
+        module =
             std::make_unique<std::vector<std::unique_ptr<ASTNode>>>(std::move(statements));
 
         const auto* modulePointer = module.get();
@@ -613,34 +637,39 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         // Save the module's function registry.
 
-        moduleFunctions[moduleKey] = namespaces.at(alias);
+        const auto* namespaceFunctions =
+            moduleManager.findModuleNamespace(alias);
+
+        if (namespaceFunctions == nullptr)
+        {
+            throw std::runtime_error("Line " + std::to_string(statement.line) +
+                                     ": Namespace not initialized: " + alias);
+        }
+
+        moduleFunctions[moduleKey] = *namespaceFunctions;
+
+        // Restore the previous execution context.
+
+        restoreContext();
+
+        loadedModules.insert(moduleKey);
+        loadingModules.erase(moduleKey);
 
         // Keep the successfully executed module AST alive.
 
         moduleStatements.push_back(std::move(module));
-
-        // Restore the previous execution context.
-
-        currentFilePath = previousFilePath;
-        currentNamespace = previousNamespace;
-        currentEnvironment = previousEnvironment;
-
-        loadingModules.erase(moduleKey);
-        loadedModules.insert(moduleKey);
     }
     catch (...)
     {
         // Restore the previous execution context.
 
-        currentFilePath = previousFilePath;
-        currentNamespace = previousNamespace;
-        currentEnvironment = previousEnvironment;
+        restoreContext();
 
         loadingModules.erase(moduleKey);
+        loadedModules.erase(moduleKey);
 
         moduleFunctions.erase(moduleKey);
-        namespaces.erase(alias);
-        namespaceModuleKeys.erase(alias);
+        moduleManager.removeModuleNamespace(alias);
         moduleEnvironments.erase(moduleKey);
 
         throw;
@@ -657,29 +686,20 @@ void Interpreter::executeImport(const ImportStatement& statement)
                                  ": Unknown native library: " + statement.name);
     }
 
-    const std::string alias = statement.alias.empty() ? statement.name : statement.alias;
+    const std::string alias =
+        statement.alias.empty() ? statement.name : statement.alias;
 
     // A native library cannot reuse an alias assigned to a module.
-
-    if (namespaces.find(alias) != namespaces.end())
+    if (moduleManager.hasModuleNamespace(alias))
     {
         throw std::runtime_error("Line " + std::to_string(statement.line) +
                                  ": Namespace already declared: " + alias);
     }
 
-    auto existingImport = importedLibraries.find(alias);
-
-    if (existingImport != importedLibraries.end())
+    if (!moduleManager.registerNativeAlias(alias, statement.name))
     {
-        if (existingImport->second == statement.name)
-        {
-            return;
-        }
-
         throw std::runtime_error("Line " + std::to_string(statement.line) +
                                  ": Namespace already imported: " + alias);
     }
-
-    importedLibraries.emplace(alias, statement.name);
 }
 } // namespace hurtip

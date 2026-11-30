@@ -1,0 +1,2 @@
+load "first.hurtip" as shared
+import "math" as shared

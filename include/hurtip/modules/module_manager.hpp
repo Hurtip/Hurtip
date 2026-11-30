@@ -1,8 +1,11 @@
 #pragma once
 
 #include "hurtip/modules/native_registry.hpp"
+#include "hurtip/modules/function_registry.hpp"
+#include "hurtip/modules/module_namespace.hpp"
 
 #include <string>
+#include <unordered_map>
 
 namespace hurtip
 {
@@ -25,8 +28,42 @@ public:
         const std::string& libraryName,
         const std::string& functionName) const;
 
+    bool registerNativeAlias(
+        const std::string& alias,
+        const std::string& libraryName);
+
+    const std::string* findNativeAlias(
+        const std::string& alias) const;
+
+    bool hasNativeAlias(
+        const std::string& alias) const;
+
+    bool registerModuleNamespace(
+        const std::string& alias,
+        const std::string& moduleKey,
+        FunctionRegistry functions = {});
+
+    bool hasModuleNamespace(
+        const std::string& alias) const;
+
+    FunctionRegistry* findModuleNamespace(
+        const std::string& alias);
+
+    const FunctionRegistry* findModuleNamespace(
+        const std::string& alias) const;
+
+    const std::string* findModuleKey(
+        const std::string& alias) const;
+
+    bool removeModuleNamespace(
+        const std::string& alias);
+
 private:
     NativeRegistry nativeRegistry;
+
+    std::unordered_map<std::string, std::string> nativeAliases;
+
+    std::unordered_map<std::string, ModuleNamespace> moduleNamespaces;
 };
 
 } // namespace hurtip

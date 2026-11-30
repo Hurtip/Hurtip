@@ -68,6 +68,10 @@ definidos nos documentos do projeto.
 - [Política de revisão](docs/governance/REVIEW-POLICY.md) — procedimentos e
   critérios para revisão de código.
 
+## Library System
+
+- [Arquitetura e desenvolvimento do sistema de bibliotecas](docs/library-system/README.md)
+
 ## Tecnologias
 
 C++17, CMake, GCC/G++, CTest e Visual Studio Code.

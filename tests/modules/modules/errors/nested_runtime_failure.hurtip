@@ -1,0 +1,8 @@
+load "../nested/helpers/calculator.hurtip" as dependency
+
+function temporaryParent()
+{
+    return 200
+}
+
+load "runtime_failure.hurtip" as nested_failed

@@ -1370,3 +1370,37 @@ add_test(
     NAME module_manager_unit_tests
     COMMAND module_manager_tests
 )
+
+# Module namespace integration tests
+
+add_hurtip_error_test(
+    module_no_functions_alias_conflict
+    tests/modules/modules/namespaces/no_functions_alias_conflict_test.hurtip
+    "Namespace already declared: first"
+)
+
+add_hurtip_success_test(
+    module_no_functions_repeated_load
+    tests/modules/modules/namespaces/no_functions_repeated_load_test.hurtip
+    [=[First
+Success]=]
+)
+
+add_hurtip_success_test(
+    module_no_functions_multiple_aliases
+    tests/modules/modules/namespaces/no_functions_multiple_aliases_test.hurtip
+    [=[First
+Success]=]
+)
+
+add_hurtip_error_test(
+    module_conflict_with_native_alias
+    tests/modules/modules/namespaces/module_native_conflict_test.hurtip
+    "Namespace already imported: shared"
+)
+
+add_hurtip_error_test(
+    native_alias_conflict_with_module
+    tests/modules/modules/namespaces/native_module_conflict_test.hurtip
+    "Namespace already declared: shared"
+)

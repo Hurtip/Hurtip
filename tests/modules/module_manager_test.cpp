@@ -270,6 +270,580 @@ namespace
             "First library leaked into second manager");
     }
 
+
+    void testNativeAliasRegistration()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+
+        require(
+            manager.registerNativeAlias("t", "test"),
+            "Native alias registration failed");
+
+        require(
+            manager.hasNativeAlias("t"),
+            "Registered native alias was not found");
+    }
+
+    void testNativeAliasLookup()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+        manager.registerNativeAlias("t", "test");
+
+        const auto* library = manager.findNativeAlias("t");
+
+        require(
+            library != nullptr && *library == "test",
+            "Native alias resolved to an unexpected library");
+    }
+
+    void testUnknownNativeAlias()
+    {
+        ModuleManager manager;
+
+        require(
+            !manager.hasNativeAlias("unknown"),
+            "Unknown native alias should not exist");
+
+        require(
+            manager.findNativeAlias("unknown") == nullptr,
+            "Unknown native alias returned a library");
+    }
+
+    void testRepeatedNativeAlias()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+
+        require(
+            manager.registerNativeAlias("t", "test"),
+            "Initial alias registration failed");
+
+        require(
+            manager.registerNativeAlias("t", "test"),
+            "Repeated alias registration should be accepted");
+
+        const auto* library = manager.findNativeAlias("t");
+
+        require(
+            library != nullptr && *library == "test",
+            "Repeated registration changed the alias");
+    }
+
+    void testNativeAliasConflict()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("first", createTestLibrary());
+        manager.registerNativeLibrary("second", createTestLibrary());
+
+        require(
+            manager.registerNativeAlias("shared", "first"),
+            "Initial alias registration failed");
+
+        require(
+            !manager.registerNativeAlias("shared", "second"),
+            "Conflicting alias registration was accepted");
+
+        const auto* library = manager.findNativeAlias("shared");
+
+        require(
+            library != nullptr && *library == "first",
+            "Conflicting registration replaced the original alias");
+    }
+
+    void testEmptyNativeAlias()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+
+        expectRuntimeError(
+            [&]()
+            {
+                manager.registerNativeAlias("", "test");
+            },
+            "Empty native alias was accepted");
+
+        require(
+            !manager.hasNativeAlias(""),
+            "Empty native alias was registered");
+    }
+
+    void testAliasForUnknownLibrary()
+    {
+        ModuleManager manager;
+
+        expectRuntimeError(
+            [&]()
+            {
+                manager.registerNativeAlias("missing", "unknown");
+            },
+            "Alias for an unknown library was accepted");
+
+        require(
+            !manager.hasNativeAlias("missing"),
+            "Invalid alias was partially registered");
+    }
+
+    void testMultipleNativeAliases()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+
+        require(
+            manager.registerNativeAlias("first", "test"),
+            "First alias registration failed");
+
+        require(
+            manager.registerNativeAlias("second", "test"),
+            "Second alias registration failed");
+
+        const auto* first = manager.findNativeAlias("first");
+        const auto* second = manager.findNativeAlias("second");
+
+        require(
+            first != nullptr && second != nullptr &&
+            *first == "test" && *second == "test",
+            "Multiple aliases did not resolve to the same library");
+    }
+
+    void testNativeFunctionThroughAlias()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+        manager.registerNativeAlias("t", "test");
+
+        const auto* library = manager.findNativeAlias("t");
+
+        require(
+            library != nullptr,
+            "Native alias was not found");
+
+        const auto* function =
+            manager.findNativeFunction(*library, "answer");
+
+        require(
+            function != nullptr,
+            "Native function was not found through alias");
+
+        const RuntimeValue result = (*function)({});
+        const auto* value = std::get_if<double>(&result);
+
+        require(
+            value != nullptr && *value == 42.0,
+            "Native function returned an unexpected result");
+    }
+
+    void testNativeAliasIsolation()
+    {
+        ModuleManager first;
+        ModuleManager second;
+
+        first.registerNativeLibrary("first", createTestLibrary());
+        second.registerNativeLibrary("second", createTestLibrary());
+
+        require(
+            first.registerNativeAlias("shared", "first"),
+            "First manager alias registration failed");
+
+        require(
+            !second.hasNativeAlias("shared"),
+            "Alias leaked into the second manager");
+
+        require(
+            second.registerNativeAlias("shared", "second"),
+            "Second manager alias registration failed");
+
+        const auto* firstLibrary = first.findNativeAlias("shared");
+        const auto* secondLibrary = second.findNativeAlias("shared");
+
+        require(
+            firstLibrary != nullptr && *firstLibrary == "first",
+            "First manager alias was affected");
+
+        require(
+            secondLibrary != nullptr && *secondLibrary == "second",
+            "Second manager alias was affected");
+    }
+
+    void testModuleNamespaceRegistration()
+    {
+        ModuleManager manager;
+
+        require(
+            manager.registerModuleNamespace("m", "/modules/test.hurtip"),
+            "Module namespace registration failed");
+
+        require(
+            manager.hasModuleNamespace("m"),
+            "Registered module namespace was not found");
+    }
+
+    void testModuleNamespaceLookup()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace("m", "/modules/test.hurtip");
+
+        const auto* functions = manager.findModuleNamespace("m");
+
+        require(
+            functions != nullptr,
+            "Module namespace was not found");
+
+        require(
+            functions->empty(),
+            "New module namespace should have an empty registry");
+    }
+
+    void testUnknownModuleNamespace()
+    {
+        ModuleManager manager;
+
+        require(
+            !manager.hasModuleNamespace("unknown"),
+            "Unknown module namespace should not exist");
+
+        require(
+            manager.findModuleNamespace("unknown") == nullptr,
+            "Unknown namespace returned a function registry");
+
+        require(
+            manager.findModuleKey("unknown") == nullptr,
+            "Unknown namespace returned a module key");
+    }
+
+    void testModuleKeyLookup()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace("m", "/modules/test.hurtip");
+
+        const auto* key = manager.findModuleKey("m");
+
+        require(
+            key != nullptr && *key == "/modules/test.hurtip",
+            "Namespace resolved to an unexpected module key");
+    }
+
+    void testRepeatedModuleNamespace()
+    {
+        ModuleManager manager;
+
+        require(
+            manager.registerModuleNamespace("m", "/modules/test.hurtip"),
+            "Initial namespace registration failed");
+
+        require(
+            manager.registerModuleNamespace("m", "/modules/test.hurtip"),
+            "Repeated namespace registration should be accepted");
+
+        const auto* key = manager.findModuleKey("m");
+
+        require(
+            key != nullptr && *key == "/modules/test.hurtip",
+            "Repeated registration changed the module key");
+    }
+
+    void testModuleNamespaceConflict()
+    {
+        ModuleManager manager;
+
+        require(
+            manager.registerModuleNamespace("m", "/modules/first.hurtip"),
+            "Initial namespace registration failed");
+
+        require(
+            !manager.registerModuleNamespace("m", "/modules/second.hurtip"),
+            "Conflicting namespace registration was accepted");
+
+        const auto* key = manager.findModuleKey("m");
+
+        require(
+            key != nullptr && *key == "/modules/first.hurtip",
+            "Conflicting registration replaced the original namespace");
+    }
+
+    void testEmptyModuleNamespaceAlias()
+    {
+        ModuleManager manager;
+
+        expectRuntimeError(
+            [&]()
+            {
+                manager.registerModuleNamespace("", "/modules/test.hurtip");
+            },
+            "Empty module namespace alias was accepted");
+
+        require(
+            !manager.hasModuleNamespace(""),
+            "Invalid namespace alias was registered");
+    }
+
+    void testEmptyModuleKey()
+    {
+        ModuleManager manager;
+
+        expectRuntimeError(
+            [&]()
+            {
+                manager.registerModuleNamespace("m", "");
+            },
+            "Empty module key was accepted");
+
+        require(
+            !manager.hasModuleNamespace("m"),
+            "Invalid module namespace was partially registered");
+    }
+
+    void testMultipleModuleAliases()
+    {
+        ModuleManager manager;
+
+        require(
+            manager.registerModuleNamespace("first", "/modules/test.hurtip"),
+            "First module alias registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", "/modules/test.hurtip"),
+            "Second module alias registration failed");
+
+        const auto* first = manager.findModuleKey("first");
+        const auto* second = manager.findModuleKey("second");
+
+        require(
+            first != nullptr && second != nullptr &&
+            *first == *second &&
+            *first == "/modules/test.hurtip",
+            "Module aliases did not resolve to the same module");
+    }
+
+    void testModuleNamespaceRemoval()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace("m", "/modules/test.hurtip");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Module namespace removal failed");
+
+        require(
+            !manager.hasModuleNamespace("m"),
+            "Removed namespace still exists");
+
+        require(
+            manager.findModuleNamespace("m") == nullptr,
+            "Removed namespace retained its function registry");
+
+        require(
+            manager.findModuleKey("m") == nullptr,
+            "Removed namespace retained its module key");
+    }
+
+    void testUnknownModuleNamespaceRemoval()
+    {
+        ModuleManager manager;
+
+        require(
+            !manager.removeModuleNamespace("unknown"),
+            "Removing an unknown namespace should return false");
+    }
+
+    void testModuleNamespaceReuse()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace("m", "/modules/first.hurtip");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Original namespace removal failed");
+
+        require(
+            manager.registerModuleNamespace("m", "/modules/second.hurtip"),
+            "Removed namespace alias could not be reused");
+
+        const auto* key = manager.findModuleKey("m");
+
+        require(
+            key != nullptr && *key == "/modules/second.hurtip",
+            "Reused alias resolved to an unexpected module");
+    }
+
+    void testModuleConflictWithNativeAlias()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+        manager.registerNativeAlias("shared", "test");
+
+        require(
+            !manager.registerModuleNamespace(
+                "shared", "/modules/test.hurtip"),
+            "Module namespace reused an existing native alias");
+
+        require(
+            !manager.hasModuleNamespace("shared"),
+            "Conflicting module namespace was registered");
+
+        const auto* library = manager.findNativeAlias("shared");
+
+        require(
+            library != nullptr && *library == "test",
+            "Original native alias was affected");
+    }
+
+    void testNativeAliasConflictWithModule()
+    {
+        ModuleManager manager;
+
+        manager.registerNativeLibrary("test", createTestLibrary());
+        manager.registerModuleNamespace("shared", "/modules/test.hurtip");
+
+        require(
+            !manager.registerNativeAlias("shared", "test"),
+            "Native alias reused an existing module namespace");
+
+        require(
+            !manager.hasNativeAlias("shared"),
+            "Conflicting native alias was registered");
+
+        const auto* key = manager.findModuleKey("shared");
+
+        require(
+            key != nullptr && *key == "/modules/test.hurtip",
+            "Original module namespace was affected");
+    }
+
+    void testModuleNamespaceIsolation()
+    {
+        ModuleManager first;
+        ModuleManager second;
+
+        first.registerModuleNamespace("shared", "/modules/first.hurtip");
+
+        require(
+            !second.hasModuleNamespace("shared"),
+            "Module namespace leaked into another manager");
+
+        require(
+            second.registerModuleNamespace(
+                "shared", "/modules/second.hurtip"),
+            "Second manager namespace registration failed");
+
+        const auto* firstKey = first.findModuleKey("shared");
+        const auto* secondKey = second.findModuleKey("shared");
+
+        require(
+            firstKey != nullptr &&
+            *firstKey == "/modules/first.hurtip",
+            "First manager namespace was affected");
+
+        require(
+            secondKey != nullptr &&
+            *secondKey == "/modules/second.hurtip",
+            "Second manager namespace was affected");
+    }
+
+    void testModuleFunctionRegistryPreservation()
+    {
+        ModuleManager manager;
+
+        FunctionRegistry functions;
+        functions.emplace("original", nullptr);
+
+        require(
+            manager.registerModuleNamespace(
+                "m", "/modules/test.hurtip", std::move(functions)),
+            "Initial function registry registration failed");
+
+        auto* registry = manager.findModuleNamespace("m");
+
+        require(
+            registry != nullptr,
+            "Module function registry was not found");
+
+        require(
+            registry->count("original") == 1,
+            "Initial function was not preserved");
+
+        registry->emplace("additional", nullptr);
+
+        FunctionRegistry replacement;
+        replacement.emplace("replacement", nullptr);
+
+        require(
+            manager.registerModuleNamespace(
+                "m", "/modules/test.hurtip", std::move(replacement)),
+            "Repeated namespace registration failed");
+
+        const auto* preserved = manager.findModuleNamespace("m");
+
+        require(
+            preserved != nullptr &&
+            preserved->size() == 2 &&
+            preserved->count("original") == 1 &&
+            preserved->count("additional") == 1 &&
+            preserved->count("replacement") == 0,
+            "Repeated registration replaced the original functions");
+    }
+
+    void testConstModuleNamespaceLookup()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace("m", "/modules/test.hurtip");
+
+        const ModuleManager& constantManager = manager;
+
+        require(
+            constantManager.hasModuleNamespace("m"),
+            "Const manager could not find the namespace");
+
+        require(
+            constantManager.findModuleNamespace("m") != nullptr,
+            "Const manager could not access the function registry");
+
+        const auto* key = constantManager.findModuleKey("m");
+
+        require(
+            key != nullptr && *key == "/modules/test.hurtip",
+            "Const manager returned an unexpected module key");
+
+        require(
+            constantManager.findModuleNamespace("unknown") == nullptr,
+            "Const manager returned an unknown namespace");
+    }
+
+    void testDistinctModulesWithEmptyRegistries()
+    {
+        ModuleManager manager;
+
+        require(
+            manager.registerModuleNamespace(
+                "shared", "/modules/first.hurtip", {}),
+            "First empty module registration failed");
+
+        require(
+            !manager.registerModuleNamespace(
+                "shared", "/modules/second.hurtip", {}),
+            "Distinct modules with empty registries were treated as equal");
+
+        const auto* key = manager.findModuleKey("shared");
+
+        require(
+            key != nullptr && *key == "/modules/first.hurtip",
+            "Conflicting empty module replaced the original module");
+    }
+
 } // namespace
 
 int main()
@@ -286,6 +860,34 @@ int main()
         testDuplicateRegistration();
         testInvalidRegistration();
         testManagerIsolation();
+        testNativeAliasRegistration();
+        testNativeAliasLookup();
+        testUnknownNativeAlias();
+        testRepeatedNativeAlias();
+        testNativeAliasConflict();
+        testEmptyNativeAlias();
+        testAliasForUnknownLibrary();
+        testMultipleNativeAliases();
+        testNativeFunctionThroughAlias();
+        testNativeAliasIsolation();
+        testModuleNamespaceRegistration();
+        testModuleNamespaceLookup();
+        testUnknownModuleNamespace();
+        testModuleKeyLookup();
+        testRepeatedModuleNamespace();
+        testModuleNamespaceConflict();
+        testEmptyModuleNamespaceAlias();
+        testEmptyModuleKey();
+        testMultipleModuleAliases();
+        testModuleNamespaceRemoval();
+        testUnknownModuleNamespaceRemoval();
+        testModuleNamespaceReuse();
+        testModuleConflictWithNativeAlias();
+        testNativeAliasConflictWithModule();
+        testModuleNamespaceIsolation();
+        testModuleFunctionRegistryPreservation();
+        testConstModuleNamespaceLookup();
+        testDistinctModulesWithEmptyRegistries();
 
         std::cout << "All module manager tests passed.\n";
 
