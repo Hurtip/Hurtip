@@ -542,12 +542,12 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         if (imported != importedLibraries.end())
         {
-            if (!nativeRegistry.hasLibrary(imported->second))
+            if (!moduleManager.hasNativeLibrary(imported->second))
             {
                 throw std::runtime_error("Native library not registered: " + imported->second);
             }
 
-            const auto* native = nativeRegistry.findFunction(imported->second, functionName);
+            const auto* native = moduleManager.findNativeFunction(imported->second, functionName);
 
             if (!native)
             {

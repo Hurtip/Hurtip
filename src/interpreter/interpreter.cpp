@@ -29,7 +29,7 @@ struct ContinueSignal
 // Interpreter construction
 
 Interpreter::Interpreter(NativeRegistry registry)
-    : nativeRegistry(std::move(registry))
+    : moduleManager(std::move(registry))
 {
 }
 
@@ -68,7 +68,7 @@ void Interpreter::interpret(const std::vector<std::unique_ptr<ASTNode>>& stateme
 
 void Interpreter::registerLibrary(const std::string& name, NativeFunctionRegistry nativeFunctions)
 {
-    nativeRegistry.registerLibrary(name, std::move(nativeFunctions));
+    moduleManager.registerNativeLibrary(name, std::move(nativeFunctions));
 }
 
 // Statement execution
@@ -651,7 +651,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
 void Interpreter::executeImport(const ImportStatement& statement)
 {
-    if (!nativeRegistry.hasLibrary(statement.name))
+    if (!moduleManager.hasNativeLibrary(statement.name))
     {
         throw std::runtime_error("Line " + std::to_string(statement.line) +
                                  ": Unknown native library: " + statement.name);

@@ -3,7 +3,7 @@
 
 #include "hurtip/ast/ast.hpp"
 #include "hurtip/environment/environment.hpp"
-#include "hurtip/modules/native_registry.hpp"
+#include "hurtip/modules/module_manager.hpp"
 
 #include <filesystem>
 #include <memory>
@@ -48,8 +48,8 @@ private:
     // Hurtip module namespaces
     std::unordered_map<std::string, FunctionRegistry> namespaces;
 
-    // Native library registry
-    NativeRegistry nativeRegistry;
+    // Module manager
+    ModuleManager moduleManager;
 
     // Imported library aliases
     std::unordered_map<std::string, std::string> importedLibraries;

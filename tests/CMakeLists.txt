@@ -806,6 +806,7 @@ add_executable(interpreter_module_recovery_tests
     ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter_expressions.cpp
     ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
     ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/module_manager.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
@@ -1344,4 +1345,28 @@ endif()
 add_test(
     NAME standard_library_unit_tests
     COMMAND standard_library_tests
+)
+
+# Module manager unit tests
+
+add_executable(module_manager_tests
+    modules/module_manager_test.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/module_manager.cpp
+)
+
+target_include_directories(module_manager_tests
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+)
+
+if(MSVC)
+    target_compile_options(module_manager_tests PRIVATE /W4)
+else()
+    target_compile_options(module_manager_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(
+    NAME module_manager_unit_tests
+    COMMAND module_manager_tests
 )
