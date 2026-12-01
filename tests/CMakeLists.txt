@@ -39,6 +39,17 @@ function(add_hurtip_error_test test_name source_file expected_error)
     )
 endfunction()
 
+# Infrastructure
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+add_test(
+    NAME infrastructure_compare_numeric
+    COMMAND
+        "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/infrastructure/compare_numeric_test.py"
+)
+
 # Environment
 
 add_hurtip_success_test(
@@ -57,6 +68,145 @@ add_hurtip_success_test(
     [=[2.9999989999999999
 2.9999989999999999
 0.33333333333333331]=]
+)
+
+# Operators
+
+add_hurtip_success_test(
+    operators_division_special_values
+    tests/operators/edge_cases/division_special_values_test.hurtip
+    [=[5
+inf
+-inf
+nan
+-inf
+inf
+0
+-0
+nan
+nan]=]
+    NUMERIC_COMPARISON
+)
+
+
+add_hurtip_success_test(
+    operators_arithmetic_special_values
+    tests/operators/edge_cases/arithmetic_special_values_test.hurtip
+    [=[nan
+nan
+nan
+nan
+nan
+nan
+nan
+nan
+nan
+nan
+nan
+nan
+inf
+-inf
+inf
+-inf
+nan
+nan
+nan
+inf
+-inf
+nan
+nan
+nan
+inf
+-inf
+inf
+inf
+-inf
+nan
+nan
+0
+-0
+-0
+0
+inf
+-inf
+-0
+-0
+0
+-0
+-0
+0]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    operators_comparison_special_values
+    tests/operators/edge_cases/comparison_special_values_test.hurtip
+    [=[false
+true
+false
+false
+false
+false
+false
+true
+false
+false
+false
+false
+false
+true
+false
+false
+false
+false
+false
+true
+false
+false
+false
+false
+true
+false
+false
+true
+true
+true
+true
+true
+true
+true
+true
+false
+false
+false
+true
+true
+NaN detected successfully
+Infinity comparison successful]=]
+)
+
+add_hurtip_success_test(
+    operators_unary_special_values
+    tests/operators/edge_cases/unary_special_values_test.hurtip
+    [=[nan
+nan
+inf
+-inf
+-inf
+inf
+-0
+0
+0
+-0
+nan
+nan
+inf
+inf
+-inf
+-inf
+1
+1]=]
+    NUMERIC_COMPARISON
 )
 
 # Functions
@@ -136,19 +286,19 @@ add_hurtip_error_test(
 
 add_hurtip_success_test(
     math_import
-    tests/import/math/valid/math_import_test.hurtip
+    tests/import/math/valid/integration/math_import_test.hurtip
     [=[30]=]
 )
 
 add_hurtip_success_test(
     math_alias
-    tests/import/math/valid/math_alias_test.hurtip
+    tests/import/math/valid/integration/math_alias_test.hurtip
     [=[30]=]
 )
 
 add_hurtip_success_test(
     math_behavior
-    tests/import/math/valid/math_behavior_test.hurtip
+    tests/import/math/valid/integration/math_behavior_test.hurtip
     [=[30
 7
 12
@@ -191,18 +341,34 @@ add_hurtip_success_test(
     NUMERIC_COMPARISON
 )
 
-# Math validation - Edge cases
+# Math - Division edge cases
 
-add_hurtip_error_test(
+add_hurtip_success_test(
     math_division_by_zero
-    tests/import/math/validation/edge_cases/math_division_by_zero_test.hurtip
-    "Native function 'div' failed: Division by zero"
+    tests/import/math/valid/edge_cases/math_division_by_zero_test.hurtip
+    [=[5
+inf
+-inf
+nan
+-inf
+inf
+0
+-0
+nan
+nan]=]
+    NUMERIC_COMPARISON
 )
 
-add_hurtip_error_test(
+add_hurtip_success_test(
     math_inverse_zero
-    tests/import/math/validation/edge_cases/math_inverse_zero_test.hurtip
-    "Native function 'inv' failed: Division by zero"
+    tests/import/math/valid/edge_cases/math_inverse_zero_test.hurtip
+    [=[0.5
+inf
+-inf
+0
+-0
+nan]=]
+    NUMERIC_COMPARISON
 )
 
 # Math validation - Invalid arguments
@@ -223,6 +389,263 @@ add_hurtip_error_test(
     math_sum_invalid_arguments
     tests/import/math/validation/invalid_arguments/math_sum_invalid_arguments_test.hurtip
     "Native function 'sum' failed: Function 'sum' expects exactly 2 arguments"
+)
+
+add_hurtip_success_test(
+    math_arithmetic_edge_cases
+    tests/import/math/valid/edge_cases/math_arithmetic_edge_cases_test.hurtip
+    [=[30
+nan
+nan
+nan
+inf
+-inf
+inf
+-inf
+nan
+-0
+0
+inf
+7
+nan
+nan
+nan
+inf
+-inf
+nan
+nan
+inf
+-inf
+-0
+0
+-inf
+12
+nan
+nan
+nan
+nan
+nan
+nan
+inf
+-inf
+inf
+inf
+-inf
+-0
+0
+inf
+-inf]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_mod_edge_cases
+    tests/import/math/valid/edge_cases/math_mod_edge_cases_test.hurtip
+    [=[1
+-1
+1
+-1
+1.5
+-1.5
+nan
+nan
+nan
+nan
+nan
+nan
+5
+-5
+5
+-5
+nan
+nan
+nan
+nan
+nan
+0
+-0
+0
+-0
+0
+-0]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_abs_edge_cases
+    tests/import/math/valid/edge_cases/math_abs_edge_cases_test.hurtip
+    [=[10
+10
+0.5
+0.5
+0
+0
+inf
+inf
+nan
+1e308
+1e308
+1e-308
+1e-308]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_roots_edge_cases
+    tests/import/math/valid/edge_cases/math_roots_edge_cases_test.hurtip
+    [=[0
+-0
+1
+2
+9
+0.5
+nan
+nan
+inf
+nan
+nan
+1e154
+1e-154
+0
+-0
+1
+-1
+2
+-2
+3
+-3
+0.5
+-0.5
+inf
+-inf
+nan
+1e100
+-1e100
+1e-100
+-1e-100]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_exp_edge_cases
+    tests/import/math/valid/edge_cases/math_exp_edge_cases_test.hurtip
+    [=[1
+1
+2.718281828459045
+0.3678794411714423
+7.38905609893065
+0.1353352832366127
+inf
+0
+nan
+8.218407461554972e307
+inf
+inf
+9.85967654375977e-305
+3.307553003638408e-308
+1.216780750623423e-308
+4.9406564584124654e-324
+0
+0]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_rounding_edge_cases
+    tests/import/math/valid/edge_cases/math_rounding_edge_cases_test.hurtip
+    [=[2
+-3
+0
+-1
+2
+-2
+0
+-0
+inf
+-inf
+nan
+1e308
+-1e308
+3
+-2
+1
+-0
+2
+-2
+0
+-0
+inf
+-inf
+nan
+1e308
+-1e308
+2
+3
+3
+-2
+-3
+-3
+0
+-0
+1
+-1
+0
+-0
+inf
+-inf
+nan
+1e308
+-1e308
+2
+-2
+0
+-0
+2
+-2
+0
+-0
+inf
+-inf
+nan
+1e308
+-1e308]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_hypot_edge_cases
+    tests/import/math/valid/edge_cases/math_hypot_edge_cases_test.hurtip
+    [=[5
+5
+5
+5
+13
+0
+0
+0
+0
+5
+5
+inf
+inf
+inf
+inf
+inf
+inf
+nan
+nan
+nan
+inf
+inf
+inf
+inf
+1.4142135623730951e308
+inf
+1.414213562373095e-308
+5e-200
+5e200
+1e308]=]
+    NUMERIC_COMPARISON
 )
 
 # Math validation - Invalid types
@@ -1067,69 +1490,287 @@ add_hurtip_error_test(
 # Math validation - Valid domain boundaries
 
 add_hurtip_success_test(
+    math_pow_edge_cases
+    tests/import/math/valid/edge_cases/math_pow_edge_cases_test.hurtip
+    [=[1
+1
+0
+1
+-8
+4
+nan
+1
+1
+0.125
+inf
+inf
+0
+0
+inf
+nan
+nan
+-0
+0
+-inf
+inf]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
     math_sqrt_zero
-    tests/import/math/valid/math_sqrt_zero_test.hurtip
+    tests/import/math/valid/roots/math_sqrt_zero_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
     math_log_one
-    tests/import/math/valid/math_log_one_test.hurtip
+    tests/import/math/valid/logarithms/math_log_one_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
     math_log10_one
-    tests/import/math/valid/math_log10_one_test.hurtip
+    tests/import/math/valid/logarithms/math_log10_one_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
     math_log2_one
-    tests/import/math/valid/math_log2_one_test.hurtip
+    tests/import/math/valid/logarithms/math_log2_one_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
+    math_logarithms_edge_cases
+    tests/import/math/valid/edge_cases/math_logarithms_edge_cases_test.hurtip
+    [=[-inf
+-inf
+nan
+inf
+nan
+nan
+1
+-inf
+-inf
+nan
+inf
+nan
+nan
+3
+-inf
+-inf
+nan
+inf
+nan
+nan
+2]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_logHypot_edge_cases
+    tests/import/math/valid/edge_cases/math_logHypot_edge_cases_test.hurtip
+    [=[-inf
+-inf
+0
+0
+1.6094379124341003
+1.6094379124341003
+inf
+inf
+inf
+nan
+nan
+nan
+inf
+inf]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
     math_asin_one
-    tests/import/math/valid/math_asin_one_test.hurtip
+    tests/import/math/valid/trigonometry/math_asin_one_test.hurtip
     [=[1.5707963267948966]=]
 )
 
 add_hurtip_success_test(
     math_asin_minus_one
-    tests/import/math/valid/math_asin_minus_one_test.hurtip
+    tests/import/math/valid/trigonometry/math_asin_minus_one_test.hurtip
     [=[-1.5707963267948966]=]
 )
 
 add_hurtip_success_test(
     math_acos_one
-    tests/import/math/valid/math_acos_one_test.hurtip
+    tests/import/math/valid/trigonometry/math_acos_one_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
     math_acos_minus_one
-    tests/import/math/valid/math_acos_minus_one_test.hurtip
+    tests/import/math/valid/trigonometry/math_acos_minus_one_test.hurtip
     [=[3.1415926535897931]=]
 )
 
 add_hurtip_success_test(
+    math_trigonometry_edge_cases
+    tests/import/math/valid/edge_cases/math_trigonometry_edge_cases_test.hurtip
+    [=[0
+-0
+nan
+nan
+nan
+0.8414709848078965
+1
+1
+nan
+nan
+nan
+0.5403023058681398
+0
+-0
+nan
+nan
+nan
+1.5574077246549023]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_inverse_trigonometry_edge_cases
+    tests/import/math/valid/edge_cases/math_inverse_trigonometry_edge_cases_test.hurtip
+    [=[0
+-0
+nan
+nan
+nan
+nan
+nan
+1.5707963267948966
+1.5707963267948966
+nan
+nan
+nan
+nan
+nan
+0
+-0
+1.5707963267948966
+-1.5707963267948966
+nan
+0.7853981633974483
+-0.7853981633974483
+1.1071487177940904]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_atan2_edge_cases
+    tests/import/math/valid/edge_cases/math_atan2_edge_cases_test.hurtip
+    [=[0
+-0
+3.141592653589793
+-3.141592653589793
+0.7853981633974483
+2.356194490192345
+-2.356194490192345
+-0.7853981633974483
+1.5707963267948966
+-1.5707963267948966
+0
+-0
+3.141592653589793
+-3.141592653589793
+0.7853981633974483
+2.356194490192345
+-0.7853981633974483
+-2.356194490192345
+nan
+nan]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
     math_acosh_one
-    tests/import/math/valid/math_acosh_one_test.hurtip
+    tests/import/math/valid/hyperbolic/math_acosh_one_test.hurtip
     [=[0]=]
 )
 
 add_hurtip_success_test(
     math_atanh_below_one
-    tests/import/math/valid/math_atanh_below_one_test.hurtip
+    tests/import/math/valid/hyperbolic/math_atanh_below_one_test.hurtip
     [=[3.8002011672501994]=]
 )
 
 add_hurtip_success_test(
     math_atanh_minus_below_one
-    tests/import/math/valid/math_atanh_minus_below_one_test.hurtip
+    tests/import/math/valid/hyperbolic/math_atanh_minus_below_one_test.hurtip
     [=[-3.8002011672501994]=]
+)
+
+add_hurtip_success_test(
+    math_hyperbolic_edge_cases
+    tests/import/math/valid/edge_cases/math_hyperbolic_edge_cases_test.hurtip
+    [=[0
+-0
+inf
+-inf
+nan
+1.1752011936438014
+-1.1752011936438014
+inf
+-inf
+1
+1
+inf
+inf
+nan
+1.5430806348152437
+1.5430806348152437
+inf
+inf
+0
+-0
+1
+-1
+nan
+0.7615941559557649
+-0.7615941559557649
+1
+-1]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
+    math_inverse_hyperbolic_edge_cases
+    tests/import/math/valid/edge_cases/math_inverse_hyperbolic_edge_cases_test.hurtip
+    [=[0
+-0
+inf
+-inf
+nan
+0.881373587019543
+-0.881373587019543
+nan
+nan
+nan
+nan
+0
+1.3169578969248166
+inf
+nan
+nan
+0
+-0
+0.5493061443340548
+-0.5493061443340548
+inf
+-inf
+nan
+nan
+nan
+nan
+nan]=]
+    NUMERIC_COMPARISON
 )
 
 # Math validation - Remaining argument validation
@@ -1276,6 +1917,21 @@ add_hurtip_error_test(
     math_sign_invalid_types
     tests/import/math/validation/invalid_types/other/math_sign_invalid_type_test.hurtip
     "Native function 'sign' failed: Function 'sign' expects numeric argument"
+)
+
+add_hurtip_success_test(
+    math_sign_edge_cases
+    tests/import/math/valid/edge_cases/math_sign_edge_cases_test.hurtip
+    [=[1
+-1
+1
+-1
+0
+-0
+1
+-1
+nan]=]
+    NUMERIC_COMPARISON
 )
 
 add_hurtip_error_test(

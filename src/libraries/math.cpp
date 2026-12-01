@@ -93,11 +93,6 @@ void registerMathLibrary(NativeRegistry& registry)
                           const double second =
                               getNumericArgument(arguments, 1, "div", "numeric arguments");
 
-                          if (second == 0.0)
-                          {
-                              throw std::runtime_error("Division by zero");
-                          }
-
                           return first / second;
                       });
 
@@ -200,12 +195,7 @@ void registerMathLibrary(NativeRegistry& registry)
                           const double value =
                               getNumericArgument(arguments, 0, "inv", "numeric argument");
 
-                          if (value == 0.0)
-                          {
-                              throw std::runtime_error("Division by zero");
-                          }
-
-                          return 1 / value;
+                          return 1.0 / value;
                       });
 
     functions.emplace("exp",
@@ -448,7 +438,12 @@ void registerMathLibrary(NativeRegistry& registry)
                           const double value =
                               getNumericArgument(arguments, 0, "sign", "numeric argument");
 
-                          return (value > 0) ? 1.0 : ((value < 0) ? -1.0 : 0.0);
+                          if (std::isnan(value) || value == 0.0)
+                          {
+                              return value;
+                          }
+
+                          return value > 0.0 ? 1.0 : -1.0;
                       });
 
     functions.emplace("PI",

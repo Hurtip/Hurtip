@@ -322,12 +322,6 @@ RuntimeValue Interpreter::evaluateBinary(const BinaryExpression& expression)
     case TokenType::Slash:
         if (leftNumber && rightNumber)
         {
-            if (*rightNumber == 0.0)
-            {
-                throw std::runtime_error("Line " + std::to_string(expression.line) +
-                                         ": Division by zero");
-            }
-
             return *leftNumber / *rightNumber;
         }
         break;

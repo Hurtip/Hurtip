@@ -1,6 +1,11 @@
 # Revisão do Pull Request #8 — Biblioteca Math
 
-**Última atualização:** 30/11/2026
+**Última atualização:** 01/12/2026
+
+> **Nota histórica:** as seções 1 a 8 registram a etapa original
+> da revisão, realizada em 30/11/2026. Algumas decisões, estruturas
+> de diretórios e contagens de testes foram posteriormente
+> atualizadas. Consulte a seção 9 para acompanhar essa evolução.
 
 ## Colaboradores
 
@@ -306,3 +311,234 @@ valores especiais, como NaN e infinito.
 
 A aprovação definitiva do Pull Request depende da conclusão da revisão e da
 decisão de integração.
+
+## 9. Evolução do comportamento numérico — 01/12/2026
+
+### 9.1. Discussão técnica
+
+Durante a continuidade da revisão, o colaborador J9OOOO identificou
+uma inconsistência entre o tratamento da divisão por zero e o
+comportamento das demais funções matemáticas.
+
+Enquanto `div()` e `inv()` interrompiam a execução diante de uma
+divisão por zero, outras funções já permitiam a produção de NaN
+e infinito.
+
+A discussão também identificou a necessidade de ampliar a cobertura
+dos casos extremos, especialmente aqueles relacionados ao
+comportamento de ponto flutuante.
+
+A partir dessas observações, foi realizada uma nova revisão da
+semântica numérica da biblioteca e dos operadores nativos.
+
+### 9.2. Padronização da divisão por zero
+
+Foram removidas as verificações específicas de divisão por zero
+das seguintes operações:
+
+- Operador nativo `/`.
+- Função `math.div()`.
+- Função `math.inv()`.
+
+Essas operações passaram a preservar os resultados da aritmética
+de ponto flutuante, sem lançar exceções exclusivamente pela
+presença de um denominador igual a zero.
+
+| Operação | Comportamento anterior | Comportamento atualizado |
+|---|---|---|
+| `1 / 0` | Erro de execução | Infinito positivo |
+| `-1 / 0` | Erro de execução | Infinito negativo |
+| `0 / 0` | Erro de execução | NaN |
+| `math.div(1, 0)` | Erro de execução | Infinito positivo |
+| `math.div(0, 0)` | Erro de execução | NaN |
+| `math.inv(0)` | Erro de execução | Infinito positivo |
+
+As validações de quantidade e tipo de argumentos foram preservadas.
+
+A mudança não introduz conversões implícitas de valores não
+numéricos nem elimina os erros associados a argumentos inválidos.
+
+### 9.3. Preservação do comportamento matemático
+
+Foi mantido o comportamento das funções matemáticas da biblioteca
+padrão do C++, incluindo as exceções às regras gerais de
+propagação de NaN.
+
+Entre os casos validados estão:
+
+| Operação | Resultado esperado |
+|---|---|
+| `math.pow(infinity, 0)` | 1 |
+| `math.pow(1, infinity)` | 1 |
+| `math.pow(0, infinity)` | 0 |
+| `math.pow(nan, 0)` | 1 |
+| `math.pow(1, nan)` | 1 |
+| `math.hypot(infinity, nan)` | Infinito positivo |
+| `math.logHypot(infinity, nan)` | Infinito positivo |
+| `math.log(0)` | Infinito negativo |
+| `math.asin(2)` | NaN |
+| `math.acos(4)` | NaN |
+| `math.acosh(-1)` | NaN |
+| `math.atanh(3)` | NaN |
+
+Os identificadores `infinity` e `nan` representam variáveis
+contendo os respectivos valores numéricos especiais.
+
+Não foram introduzidas verificações adicionais de domínio que
+alterassem desnecessariamente os resultados dessas funções.
+
+### 9.4. Revisão da função sign
+
+Como ajuste complementar à discussão original, a função
+`math.sign()` foi revisada para preservar NaN e zeros com sinal.
+
+| Argumento | Resultado esperado |
+|---|---|
+| Número positivo | 1 |
+| Número negativo | -1 |
+| Infinito positivo | 1 |
+| Infinito negativo | -1 |
+| Zero positivo | Zero positivo |
+| Zero negativo | Zero negativo |
+| NaN | NaN |
+
+Essa alteração estabelece uma convenção para a função `sign`
+da Hurtip, mantendo a consistência com a representação numérica
+utilizada pelo runtime.
+
+### 9.5. Ampliação da cobertura de testes
+
+A cobertura foi ampliada para incluir:
+
+- Operações aritméticas.
+- Divisão e inverso.
+- Potenciação.
+- Logaritmos.
+- Funções trigonométricas diretas e inversas.
+- Funções hiperbólicas diretas e inversas.
+- Raízes e exponenciais.
+- Arredondamento.
+- Resto da divisão.
+- Valor absoluto.
+- Hipotenusa.
+- Função sign.
+- Operadores aritméticos, unários e de comparação.
+- Incremento prefixado.
+- Overflow, underflow e valores subnormais.
+
+Os testes de divisão por zero e inverso foram transferidos para
+a categoria de comportamento válido, pois seus resultados não
+representam mais erros de execução.
+
+Os testes de operadores nativos foram separados dos testes da
+biblioteca matemática.
+
+### 9.6. Reorganização dos testes
+
+A organização dos testes válidos passou a utilizar diretórios
+específicos por responsabilidade:
+
+```text
+tests/import/math/
+├── valid/
+│   ├── edge_cases/
+│   ├── hyperbolic/
+│   ├── integration/
+│   ├── logarithms/
+│   ├── roots/
+│   └── trigonometry/
+└── validation/
+    ├── invalid_arguments/
+    └── invalid_types/
+```
+
+Também foram estabelecidos os diretórios:
+
+- `tests/operators/edge_cases/`
+- `tests/infrastructure/`
+
+As referências correspondentes foram atualizadas no CMake.
+
+### 9.7. Infraestrutura de comparação numérica
+
+A preocupação registrada na seção 6.1 foi tratada mediante
+a utilização e o aprimoramento do comparador numérico.
+
+O arquivo `tests/compare_numeric.py` permite comparar resultados
+numéricos sem depender exclusivamente de sua representação textual.
+
+As regras estabelecidas incluem:
+
+- Equivalência entre representações de NaN.
+- Preservação do sinal de infinito.
+- Distinção entre zero positivo e zero negativo.
+- Rejeição de comparações entre zero e valores não nulos.
+- Tolerância relativa de 1e-12.
+- Tolerância absoluta igual a zero.
+- Comparação exata de resultados textuais.
+
+Também foram adicionados testes unitários para o próprio
+comparador, registrados no CTest como
+`infrastructure_compare_numeric`.
+
+### 9.8. Resultados da validação
+
+A suíte completa foi compilada e executada no ambiente Linux.
+
+```bash
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
+```
+
+| Grupo | Quantidade |
+|---|---:|
+| Testes da biblioteca Math | 103 |
+| Testes de operadores | 4 |
+| Teste de infraestrutura numérica | 1 |
+| Demais testes do projeto | 80 |
+| **Total de testes do projeto** | **188** |
+| **Testes aprovados** | **188** |
+| **Testes com falha** | **0** |
+
+A evolução da suíte, considerando as etapas registradas nesta
+revisão, foi de 167 para 188 testes.
+
+A validação em Windows permanece pendente.
+
+### 9.9. Atualização da documentação
+
+A documentação técnica foi atualizada para refletir as novas
+regras de comportamento numérico.
+
+- [Bibliotecas nativas](../features/native-libraries.md)
+- [Operadores e expressões](../features/operators-and-expressions.md)
+- [Variáveis e valores](../features/variables-and-values.md)
+- [Referência da linguagem](../language-reference.md)
+- [Testes](../testing.md)
+
+### 9.10. Decisões e escopo da revisão
+
+Foram preservados os helpers de validação implementados em C++,
+evitando ampliar a complexidade da biblioteca nesta etapa.
+
+A utilização futura de bibliotecas híbridas e mecanismos de
+validação implementados na própria Hurtip permanece como uma
+possibilidade de evolução.
+
+As propostas relacionadas a `null`, `undefined` e declarações
+de variáveis sem inicialização não fazem parte desta alteração
+e deverão ser avaliadas separadamente.
+
+### 9.11. Estado atualizado da revisão
+
+A revisão ampliou a consistência do comportamento numérico,
+a cobertura de testes e a documentação da biblioteca matemática.
+
+As observações do colaborador contribuíram diretamente para
+a identificação das inconsistências e para a ampliação dos
+cenários de validação.
+
+**Status:** implementação revisada e testes aprovados no Linux.
+
+A validação multiplataforma, a revisão final das alterações
+e a decisão de integração permanecem pendentes.

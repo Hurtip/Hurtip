@@ -1,0 +1,52 @@
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(nan + 1)
+view(1 + nan)
+view(nan - 1)
+view(1 - nan)
+view(nan * 0)
+view(0 * nan)
+view(nan / 2)
+view(2 / nan)
+view(nan + nan)
+view(nan - nan)
+view(nan * nan)
+view(nan / nan)
+
+view(infinity + 1)
+view(negativeInfinity + 1)
+view(infinity + infinity)
+view(negativeInfinity + negativeInfinity)
+view(infinity + negativeInfinity)
+view(infinity - infinity)
+view(negativeInfinity - negativeInfinity)
+view(infinity - negativeInfinity)
+view(negativeInfinity - infinity)
+
+view(infinity * 0)
+view(negativeInfinity * 0)
+view(infinity * negativeZero)
+view(infinity * 2)
+view(infinity * -2)
+view(negativeInfinity * -2)
+view(infinity * infinity)
+view(infinity * negativeInfinity)
+
+view(infinity / infinity)
+view(infinity / negativeInfinity)
+view(1 / infinity)
+view(1 / negativeInfinity)
+view(-1 / infinity)
+view(-1 / negativeInfinity)
+view(infinity / 2)
+view(infinity / -2)
+
+view(negativeZero + negativeZero)
+view(negativeZero - 0)
+view(negativeZero * -1)
+view(negativeZero * 1)
+view(negativeZero / 1)
+view(negativeZero / -1)

@@ -51,7 +51,7 @@ while (counter < 5) {
 A estrutura `for` permite executar um bloco de código com inicialização, condição e incremento definidos em seu cabeçalho.
 
 ```hurtip
-for (create i = 0; i < 5; i++) {
+for (create i = 0; i < 5; ++i) {
     view(i)
 }
 ```

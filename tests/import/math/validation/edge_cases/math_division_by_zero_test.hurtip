@@ -1,4 +1,0 @@
-import "math"
-
-create result = math.div(10, 0)
-view(result)
