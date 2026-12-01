@@ -1,0 +1,58 @@
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(nan == nan)
+view(nan != nan)
+view(nan > nan)
+view(nan < nan)
+view(nan >= nan)
+view(nan <= nan)
+
+view(nan == 1)
+view(nan != 1)
+view(nan > 1)
+view(nan < 1)
+view(nan >= 1)
+view(nan <= 1)
+
+view(1 == nan)
+view(1 != nan)
+view(1 > nan)
+view(1 < nan)
+view(1 >= nan)
+view(1 <= nan)
+
+view(nan == infinity)
+view(nan != infinity)
+view(nan > infinity)
+view(nan < infinity)
+view(nan >= infinity)
+view(nan <= infinity)
+
+view(infinity == infinity)
+view(infinity != infinity)
+view(infinity == negativeInfinity)
+view(infinity != negativeInfinity)
+view(infinity > negativeInfinity)
+view(negativeInfinity < infinity)
+view(infinity > 1000)
+view(negativeInfinity < -1000)
+view(infinity >= infinity)
+view(negativeInfinity <= negativeInfinity)
+
+view(0 == negativeZero)
+view(0 != negativeZero)
+view(0 > negativeZero)
+view(0 < negativeZero)
+view(0 >= negativeZero)
+view(0 <= negativeZero)
+
+if (nan != nan) {
+    view("NaN detected successfully")
+}
+
+if (infinity == infinity) {
+    view("Infinity comparison successful")
+}

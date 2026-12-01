@@ -1,0 +1,25 @@
+import "math"
+
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+create largeNumber = 1e308
+create smallNumber = 1e-308
+
+view(math.abs(10))
+view(math.abs(-10))
+view(math.abs(0.5))
+view(math.abs(-0.5))
+
+view(math.abs(0))
+view(math.abs(negativeZero))
+
+view(math.abs(infinity))
+view(math.abs(negativeInfinity))
+view(math.abs(nan))
+
+view(math.abs(largeNumber))
+view(math.abs(-largeNumber))
+view(math.abs(smallNumber))
+view(math.abs(-smallNumber))

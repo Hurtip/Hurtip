@@ -1,0 +1,12 @@
+import "math"
+
+create infinity = math.exp(1000)
+create nan = math.sqrt(-1)
+create negativeZero = math.pow(-1, 3) * 0
+
+view(math.inv(2))
+view(math.inv(0))
+view(math.inv(negativeZero))
+view(math.inv(infinity))
+view(math.inv(-infinity))
+view(math.inv(nan))

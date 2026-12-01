@@ -17,18 +17,22 @@ def compare_values(actual, expected):
     if math.isinf(actual_value) or math.isinf(expected_value):
         return actual_value == expected_value
 
+    # Zero must not be considered equal to a nonzero value.
     # Preserve the distinction between positive and negative zero.
-    if actual_value == 0.0 and expected_value == 0.0:
+    if actual_value == 0.0 or expected_value == 0.0:
         return (
-            math.copysign(1.0, actual_value)
+            actual_value == expected_value
+            and math.copysign(1.0, actual_value)
             == math.copysign(1.0, expected_value)
         )
 
+    # Relative tolerance preserves comparisons across magnitudes,
+    # including very small and subnormal values.
     return math.isclose(
         actual_value,
         expected_value,
         rel_tol=1e-12,
-        abs_tol=1e-12,
+        abs_tol=0.0,
     )
 
 
