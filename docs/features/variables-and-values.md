@@ -62,6 +62,150 @@ create scientific = 1e+1
 create large = 3.848192e+12
 ```
 
+### Valores numéricos especiais
+
+Além dos números finitos, o tipo `double` permite representar
+valores numéricos especiais conforme o padrão IEEE 754.
+
+| Valor | Significado | Exemplo de produção |
+|---|---|---|
+| NaN | Resultado numérico indefinido | `0 / 0` |
+| Infinito positivo | Valor infinito positivo | `1 / 0` |
+| Infinito negativo | Valor infinito negativo | `-1 / 0` |
+| Zero positivo | Zero com sinal positivo | `0` |
+| Zero negativo | Zero com sinal negativo | `-1 * 0` |
+
+Esses valores pertencem ao tipo numérico e podem ser armazenados
+em variáveis, utilizados em expressões e passados como argumentos
+para funções que aceitam números.
+
+NaN e infinito não são palavras reservadas ou literais específicos
+da linguagem. Eles podem ser produzidos durante a execução.
+
+```hurtip
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(infinity)
+view(negativeInfinity)
+view(nan)
+view(negativeZero)
+```
+
+Exemplo de saída:
+
+```text
+inf
+-inf
+-nan
+-0
+```
+
+A representação textual desses valores pode variar entre plataformas.
+
+### Armazenamento e atribuição
+
+Valores numéricos especiais seguem as mesmas regras de armazenamento
+e atribuição dos demais valores numéricos.
+
+```hurtip
+create value = 10
+
+value = 1 / 0
+view(value)
+
+value = 0 / 0
+view(value)
+
+value = -1 * 0
+view(value)
+
+value = 42
+view(value)
+```
+
+Exemplo de saída:
+
+```text
+inf
+-nan
+-0
+42
+```
+
+A atribuição de um valor numérico especial não altera o tipo
+numérico utilizado internamente pelo runtime.
+
+### Zeros com sinal
+
+O zero positivo e o zero negativo são considerados iguais nas
+comparações numéricas, mas seus sinais podem influenciar o
+resultado de operações matemáticas.
+
+```hurtip
+create positiveZero = 0
+create negativeZero = -1 * 0
+
+view(positiveZero == negativeZero)
+view(1 / positiveZero)
+view(1 / negativeZero)
+```
+
+Resultado:
+
+```text
+true
+inf
+-inf
+```
+
+### Precisão e limites numéricos
+
+A representação em ponto flutuante possui precisão e intervalo
+finitos. Nem todos os números decimais podem ser representados
+exatamente em formato binário.
+
+Em plataformas que utilizam o formato IEEE 754 binary64 para
+`double`, os principais limites são:
+
+| Característica | Valor aproximado |
+|---|---|
+| Tamanho da representação | 64 bits |
+| Precisão decimal garantida | 15 dígitos significativos |
+| Dígitos para conversão sem perda do valor original | 17 dígitos significativos |
+| Maior número finito positivo | 1.7976931348623157e308 |
+| Menor número positivo normal | 2.2250738585072014e-308 |
+| Menor número positivo subnormal | 4.9406564584124654e-324 |
+
+Operações que excedem o intervalo representável podem produzir
+infinito. Resultados muito pequenos podem produzir valores
+subnormais ou ser arredondados para zero.
+
+```hurtip
+create large = 1e308
+create small = 1e-308
+
+view(large * 10)
+view(small / 1e308)
+view(0.1 + 0.2)
+```
+
+Exemplo de saída:
+
+```text
+inf
+0
+0.30000000000000004
+```
+
+Essas características são inerentes à representação de ponto
+flutuante e não correspondem, por si só, a erros de execução.
+
+Para detalhes sobre operações e comparações envolvendo valores
+especiais, consulte [Operadores e expressões](operators-and-expressions.md).
+
 ## Exibição de valores
 
 A função nativa `view()` permite exibir valores no terminal.
