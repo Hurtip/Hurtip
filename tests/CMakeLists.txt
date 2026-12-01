@@ -1065,6 +1065,33 @@ add_hurtip_error_test(
 # Math validation - Valid domain boundaries
 
 add_hurtip_success_test(
+    math_pow_edge_cases
+    tests/import/math/valid/math_pow_edge_cases_test.hurtip
+    [=[1
+1
+0
+1
+-8
+4
+nan
+1
+1
+0.125
+inf
+inf
+0
+0
+inf
+nan
+nan
+-0
+0
+-inf
+inf]=]
+    NUMERIC_COMPARISON
+)
+
+add_hurtip_success_test(
     math_sqrt_zero
     tests/import/math/valid/math_sqrt_zero_test.hurtip
     [=[0]=]

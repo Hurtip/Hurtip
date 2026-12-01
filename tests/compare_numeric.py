@@ -2,6 +2,36 @@ import math
 import sys
 
 
+def compare_values(actual, expected):
+    try:
+        actual_value = float(actual)
+        expected_value = float(expected)
+    except ValueError:
+        return actual == expected
+
+    # NaN representations may differ across platforms.
+    if math.isnan(actual_value) or math.isnan(expected_value):
+        return math.isnan(actual_value) and math.isnan(expected_value)
+
+    # Infinity must preserve its sign.
+    if math.isinf(actual_value) or math.isinf(expected_value):
+        return actual_value == expected_value
+
+    # Preserve the distinction between positive and negative zero.
+    if actual_value == 0.0 and expected_value == 0.0:
+        return (
+            math.copysign(1.0, actual_value)
+            == math.copysign(1.0, expected_value)
+        )
+
+    return math.isclose(
+        actual_value,
+        expected_value,
+        rel_tol=1e-12,
+        abs_tol=1e-12,
+    )
+
+
 def compare(actual, expected):
     actual_lines = actual.splitlines()
     expected_lines = expected.splitlines()
@@ -13,20 +43,7 @@ def compare(actual, expected):
     for index, (a, e) in enumerate(
         zip(actual_lines, expected_lines), start=1
     ):
-        if a == e:
-            continue
-
-        try:
-            matches = math.isclose(
-                float(a),
-                float(e),
-                rel_tol=1e-12,
-                abs_tol=1e-12,
-            )
-        except ValueError:
-            matches = False
-
-        if not matches:
+        if not compare_values(a, e):
             print(f"Mismatch at line {index}:")
             print(f"Expected: {e}")
             print(f"Actual:   {a}")
