@@ -23,3 +23,7 @@ hurtip.exe
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated release packages
+/releases/
+/vscode-extension/*.vsix
