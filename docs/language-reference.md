@@ -395,6 +395,32 @@ Resultado:
 120
 ```
 
+### Resolução de funções (Function Shadowing)
+
+A Hurtip permite que funções personalizadas ocultem funções internas
+de mesmo nome.
+
+Chamadas não qualificadas seguem esta ordem de resolução:
+
+1. Funções do namespace atual.
+2. Funções globais.
+3. Funções internas da linguagem.
+4. Erro de função não encontrada.
+
+Erros de argumentos ou de execução não provocam fallback.
+
+Declarações duplicadas no mesmo registro continuam sendo rejeitadas.
+
+Chamadas qualificadas preservam suas regras de resolução.
+
+As funções tornam-se disponíveis conforme suas declarações são
+executadas, sem hoisting.
+
+Não existe um mecanismo explícito para acessar funções internas
+ocultadas.
+
+O shadowing de funções não altera o escopo das variáveis.
+
 ## Escopos
 
 A Hurtip utiliza ambientes para armazenar variáveis e controlar sua

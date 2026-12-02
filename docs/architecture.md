@@ -159,6 +159,30 @@ Atualmente, ele consegue:
 - Converter literais numéricos utilizando o parser numérico compartilhado.
 - Interpretar números inteiros, decimais e valores em notação científica.
 
+### Resolução de chamadas de funções
+
+O método `Interpreter::executeCall()` resolve chamadas não
+qualificadas utilizando os registros existentes de funções.
+
+A ordem de resolução é:
+
+1. Registro de funções do namespace atual, quando aplicável.
+2. Registro de funções globais.
+3. Funções internas da linguagem.
+4. Erro de função não encontrada.
+
+As funções internas são selecionadas somente quando nenhuma função
+personalizada correspondente é encontrada.
+
+Após a seleção, erros de argumentos ou de execução não provocam
+fallback para outra função.
+
+Chamadas qualificadas preservam os mecanismos existentes de
+resolução de módulos e bibliotecas nativas.
+
+A implementação reutiliza a arquitetura existente, sem alterações
+no lexer, parser, AST, tipos de dados ou registros de funções.
+
 ## Componente numérico compartilhado
 
 A Hurtip possui um componente numérico compartilhado, implementado em

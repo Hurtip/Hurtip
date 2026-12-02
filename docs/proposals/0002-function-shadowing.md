@@ -1,6 +1,6 @@
 # 0002 — Function Shadowing
 
-- **Status:** Proposta
+- **Status:** Em revisão
 - **Data:** 02/12/2026
 - **Categoria:** Runtime / Function Resolution
 - **Branch:** `feature/console-io`
@@ -8,7 +8,7 @@
 
 ## 1. Contexto
 
-Atualmente, as funções internas são verificadas antes das funções declaradas pelo programador. Como as funções internas não pertencem ao mesmo registro de funções personalizadas, uma declaração com nome coincidente pode ser aceita sem que a função declarada seja selecionada durante uma chamada não qualificada.
+Antes da implementação desta proposta, as funções internas eram verificadas antes das funções declaradas pelo programador. Como as funções internas não pertencem ao mesmo registro de funções personalizadas, uma declaração com nome coincidente pode ser aceita sem que a função declarada seja selecionada durante uma chamada não qualificada.
 
 Exemplo:
 
@@ -21,7 +21,7 @@ function write(message)
 write("Hello")
 ```
 
-Na implementação atual de Console I/O, a saída observada para esse tipo de conflito é `Hello`, pois a função interna tem prioridade.
+Na implementação inicial de Console I/O, a saída observada para esse tipo de conflito é `Hello`, pois a função interna tinha prioridade.
 
 ## 2. Objetivo
 
@@ -106,17 +106,17 @@ A disponibilidade das funções declaradas continuará seguindo as regras atuais
 
 ## 7. Critérios de aceitação
 
-- [ ] Funções internas funcionam normalmente na ausência de conflitos.
-- [ ] Funções globais podem ocultar funções internas.
-- [ ] Funções do namespace atual têm prioridade sobre funções globais e internas.
-- [ ] Chamadas qualificadas preservam o comportamento existente.
-- [ ] Erros de argumentos não provocam fallback para outra função.
-- [ ] Declarações duplicadas no mesmo registro continuam gerando erro.
-- [ ] Chamadas recursivas preservam a resolução esperada.
-- [ ] Funções inexistentes continuam gerando erro.
-- [ ] Os 197 testes existentes na branch continuam passando.
+- [x] Funções internas funcionam normalmente na ausência de conflitos.
+- [x] Funções globais podem ocultar funções internas.
+- [x] Funções do namespace atual têm prioridade sobre funções globais e internas.
+- [x] Chamadas qualificadas preservam o comportamento existente.
+- [x] Erros de argumentos não provocam fallback para outra função.
+- [x] Declarações duplicadas no mesmo registro continuam gerando erro.
+- [x] Chamadas recursivas preservam a resolução esperada.
+- [x] Funções inexistentes continuam gerando erro.
+- [x] Os 197 testes existentes na branch continuam passando.
 - [ ] Novos testes são executados no Linux e no Windows.
-- [ ] A documentação da linguagem descreve a nova regra.
+- [x] A documentação da linguagem descreve a nova regra.
 
 ## 8. Fora do escopo
 
@@ -131,3 +131,27 @@ A disponibilidade das funções declaradas continuará seguindo as regras atuais
 A proposta estabelece uma regra de resolução de funções que favorece a liberdade do programador sem exigir uma refatoração ampla do interpretador.
 
 A implementação deverá ser registrada em commits independentes das funcionalidades de Console I/O, permitindo revisão e validação isoladas. O status da proposta deverá ser atualizado conforme o desenvolvimento e a integração.
+
+## 10. Implementação e validação
+
+A implementação foi realizada na branch `feature/console-io`,
+reutilizando os registros de funções existentes no interpretador.
+
+### Commits
+
+- `b0a1422` — Implementação do function shadowing.
+- `66b57e3` — Testes automatizados de function shadowing.
+
+### Resultados no Linux
+
+- Testes manuais: 10 de 10 cenários validados.
+- Testes específicos automatizados: 10 de 10 aprovados.
+- Regressão completa: 207 de 207 testes aprovados.
+- Tempo da regressão completa: 7,25 segundos.
+- Nenhuma falha identificada nos testes executados.
+
+### Pendências
+
+- Validação automatizada no Windows.
+- Aplicação e validação da regra para `read()`.
+- Integração definitiva à branch principal.
