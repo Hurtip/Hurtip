@@ -2052,3 +2052,70 @@ add_hurtip_success_test(
     [=[  Hurtip  ]=]
     EXACT_OUTPUT
 )
+
+# Function Shadowing
+
+add_hurtip_success_test(
+    shadowing_write
+    tests/functions/shadowing/write_test.hurtip
+    [=[Custom: Hurtip]=]
+)
+
+add_hurtip_success_test(
+    shadowing_view
+    tests/functions/shadowing/view_test.hurtip
+    [=[Custom: Hurtip]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    shadowing_namespace
+    tests/functions/shadowing/namespace_test.hurtip
+    [=[Module: Hurtip
+Global: Hurtip]=]
+)
+
+add_hurtip_success_test(
+    shadowing_global_fallback
+    tests/functions/shadowing/global_fallback_test.hurtip
+    [=[Global: Hurtip]=]
+)
+
+add_hurtip_success_test(
+    shadowing_qualified
+    tests/functions/shadowing/qualified_test.hurtip
+    [=[Module: Hurtip
+Global: Hurtip
+4]=]
+)
+
+add_hurtip_success_test(
+    shadowing_recursion
+    tests/functions/shadowing/recursion_test.hurtip
+    [=[120]=]
+)
+
+add_hurtip_success_test(
+    shadowing_declaration_order
+    tests/functions/shadowing/declaration_order_test.hurtip
+    [=[Built-in
+Custom: Hurtip]=]
+)
+
+add_hurtip_error_test(
+    shadowing_invalid_arguments
+    tests/functions/shadowing/invalid_arguments_test.hurtip
+    "Function 'write' expects 1 argument(s), but received 0"
+)
+
+add_hurtip_error_test(
+    shadowing_duplicate
+    tests/functions/shadowing/duplicate_test.hurtip
+    "Function already declared: write"
+)
+
+add_hurtip_error_test(
+    shadowing_unknown_function
+    tests/functions/shadowing/unknown_function_test.hurtip
+    "Unknown function: unknownFunction"
+)

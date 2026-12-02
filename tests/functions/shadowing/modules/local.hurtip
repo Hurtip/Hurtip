@@ -1,0 +1,9 @@
+function write(message)
+{
+    return "Module: " + message
+}
+
+function execute()
+{
+    return write("Hurtip")
+}

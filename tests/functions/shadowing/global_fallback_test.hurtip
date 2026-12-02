@@ -1,0 +1,8 @@
+function write(message)
+{
+    return "Global: " + message
+}
+
+load "modules/fallback.hurtip" as fallback
+
+view(fallback.execute())
