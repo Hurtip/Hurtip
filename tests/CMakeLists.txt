@@ -6,7 +6,11 @@ set(HURTIP_TEST_RUNNER
 )
 
 function(add_hurtip_success_test test_name source_file expected_output)
-    cmake_parse_arguments(TEST "NUMERIC_COMPARISON" "" "" ${ARGN})
+    cmake_parse_arguments(TEST "NUMERIC_COMPARISON;EXACT_OUTPUT" "" "" ${ARGN})
+
+    if(TEST_EXACT_OUTPUT)
+        string(HEX "${expected_output}" expected_output)
+    endif()
 
     if(TEST_NUMERIC_COMPARISON)
         find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -21,6 +25,7 @@ function(add_hurtip_success_test test_name source_file expected_output)
             "-DEXPECTED_OUTPUT=${expected_output}"
             "-DEXPECTED_ERROR="
             "-DNUMERIC_COMPARISON=${TEST_NUMERIC_COMPARISON}"
+            "-DEXACT_OUTPUT=${TEST_EXACT_OUTPUT}"
             "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
             -P "${HURTIP_TEST_RUNNER}"
     )
@@ -1986,4 +1991,64 @@ add_hurtip_error_test(
     math_PHI_invalid_arguments
     tests/import/math/validation/invalid_arguments/math_PHI_invalid_arguments_test.hurtip
     "PHI takes no arguments"
+)
+
+# Console I/O
+
+add_hurtip_success_test(
+    console_write_basic
+    tests/console/write_basic_test.hurtip
+    [=[Hurtip]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_values
+    tests/console/write_values_test.hurtip
+    [=[Hurtip 42 true false [1, 2, 3]]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_arguments
+    tests/console/write_arguments_test.hurtip
+    [=[A B 30]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_return
+    tests/console/write_return_test.hurtip
+    [=[Test[  ]]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_loop
+    tests/console/write_loop_test.hurtip
+    [=[*****]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_empty
+    tests/console/write_empty_test.hurtip
+    [=[]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_view
+    tests/console/write_view_test.hurtip
+    [=[Hurtip Language!
+Console I/O
+]=]
+    EXACT_OUTPUT
+)
+
+add_hurtip_success_test(
+    console_write_whitespace
+    tests/console/write_whitespace_test.hurtip
+    [=[  Hurtip  ]=]
+    EXACT_OUTPUT
 )
