@@ -15,6 +15,7 @@ versionamento semântico.
 - Testes de overflow, underflow e valores subnormais.
 - Testes independentes para operadores nativos.
 - Testes unitários para o comparador numérico.
+- Teste de representação textual de valores numéricos.
 
 ### Alterado
 
@@ -28,6 +29,11 @@ versionamento semântico.
 
 ### Corrigido
 
+- Overflow intermediário e perda de precisão com valores
+  subnormais na função `math.logHypot()`.
+- Divergências na representação textual de NaN entre plataformas.
+- Centralização da formatação numérica, preservando a precisão
+  e os zeros com sinal.
 - Inconsistências no tratamento da divisão por zero.
 - Perda de NaN e do sinal do zero na função `math.sign()`.
 - Comparações incorretas de valores muito pequenos na infraestrutura

@@ -1,0 +1,14 @@
+create infinity = 1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(10 / 2)
+view(1 / 0)
+view(-1 / 0)
+view(0 / 0)
+view(1 / negativeZero)
+view(-1 / negativeZero)
+view(1 / infinity)
+view(1 / -infinity)
+view(infinity / infinity)
+view(nan / 2)

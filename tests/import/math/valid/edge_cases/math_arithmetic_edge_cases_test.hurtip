@@ -1,0 +1,51 @@
+import "math"
+
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+create largeNumber = 1e308
+
+view(math.sum(10, 20))
+view(math.sum(nan, 1))
+view(math.sum(1, nan))
+view(math.sum(nan, nan))
+view(math.sum(infinity, 1))
+view(math.sum(negativeInfinity, 1))
+view(math.sum(infinity, infinity))
+view(math.sum(negativeInfinity, negativeInfinity))
+view(math.sum(infinity, negativeInfinity))
+view(math.sum(negativeZero, negativeZero))
+view(math.sum(0, negativeZero))
+view(math.sum(largeNumber, largeNumber))
+
+view(math.sub(10, 3))
+view(math.sub(nan, 1))
+view(math.sub(1, nan))
+view(math.sub(nan, nan))
+view(math.sub(infinity, 1))
+view(math.sub(negativeInfinity, 1))
+view(math.sub(infinity, infinity))
+view(math.sub(negativeInfinity, negativeInfinity))
+view(math.sub(infinity, negativeInfinity))
+view(math.sub(negativeInfinity, infinity))
+view(math.sub(negativeZero, 0))
+view(math.sub(0, negativeZero))
+view(math.sub(-largeNumber, largeNumber))
+
+view(math.mul(4, 3))
+view(math.mul(nan, 1))
+view(math.mul(1, nan))
+view(math.mul(nan, 0))
+view(math.mul(0, nan))
+view(math.mul(infinity, 0))
+view(math.mul(negativeInfinity, 0))
+view(math.mul(infinity, 2))
+view(math.mul(infinity, -2))
+view(math.mul(negativeInfinity, -2))
+view(math.mul(infinity, infinity))
+view(math.mul(infinity, negativeInfinity))
+view(math.mul(negativeZero, 1))
+view(math.mul(negativeZero, -1))
+view(math.mul(largeNumber, 2))
+view(math.mul(largeNumber, -2))

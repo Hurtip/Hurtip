@@ -61,6 +61,20 @@ estrutura própria chamada `ArrayValue`, que armazena uma coleção de valores
 O runtime utiliza `double` para representar números. O Lexer reconhece números
 inteiros, decimais e valores escritos em notação científica.
 
+### Valores numéricos especiais
+
+O tipo numérico também representa NaN, infinito positivo, infinito
+negativo e zeros com sinal.
+
+Esses valores podem ser produzidos durante a execução, armazenados
+em variáveis e utilizados em expressões e funções numéricas.
+
+NaN e infinito não constituem tipos independentes nem palavras
+reservadas da linguagem.
+
+Para detalhes sobre representação, precisão e limites numéricos,
+consulte [Variáveis e valores](features/variables-and-values.md).
+
 ## Comentários
 
 Comentários de linha começam com `//`:
@@ -113,6 +127,35 @@ create negative = -10
 create positive = +10
 ```
 
+### Comportamento numérico
+
+As operações aritméticas entre números seguem a semântica de
+ponto flutuante IEEE 754 nas plataformas compatíveis.
+
+A divisão por zero pode produzir infinito ou NaN sem interromper
+a execução do programa.
+
+```hurtip
+view(1 / 0)
+view(-1 / 0)
+view(0 / 0)
+```
+
+Exemplo de saída:
+
+```text
+inf
+-inf
+nan
+```
+
+Operações com tipos incompatíveis continuam gerando erros de
+execução.
+
+Para detalhes sobre valores especiais e operações matemáticas,
+consulte [Operadores e expressões](features/operators-and-expressions.md)
+e [Bibliotecas nativas](features/native-libraries.md).
+
 ### Notação científica
 
 A Hurtip permite representar valores numéricos utilizando notação científica.
@@ -138,16 +181,27 @@ A notação científica é reconhecida diretamente pelo Lexer. Durante a
 interpretação, os valores são convertidos para `double` utilizando o parser
 numérico compartilhado da Hurtip.
 
-Expoentes com formato inválido são rejeitados. Valores fora do intervalo
-representável pelo tipo numérico geram erros de conversão.
+Expoentes com formato inválido são rejeitados. Literais numéricos
+fora do intervalo aceito pelo parser numérico geram erros de conversão.
+
+Essa validação ocorre durante a conversão de literais e não deve
+ser confundida com resultados de operações aritméticas, que podem
+produzir infinito, NaN, valores subnormais ou zero.
 
 ### Operador de incremento
 
-O operador `++` incrementa uma variável numérica em uma unidade.
+O operador prefixado `++` incrementa uma variável numérica em uma
+unidade e retorna o valor atualizado.
+
+A sintaxe suportada é `++variavel`. O incremento pós-fixado
+(`variavel++`) não é suportado atualmente.
+
+O incremento de NaN ou infinito preserva esses valores, enquanto
+o incremento de zero positivo ou negativo produz `1`.
 
 ```hurtip
 create counter = 0
-counter++
+++counter
 view(counter)
 ```
 
@@ -165,6 +219,41 @@ Resultado: `1`
 | `<=`     | Menor ou igual |
 
 As comparações produzem valores booleanos.
+
+### Comparações com valores numéricos especiais
+
+Nas comparações numéricas:
+
+- NaN não é igual a nenhum valor, incluindo ele próprio.
+- A desigualdade envolvendo NaN retorna `true`.
+- Comparações de ordem envolvendo NaN retornam `false`.
+- O infinito positivo é maior que qualquer número finito.
+- O infinito negativo é menor que qualquer número finito.
+- Infinitos com o mesmo sinal são considerados iguais.
+- Zero positivo e zero negativo são considerados iguais.
+
+```hurtip
+create nan = 0 / 0
+create infinity = 1 / 0
+create negativeZero = -1 * 0
+
+view(nan == nan)
+view(nan != nan)
+view(infinity > 100)
+view(negativeZero == 0)
+```
+
+Resultado:
+
+```text
+false
+true
+true
+true
+```
+
+Para mais detalhes, consulte
+[Operadores e expressões](features/operators-and-expressions.md).
 
 ## Operadores lógicos
 
@@ -244,7 +333,7 @@ O `for` permite executar repetições com inicialização, condição e incremen
 definidos em seu cabeçalho.
 
 ```hurtip
-for (create i = 0; i < 5; i++) {
+for (create i = 0; i < 5; ++i) {
     view(i)
 }
 ```

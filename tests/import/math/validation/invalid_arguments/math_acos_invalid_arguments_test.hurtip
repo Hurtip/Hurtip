@@ -1,0 +1,2 @@
+import "math"
+view(math.acos(1, 1))

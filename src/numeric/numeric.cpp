@@ -2,6 +2,11 @@
 
 #include <cctype>
 #include <charconv>
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <locale>
+#include <sstream>
 #include <stdexcept>
 
 namespace hurtip
@@ -95,5 +100,33 @@ double parseNumber(const std::string& value)
     }
 
     return result;
+}
+
+std::string formatNumber(double value)
+{
+    if (std::isnan(value))
+    {
+        return "nan";
+    }
+
+    if (std::isinf(value))
+    {
+        return std::signbit(value) ? "-inf" : "inf";
+    }
+
+    if (value == 0.0)
+    {
+        return std::signbit(value) ? "-0" : "0";
+    }
+
+    std::ostringstream output;
+    output.imbue(std::locale::classic());
+
+    output << std::defaultfloat
+           << std::setprecision(
+                  std::numeric_limits<double>::max_digits10)
+           << value;
+
+    return output.str();
 }
 } // namespace hurtip

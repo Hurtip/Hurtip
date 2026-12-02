@@ -1,0 +1,33 @@
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(+nan)
+view(-nan)
+
+view(+infinity)
+view(-infinity)
+view(+negativeInfinity)
+view(-negativeInfinity)
+
+view(+negativeZero)
+view(-negativeZero)
+view(+0)
+view(-0)
+
+create nanCounter = nan
+view(++nanCounter)
+view(nanCounter)
+
+create infinityCounter = infinity
+view(++infinityCounter)
+view(infinityCounter)
+
+create negativeInfinityCounter = negativeInfinity
+view(++negativeInfinityCounter)
+view(negativeInfinityCounter)
+
+create zeroCounter = negativeZero
+view(++zeroCounter)
+view(zeroCounter)
