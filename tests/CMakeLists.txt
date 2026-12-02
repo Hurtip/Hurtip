@@ -70,6 +70,29 @@ add_hurtip_success_test(
 0.33333333333333331]=]
 )
 
+add_hurtip_success_test(
+    numeric_output_special_values
+    tests/precision/numeric_output_special_values_test.hurtip
+    [=[nan
+nan
+nan
+nan
+inf
+-inf
+0
+-0
+0.30000000000000004
+1e+308
+9.9999999999999991e-309
+4.9406564584124654e-324
+[nan, inf, -inf, 0, -0]
+[[nan, inf], [-inf, -0]]
+true
+false
+Hurtip
+[true, false, Hurtip, nan]]=]
+)
+
 # Operators
 
 add_hurtip_success_test(

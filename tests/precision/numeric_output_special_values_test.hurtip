@@ -1,0 +1,31 @@
+import "math"
+
+// NaN representation
+view(0 / 0)
+view(-(0 / 0))
+view(math.sqrt(-1))
+view(math.log(-1))
+
+// Infinity representation
+view(1 / 0)
+view(-1 / 0)
+
+// Signed zero
+view(0)
+view(-1 * 0)
+
+// Finite number precision
+view(0.1 + 0.2)
+view(1e308)
+view(1e-308)
+view(5e-324)
+
+// Array representation
+view([0 / 0, 1 / 0, -1 / 0, 0, -1 * 0])
+view([[0 / 0, 1 / 0], [-1 / 0, -1 * 0]])
+
+// Other runtime types
+view(true)
+view(false)
+view("Hurtip")
+view([true, false, "Hurtip", 0 / 0])

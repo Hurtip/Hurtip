@@ -581,3 +581,39 @@ Possíveis cancelamentos numéricos próximos da hipotenusa
 unitária permanecem como uma limitação de precisão.
 
 A validação multiplataforma permanece pendente.
+
+### 9.13. Padronização da representação numérica
+
+Durante a validação multiplataforma, a execução no Windows
+apresentou 19 testes com falha.
+
+Entre as divergências identificadas estava a representação
+de NaN como `-nan(ind)`, em vez de `nan`.
+
+A representação numérica foi centralizada na função
+`hurtip::formatNumber()`, implementada no componente `numeric`
+e integrada à função `printRuntimeValue()`.
+
+A solução estabelece uma representação textual canônica
+para NaN, infinito e zeros com sinal, preservando a precisão
+dos números finitos.
+
+Não foram modificadas as operações matemáticas nem as
+regras de tolerância do comparador numérico.
+
+#### Cobertura de testes
+
+Foi adicionado o teste `numeric_output_special_values`,
+contendo 18 verificações de representação textual.
+
+A suíte passou de 188 para 189 testes registrados.
+
+#### Resultados da validação
+
+| Ambiente | Aprovados | Falhas |
+|---|---:|---:|
+| Linux Debug | 189 | 0 |
+| Linux Release | 189 | 0 |
+
+A validação da correção no GitHub Actions, incluindo
+Linux e Windows, permanece pendente.

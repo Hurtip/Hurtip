@@ -99,11 +99,38 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 -0
 ```
 
-A representação textual desses valores pode variar entre plataformas.
+A Hurtip define uma representação textual padronizada
+para esses valores especiais, independentemente da
+formatação utilizada pela biblioteca padrão do sistema.
+
+### Padronização da saída numérica
+
+A representação textual dos valores numéricos é centralizada
+na função interna `formatNumber()`.
+
+| Valor | Representação textual |
+|---|---|
+| NaN | `nan` |
+| Infinito positivo | `inf` |
+| Infinito negativo | `-inf` |
+| Zero positivo | `0` |
+| Zero negativo | `-0` |
+
+O sinal de NaN não é exibido. Essa decisão afeta somente
+a representação textual, sem modificar o valor interno.
+
+Números finitos são exibidos utilizando `max_digits10`,
+preservando a precisão necessária para sua representação.
+
+A formatação utiliza a configuração regional clássica,
+mantendo o ponto como separador decimal.
+
+As mesmas regras são aplicadas aos elementos de arrays,
+inclusive arrays aninhados.
 
 ### Armazenamento e atribuição
 
@@ -130,7 +157,7 @@ Exemplo de saída:
 
 ```text
 inf
--nan
+nan
 -0
 42
 ```

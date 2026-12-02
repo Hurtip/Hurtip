@@ -159,19 +159,21 @@ Atualmente, ele consegue:
 - Converter literais numéricos utilizando o parser numérico compartilhado.
 - Interpretar números inteiros, decimais e valores em notação científica.
 
-## Parser numérico compartilhado
+## Componente numérico compartilhado
 
-A Hurtip possui um parser numérico compartilhado, implementado em
-`include/hurtip/numeric.hpp` e `src/numeric.cpp`.
+A Hurtip possui um componente numérico compartilhado, implementado em
+`include/hurtip/numeric.hpp` e `src/numeric/numeric.cpp`.
 
-Ele centraliza a validação e a conversão de valores numéricos, evitando
-implementações diferentes entre os componentes da linguagem.
+Ele centraliza a validação, a conversão e a formatação de valores
+numéricos, evitando implementações diferentes entre os componentes
+da linguagem.
 
 As principais funções são:
 
 - `isValidNumber`: verifica se uma representação textual segue a sintaxe
   numérica aceita.
 - `parseNumber`: converte uma representação textual válida para `double`.
+- `formatNumber`: converte um valor `double` para sua representação textual.
 
 A implementação utiliza `std::from_chars` com `std::chars_format::general`,
 permitindo conversões independentes da configuração regional.
@@ -181,6 +183,16 @@ converter literais numéricos.
 
 A conversão também identifica valores fora do intervalo representável, gerando
 erros específicos em vez de aceitar silenciosamente resultados inválidos.
+
+A função `formatNumber` é utilizada pelo interpretador na exibição
+de valores numéricos, incluindo elementos de arrays.
+
+Ela padroniza NaN, infinitos e zeros com sinal, utilizando
+`max_digits10` e a configuração regional clássica para números
+finitos.
+
+A formatação não modifica os valores internos nem interfere
+nas operações matemáticas.
 
 ## Representação dos valores
 

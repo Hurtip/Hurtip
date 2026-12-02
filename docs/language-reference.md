@@ -146,7 +146,7 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 ```
 
 Operações com tipos incompatíveis continuam gerando erros de

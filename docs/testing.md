@@ -178,6 +178,24 @@ matemática e estão localizados em `tests/operators/edge_cases/`.
 Essa separação permite validar o comportamento do interpretador
 sem depender da importação da biblioteca `math`.
 
+## Testes de representação numérica
+
+O diretório `tests/precision/` contém testes dedicados
+à representação textual dos números.
+
+O teste `numeric_output_special_values` verifica 18 resultados,
+incluindo:
+
+- Representação canônica de NaN.
+- Infinitos positivos e negativos.
+- Preservação de zeros com sinal.
+- Precisão de números finitos e subnormais.
+- Arrays simples, aninhados e de tipos mistos.
+- Preservação da saída de booleanos e strings.
+
+Esse teste utiliza comparação textual, sem tolerância
+numérica, para detectar diferenças na representação dos valores.
+
 ## Comparação de resultados numéricos
 
 O arquivo `tests/compare_numeric.py` implementa a comparação
@@ -328,11 +346,17 @@ unitários do comparador.
 Os testes numéricos consideram o comportamento de ponto
 flutuante IEEE 754 nas plataformas compatíveis.
 
-A representação textual de NaN e pequenas diferenças de
-arredondamento podem variar entre compiladores e plataformas.
+A Hurtip padroniza a representação textual de NaN,
+infinitos e zeros com sinal.
 
-O comparador numérico permite essas diferenças quando elas
-respeitam as regras de comparação estabelecidas.
+Pequenas diferenças nos resultados de operações em ponto
+flutuante ainda podem ocorrer entre compiladores e plataformas.
+
+O comparador numérico permite diferenças que respeitam
+as regras de comparação estabelecidas.
+
+Os testes de representação textual verificam diretamente
+a saída produzida pelo interpretador, sem tolerância numérica.
 
 A validação em diferentes plataformas deve ser realizada antes
 de considerar a compatibilidade numérica confirmada.
