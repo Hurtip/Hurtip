@@ -233,6 +233,28 @@ namespace hurtip
                 } ,arguments[0]);
             });
 
+        functions.emplace(
+            "isDouble",
+            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
+            {
+                if (arguments.size() != 1)
+                {
+                    throw std::runtime_error(
+                        "Function 'isDouble' expects exactly 1 argument");
+                }
+
+                return std::visit([](const auto &value) -> RuntimeValue
+                {
+                    using T = std::decay_t<decltype(value)>;
+
+                    if constexpr (std::is_same_v<T, double>)
+                    {
+                        return true;
+                    }
+                    return false;
+                }, arguments[0]);
+            });
+
         interpreter.registerLibrary(
             "types",
             std::move(functions));
