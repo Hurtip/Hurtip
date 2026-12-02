@@ -428,7 +428,7 @@ namespace hurtip
 
                 return std::round(value);
             });
-        
+
         functions.emplace(
             "trunc",
             [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
@@ -523,7 +523,7 @@ namespace hurtip
 
                 return 1.61803398874989484;
             });
-    
+
         interpreter.registerLibrary(
             "math",
             std::move(functions));
