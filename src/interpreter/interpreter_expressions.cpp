@@ -10,9 +10,6 @@
 #include <type_traits>
 #include <utility>
 
-// For printing floating-point numbers with full precision
-#include <iomanip>
-#include <limits>
 namespace hurtip
 {
 namespace
@@ -52,10 +49,13 @@ void printRuntimeValue(const RuntimeValue& value)
 
                 std::cout << "]";
             }
+            else if constexpr (std::is_same_v<T, double>)
+            {
+                std::cout << formatNumber(result);
+            }
             else
             {
-                std::cout << std::defaultfloat
-                          << std::setprecision(std::numeric_limits<double>::max_digits10) << result;
+                std::cout << result;
             }
         },
         value);
@@ -322,12 +322,6 @@ RuntimeValue Interpreter::evaluateBinary(const BinaryExpression& expression)
     case TokenType::Slash:
         if (leftNumber && rightNumber)
         {
-            if (*rightNumber == 0.0)
-            {
-                throw std::runtime_error("Line " + std::to_string(expression.line) +
-                                         ": Division by zero");
-            }
-
             return *leftNumber / *rightNumber;
         }
         break;

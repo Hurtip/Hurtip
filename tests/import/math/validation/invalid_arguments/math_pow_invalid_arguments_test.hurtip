@@ -1,0 +1,3 @@
+import "math"
+
+view(math.pow(2))

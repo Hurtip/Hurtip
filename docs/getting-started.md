@@ -55,7 +55,7 @@ A Hurtip permite executar repetições utilizando `for` e incrementar variáveis
 com o operador `++`.
 
 ```hurtip
-for (create i = 0; i < 5; i++) {
+for (create i = 0; i < 5; ++i) {
     view(i)
 }
 ```

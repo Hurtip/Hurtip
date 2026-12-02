@@ -1,0 +1,29 @@
+import "math"
+
+create infinity = math.exp(1000)
+create nan = math.sqrt(-1)
+create negativeZero = math.pow(-1, 3) * 0
+
+view(math.log(0))
+view(math.log(negativeZero))
+view(math.log(-1))
+view(math.log(infinity))
+view(math.log(-infinity))
+view(math.log(nan))
+view(math.log(math.exp(1)))
+
+view(math.log2(0))
+view(math.log2(negativeZero))
+view(math.log2(-1))
+view(math.log2(infinity))
+view(math.log2(-infinity))
+view(math.log2(nan))
+view(math.log2(8))
+
+view(math.log10(0))
+view(math.log10(negativeZero))
+view(math.log10(-1))
+view(math.log10(infinity))
+view(math.log10(-infinity))
+view(math.log10(nan))
+view(math.log10(100))

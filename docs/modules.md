@@ -242,7 +242,7 @@ centralizando a lógica de reconhecimento e conversão de números.
 Arquivos envolvidos:
 
 - `include/hurtip/numeric.hpp`
-- `src/numeric.cpp`
+- `src/numeric/numeric.cpp`
 
 A implementação disponibiliza:
 

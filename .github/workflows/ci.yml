@@ -19,18 +19,31 @@ permissions:
 
 jobs:
   build-and-test:
-    name: Compilação e Testes
-    runs-on: ubuntu-latest
+    name: Compilação e Testes (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
 
     steps:
       - name: Baixar código do repositório
         uses: actions/checkout@v7
 
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
       - name: Configurar CMake
-        run: cmake -S . -B build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Compilar Hurtip
-        run: cmake --build build --parallel
+        run: cmake --build build --config Release --parallel
 
       - name: Executar testes automatizados
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure
