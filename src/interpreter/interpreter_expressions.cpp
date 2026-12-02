@@ -462,9 +462,9 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
     {
         functionName = identifier->name;
 
-        // Built-in function: view
+        // Built-in functions: view and write
 
-        if (functionName == "view")
+        if (functionName == "view" || functionName == "write")
         {
             for (std::size_t i = 0; i < expression.arguments.size(); i++)
             {
@@ -478,7 +478,14 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
                 }
             }
 
-            std::cout << '\n';
+            if (functionName == "view")
+            {
+                std::cout << '\n';
+            }
+            else
+            {
+                std::cout.flush();
+            }
 
             return std::string("");
         }
