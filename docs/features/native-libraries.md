@@ -146,6 +146,28 @@ não palavras reservadas ou literais específicos da linguagem.
 
 A representação textual desses valores pode variar entre plataformas.
 
+### Estabilidade numérica de logHypot
+
+A função `math.logHypot(a, b)` utiliza uma formulação
+escalonada para calcular o logaritmo natural da hipotenusa.
+
+Essa implementação evita o overflow intermediário da
+hipotenusa e melhora a precisão com valores subnormais.
+
+| Operação | Resultado aproximado |
+|---|---:|
+| `math.logHypot(3, 4)` | 1.6094379124341003 |
+| `math.logHypot(1.7e308, 1.7e308)` | 710.07341048350816 |
+| `math.logHypot(1e-320, 1e-320)` | -736.48066730069399 |
+| `math.logHypot(5e-324, 5e-324)` | -744.09349833110127 |
+| `math.logHypot(1, 1e-10)` | 5e-21 |
+
+Os comportamentos especiais de NaN, infinito e zero
+são preservados.
+
+Possíveis cancelamentos numéricos próximos da hipotenusa
+unitária permanecem como uma limitação de precisão.
+
 ### Casos especiais de propagação
 
 NaN normalmente se propaga pelas operações matemáticas. Entretanto,

@@ -28,6 +28,8 @@ versionamento semântico.
 
 ### Corrigido
 
+- Overflow intermediário e perda de precisão com valores
+  subnormais na função `math.logHypot()`.
 - Inconsistências no tratamento da divisão por zero.
 - Perda de NaN e do sinal do zero na função `math.sign()`.
 - Comparações incorretas de valores muito pequenos na infraestrutura

@@ -542,3 +542,42 @@ cenários de validação.
 
 A validação multiplataforma, a revisão final das alterações
 e a decisão de integração permanecem pendentes.
+
+### 9.12. Estabilidade numérica da função logHypot
+
+Durante a auditoria anterior à integração, foi identificada
+uma limitação na implementação de `math.logHypot()`.
+
+O cálculo original utilizava `std::log(std::hypot(first, second))`,
+podendo produzir overflow intermediário e perda de precisão
+com valores subnormais.
+
+A implementação foi substituída por uma formulação escalonada
+utilizando `std::log` e `std::log1p`.
+
+Os comportamentos especiais de NaN, infinito e zero foram
+preservados, assim como a interface pública da função.
+
+#### Comparação dos resultados
+
+| Argumentos | Antes | Depois |
+|---|---:|---:|
+| `1.7e308, 1.7e308` | inf | 710.07341048350816 |
+| `1e-320, 1e-320` | -736.4807959612649 | -736.48066730069399 |
+| `5e-324, 5e-324` | -744.44007192138122 | -744.09349833110127 |
+
+#### Validação
+
+Foram adicionados 15 casos ao teste existente de `logHypot`,
+ampliando sua cobertura de 14 para 29 operações.
+
+Após uma recompilação limpa no Linux, os 188 testes
+registrados no CTest foram aprovados.
+
+A alteração não introduziu dependências externas nem
+modificou a interface pública da biblioteca matemática.
+
+Possíveis cancelamentos numéricos próximos da hipotenusa
+unitária permanecem como uma limitação de precisão.
+
+A validação multiplataforma permanece pendente.
