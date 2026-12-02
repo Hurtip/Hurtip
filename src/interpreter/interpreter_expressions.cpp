@@ -462,34 +462,6 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
     {
         functionName = identifier->name;
 
-        // Built-in functions: view and write
-
-        if (functionName == "view" || functionName == "write")
-        {
-            for (std::size_t i = 0; i < expression.arguments.size(); i++)
-            {
-                RuntimeValue value = evaluate(*expression.arguments[i]);
-
-                printRuntimeValue(value);
-
-                if (i + 1 < expression.arguments.size())
-                {
-                    std::cout << " ";
-                }
-            }
-
-            if (functionName == "view")
-            {
-                std::cout << '\n';
-            }
-            else
-            {
-                std::cout.flush();
-            }
-
-            return std::string("");
-        }
-
         // Search in the current namespace first.
 
         if (!currentNamespace.empty())
@@ -519,6 +491,34 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
                 function = functionIterator->second;
                 targetNamespace.clear();
             }
+        }
+
+        // Fall back to built-in functions.
+
+        if (!function && (functionName == "view" || functionName == "write"))
+        {
+            for (std::size_t i = 0; i < expression.arguments.size(); i++)
+            {
+                RuntimeValue value = evaluate(*expression.arguments[i]);
+
+                printRuntimeValue(value);
+
+                if (i + 1 < expression.arguments.size())
+                {
+                    std::cout << " ";
+                }
+            }
+
+            if (functionName == "view")
+            {
+                std::cout << '\n';
+            }
+            else
+            {
+                std::cout.flush();
+            }
+
+            return std::string("");
         }
     }
 
