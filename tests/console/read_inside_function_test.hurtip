@@ -1,0 +1,6 @@
+function ask()
+{
+    return read("Name: ")
+}
+
+view(ask())

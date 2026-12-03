@@ -1,0 +1,3 @@
+write("Name: ")
+create name = read()
+view("Hello, " + name)

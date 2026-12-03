@@ -11,12 +11,30 @@ if(NOT EXISTS "${SOURCE}")
     message(FATAL_ERROR "Test source not found: ${SOURCE}")
 endif()
 
+set(TEST_INPUT_ARGS)
+
+if(DEFINED INPUT_FILE AND NOT INPUT_FILE STREQUAL "")
+    if(NOT EXISTS "${INPUT_FILE}")
+        message(FATAL_ERROR "Test input file not found: ${INPUT_FILE}")
+    endif()
+
+    list(APPEND TEST_INPUT_ARGS INPUT_FILE "${INPUT_FILE}")
+endif()
+
 execute_process(
     COMMAND "${PROGRAM}" "${SOURCE}"
+    ${TEST_INPUT_ARGS}
+    TIMEOUT 10
     RESULT_VARIABLE TEST_RESULT
     OUTPUT_VARIABLE TEST_OUTPUT
     ERROR_VARIABLE TEST_ERROR
 )
+
+if(NOT "${TEST_RESULT}" MATCHES "^[0-9]+$")
+    message(FATAL_ERROR
+        "Test process failed: ${TEST_RESULT}"
+    )
+endif()
 
 set(TEST_COMBINED_OUTPUT "${TEST_OUTPUT}${TEST_ERROR}")
 

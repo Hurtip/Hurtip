@@ -1,0 +1,8 @@
+function prompt()
+{
+    write("Evaluated: ")
+    return "Name: "
+}
+
+create name = read(prompt())
+view(name)

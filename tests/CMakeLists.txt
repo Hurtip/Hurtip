@@ -6,7 +6,13 @@ set(HURTIP_TEST_RUNNER
 )
 
 function(add_hurtip_success_test test_name source_file expected_output)
-    cmake_parse_arguments(TEST "NUMERIC_COMPARISON;EXACT_OUTPUT" "" "" ${ARGN})
+    cmake_parse_arguments(TEST "NUMERIC_COMPARISON;EXACT_OUTPUT" "INPUT_FILE" "" ${ARGN})
+
+    set(input_file "")
+
+    if(TEST_INPUT_FILE)
+        set(input_file "${PROJECT_SOURCE_DIR}/${TEST_INPUT_FILE}")
+    endif()
 
     if(TEST_EXACT_OUTPUT)
         string(HEX "${expected_output}" expected_output)
@@ -26,12 +32,21 @@ function(add_hurtip_success_test test_name source_file expected_output)
             "-DEXPECTED_ERROR="
             "-DNUMERIC_COMPARISON=${TEST_NUMERIC_COMPARISON}"
             "-DEXACT_OUTPUT=${TEST_EXACT_OUTPUT}"
+            "-DINPUT_FILE=${input_file}"
             "-DPYTHON_EXECUTABLE=${Python3_EXECUTABLE}"
             -P "${HURTIP_TEST_RUNNER}"
     )
 endfunction()
 
 function(add_hurtip_error_test test_name source_file expected_error)
+    cmake_parse_arguments(TEST "" "INPUT_FILE" "" ${ARGN})
+
+    set(input_file "")
+
+    if(TEST_INPUT_FILE)
+        set(input_file "${PROJECT_SOURCE_DIR}/${TEST_INPUT_FILE}")
+    endif()
+
     add_test(
         NAME ${test_name}
         COMMAND
@@ -40,6 +55,7 @@ function(add_hurtip_error_test test_name source_file expected_error)
             "-DSOURCE=${PROJECT_SOURCE_DIR}/${source_file}"
             "-DEXPECTED_OUTPUT="
             "-DEXPECTED_ERROR=${expected_error}"
+            "-DINPUT_FILE=${input_file}"
             -P "${HURTIP_TEST_RUNNER}"
     )
 endfunction()
@@ -2051,6 +2067,183 @@ add_hurtip_success_test(
     tests/console/write_whitespace_test.hurtip
     [=[  Hurtip  ]=]
     EXACT_OUTPUT
+)
+
+# Console Input
+
+add_hurtip_success_test(
+    console_read_basic
+    tests/console/read_basic_test.hurtip
+    [=[Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/basic.txt
+)
+
+add_hurtip_success_test(
+    console_read_prompt
+    tests/console/read_prompt_test.hurtip
+    [=[Name: Hello, Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/basic.txt
+)
+
+add_hurtip_success_test(
+    console_read_whitespace
+    tests/console/read_whitespace_test.hurtip
+    [=[[  Hurtip  ]
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/whitespace.txt
+)
+
+add_hurtip_success_test(
+    console_read_empty
+    tests/console/read_empty_test.hurtip
+    [=[[]
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/empty_line.txt
+)
+
+add_hurtip_success_test(
+    console_read_multiple
+    tests/console/read_multiple_test.hurtip
+    [=[Name: Age: Hurtip 25
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/multiple.txt
+)
+
+add_hurtip_success_test(
+    console_read_types
+    tests/console/read_types_test.hurtip
+    [=[[1, true, Test]OK
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/ok.txt
+)
+
+add_hurtip_success_test(
+    console_read_expression
+    tests/console/read_expression_test.hurtip
+    [=[30OK
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/ok.txt
+)
+
+add_hurtip_success_test(
+    console_read_string_return
+    tests/console/read_string_return_test.hurtip
+    [=[true
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/number.txt
+)
+
+add_hurtip_success_test(
+    console_read_combined
+    tests/console/read_combined_test.hurtip
+    [=[Name: Hello, Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/basic.txt
+)
+
+add_hurtip_success_test(
+    console_read_evaluation_once
+    tests/console/read_evaluation_once_test.hurtip
+    [=[Evaluated: Name: Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/basic.txt
+)
+
+add_hurtip_success_test(
+    console_read_inside_function
+    tests/console/read_inside_function_test.hurtip
+    [=[Name: Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/basic.txt
+)
+
+add_hurtip_success_test(
+    console_read_without_newline
+    tests/console/read_basic_test.hurtip
+    [=[Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/without_newline.txt
+)
+
+add_hurtip_success_test(
+    console_read_shadowing
+    tests/console/read_shadowing_test.hurtip
+    [=[Custom: Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/eof.txt
+)
+
+add_hurtip_success_test(
+    console_read_module_shadowing
+    tests/console/read_module_shadowing_test.hurtip
+    [=[Module: Hurtip
+]=]
+    EXACT_OUTPUT
+    INPUT_FILE tests/console/inputs/eof.txt
+)
+
+add_hurtip_error_test(
+    console_read_invalid_arguments
+    tests/console/read_invalid_arguments_test.hurtip
+    "Function 'read' expects 0 or 1 argument(s), but received 2"
+    INPUT_FILE tests/console/inputs/eof.txt
+)
+
+add_hurtip_error_test(
+    console_read_eof
+    tests/console/read_eof_test.hurtip
+    "Function 'read' failed to read input"
+    INPUT_FILE tests/console/inputs/eof.txt
+)
+
+add_hurtip_error_test(
+    console_read_shadowing_invalid
+    tests/console/read_shadowing_invalid_test.hurtip
+    "Function 'read' expects 1 argument(s), but received 0"
+    INPUT_FILE tests/console/inputs/eof.txt
+)
+
+# Console Flush
+
+add_test(
+    NAME console_write_flush
+    COMMAND
+        "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/infrastructure/console_flush_test.py"
+        "$<TARGET_FILE:hurtip>"
+        "${CMAKE_CURRENT_SOURCE_DIR}/console/write_flush_test.hurtip"
+        write
+)
+
+add_test(
+    NAME console_read_flush
+    COMMAND
+        "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/infrastructure/console_flush_test.py"
+        "$<TARGET_FILE:hurtip>"
+        "${CMAKE_CURRENT_SOURCE_DIR}/console/read_prompt_test.hurtip"
+        read
+)
+
+set_tests_properties(
+    console_write_flush
+    console_read_flush
+    PROPERTIES TIMEOUT 30
 )
 
 # Function Shadowing
