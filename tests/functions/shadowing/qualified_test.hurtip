@@ -1,0 +1,11 @@
+function write(message)
+{
+    return "Global: " + message
+}
+
+load "modules/local.hurtip" as local
+import "math"
+
+view(local.write("Hurtip"))
+view(write("Hurtip"))
+view(math.sqrt(16))

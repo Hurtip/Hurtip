@@ -10,6 +10,9 @@ tests/
 ├── compare_numeric.py
 ├── run_test.cmake
 ├── arrays/
+├── console/
+│   ├── inputs/
+│   └── modules/
 ├── environment/
 ├── functions/
 ├── import/
@@ -23,7 +26,8 @@ tests/
 │       │   └── trigonometry/
 │       └── validation/
 ├── infrastructure/
-│   └── compare_numeric_test.py
+│   ├── compare_numeric_test.py
+│   └── console_flush_test.py
 ├── lexer/
 ├── modules/
 ├── operators/
@@ -57,6 +61,11 @@ A suíte contempla verificações para:
 - Inicialização, condição e incremento de loops `for`.
 - Incrementos de variáveis com o operador `++`.
 - Funções, parâmetros e recursividade.
+- Resolução de funções e Function Shadowing.
+- Entrada e saída de dados pelo terminal.
+- Preservação de espaços e quebras de linha.
+- Validação de argumentos e falhas de leitura.
+- Disponibilidade imediata da saída.
 - Sistema de módulos.
 - Isolamento de ambientes entre módulos.
 - Persistência de estado dos módulos.
@@ -88,6 +97,73 @@ O Lexer possui 13 verificações unitárias, cobrindo palavras reservadas, ident
 O Parser possui 40 verificações unitárias, cobrindo declarações, expressões, precedência, funções, estruturas de controle, sintaxe inválida e validação da entrada de tokens.
 
 Essas verificações são executadas pelos respectivos executáveis de testes unitários, não necessariamente como casos independentes do CTest.
+
+## Testes de entrada e saída de dados
+
+O diretório `tests/console/` concentra os testes das funções
+internas `read()`, `write()` e sua integração com `view()`.
+
+A cobertura inclui 27 testes registrados no CTest:
+
+- 8 testes de saída com `write()`.
+- 17 testes de entrada com `read()`.
+- 2 testes de disponibilidade imediata da saída.
+
+Os testes verificam argumentos, formatação, preservação de
+espaços, linhas vazias, múltiplas leituras, EOF, retornos,
+avaliação de expressões e integração com funções e módulos.
+
+### Arquivos de entrada
+
+Os arquivos utilizados como entrada padrão estão localizados
+em `tests/console/inputs/`.
+
+A opção `INPUT_FILE` permite fornecer dados ao programa
+durante a execução automatizada.
+
+O arquivo `.gitattributes` preserva o conteúdo original
+dos arquivos de entrada, incluindo espaços e terminações
+de linha intencionais.
+
+### Comparação exata da saída
+
+A opção `EXACT_OUTPUT` permite verificar espaços e quebras
+de linha sem aplicar a normalização textual convencional.
+
+A saída esperada é representada em hexadecimal para evitar
+a perda de espaços durante a passagem de argumentos ao CMake.
+
+### Testes de flush
+
+O arquivo `tests/infrastructure/console_flush_test.py`
+utiliza subprocessos para verificar a disponibilidade da
+saída antes do encerramento do programa.
+
+Os testes verificam a saída de `write()` durante a execução
+e a disponibilidade da mensagem de `read()` antes do envio
+dos dados de entrada.
+
+A infraestrutura utiliza limites de tempo para evitar
+bloqueios indefinidos durante os testes.
+
+## Testes de Function Shadowing
+
+A suíte possui 10 testes específicos de resolução de funções.
+
+A cobertura inclui:
+
+- Prioridade de funções personalizadas.
+- Prioridade do namespace atual.
+- Resolução de funções globais.
+- Chamadas qualificadas.
+- Recursividade.
+- Ordem de declaração.
+- Validação de argumentos.
+- Declarações duplicadas.
+- Funções inexistentes.
+
+A integração com `read()` também é verificada pelos testes
+de Console I/O.
 
 ## Testes de arrays
 
@@ -282,6 +358,14 @@ Execute toda a suíte:
 ctest --test-dir build --output-on-failure
 ```
 
+Execute os testes de entrada e saída:
+
+    ctest --test-dir build -R '^console_' --output-on-failure
+
+Execute os testes de Function Shadowing:
+
+    ctest --test-dir build -R '^shadowing_' --output-on-failure
+
 Execute testes de arrays:
 
 ```bash
@@ -338,8 +422,8 @@ Os comandos acima pressupõem que os executáveis estejam sendo gerados nesses c
 
 A execução da suíte utiliza CMake, CTest e Python 3.
 
-O Python é utilizado na comparação numérica e nos testes
-unitários do comparador.
+O Python é utilizado na comparação numérica, nos testes
+unitários do comparador e nos testes de flush da saída.
 
 ## Portabilidade numérica
 

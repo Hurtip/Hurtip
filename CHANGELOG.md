@@ -10,6 +10,13 @@ versionamento semântico.
 
 ### Adicionado
 
+- Função interna `read()` para entrada interativa de dados.
+- Função interna `write()` para saída sem quebra de linha.
+- Suporte a Function Shadowing na resolução de funções.
+- Testes automatizados de entrada e saída de dados.
+- Testes de disponibilidade imediata da saída.
+- Testes específicos de resolução de funções.
+
 - Ampliação da cobertura de testes da biblioteca matemática.
 - Testes de casos extremos envolvendo NaN, infinito e zeros com sinal.
 - Testes de overflow, underflow e valores subnormais.
@@ -18,6 +25,13 @@ versionamento semântico.
 - Teste de representação textual de valores numéricos.
 
 ### Alterado
+
+- Funções personalizadas possuem prioridade sobre funções
+  internas durante chamadas não qualificadas.
+- Compartilhamento da formatação de valores entre as
+  funções internas de entrada e saída.
+- Infraestrutura de testes com suporte a arquivos de entrada,
+  comparação exata da saída e limites de tempo.
 
 - Padronização do comportamento numérico em plataformas compatíveis
   com IEEE 754.
@@ -41,6 +55,12 @@ versionamento semântico.
 - Exemplos de incremento com sintaxe pós-fixada não suportada.
 
 ### Documentação
+
+- Documentação das funções internas `read()` e `write()`.
+- Exemplos de programas interativos.
+- Documentação das regras de Function Shadowing.
+- Propostas técnicas de Console I/O e resolução de funções.
+- Atualização da documentação da arquitetura e dos testes.
 
 - Ampliação da referência da biblioteca matemática.
 - Documentação dos valores numéricos especiais e limites de precisão.

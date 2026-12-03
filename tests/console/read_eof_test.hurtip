@@ -1,0 +1,2 @@
+create value = read()
+view(value)
