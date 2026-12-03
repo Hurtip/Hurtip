@@ -28,7 +28,9 @@ counter = counter + 1
 view(counter)
 ```
 
-## Exibição de valores
+## Entrada e saída de dados
+
+### Função view()
 
 A função nativa `view()` exibe valores no terminal:
 
@@ -43,7 +45,40 @@ view(version)
 view("Language:", language, "Version:", version)
 ```
 
-Atualmente, `view()` aceita múltiplos argumentos.
+A função `view()` aceita zero ou múltiplos argumentos, separa os
+valores por espaços e adiciona uma quebra de linha ao final.
+
+### Função write()
+
+A função interna `write()` exibe valores sem adicionar automaticamente
+uma quebra de linha.
+
+    write("Hello, ")
+    write("Hurtip!")
+
+Aceita zero ou múltiplos argumentos, utiliza a mesma formatação do
+`view()` e realiza o flush da saída.
+
+Ambas as funções retornam uma string vazia.
+
+### Função read()
+
+A função interna `read()` permite receber uma linha pela entrada padrão.
+
+    create name = read("Digite seu nome: ")
+    view("Olá,", name)
+
+Aceita zero ou um argumento opcional como mensagem e retorna
+uma string em caso de sucesso, preservando os espaços da entrada.
+
+A leitura é síncrona e bloqueante. Argumentos em excesso ou falhas
+de leitura, incluindo EOF sem dados, geram erros de execução.
+
+As três funções estão disponíveis sem importação e respeitam as
+regras de Function Shadowing.
+
+Para mais detalhes, consulte
+[Entrada e saída de dados](features/console-io.md).
 
 ## Tipos suportados
 

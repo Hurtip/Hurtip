@@ -20,7 +20,10 @@ A linguagem já oferece variáveis, expressões, operações matemáticas e lóg
 estruturas de controle como `if`, `while` e `for`, operador de incremento `++`,
 funções, recursividade, escopos, arrays, módulos com ambientes persistentes e
 bibliotecas nativas, incluindo `math` e `string`, para operações matemáticas e
-manipulação de texto.
+manipulação de texto. Também oferece entrada e saída interativa por meio
+das funções internas `read()`, `write()` e `view()`, além de permitir
+a sobreposição de funções internas por funções declaradas pelo usuário
+(Function Shadowing).
 
 Consulte [Recursos implementados](docs/features.md) para conhecer as
 funcionalidades disponíveis, suas limitações e os recursos ainda não
@@ -41,11 +44,22 @@ greet(name)
 view(age)
 ```
 
+### Programa interativo
+
+    create name = read("Digite seu nome: ")
+
+    write("Olá, ")
+    view(name)
+
+A função `read()` permite receber dados do usuário, enquanto `write()`
+e `view()` permitem controlar a saída no terminal.
+
 ## Documentação
 
 - [Primeiros passos](docs/getting-started.md)
 - [Recursos implementados](docs/features.md)
 - [Referência da linguagem](docs/language-reference.md)
+- [Entrada e saída de dados](docs/features/console-io.md)
 - [Arrays](docs/arrays.md)
 - [Sistema de módulos e bibliotecas](docs/modules.md)
 - [Arquitetura](docs/architecture.md)

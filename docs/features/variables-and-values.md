@@ -233,7 +233,7 @@ flutuante e não correspondem, por si só, a erros de execução.
 Para detalhes sobre operações e comparações envolvendo valores
 especiais, consulte [Operadores e expressões](operators-and-expressions.md).
 
-## Exibição de valores
+## Entrada e saída de valores
 
 A função nativa `view()` permite exibir valores no terminal.
 
@@ -252,6 +252,38 @@ Também aceita múltiplos argumentos.
 ```hurtip
 view("Language:", "Hurtip", "Version:", 1)
 ```
+
+A função `write()` utiliza a mesma formatação de valores,
+mas não adiciona automaticamente uma quebra de linha.
+
+    write("Language: ")
+    view(language)
+
+### Entrada de valores
+
+A função interna `read()` recebe uma linha de texto pela
+entrada padrão.
+
+    create name = read("Digite seu nome: ")
+    view(name)
+
+Em caso de sucesso, o valor retornado é uma string, mesmo quando a entrada
+contém uma representação numérica.
+
+A conversão para número pode ser realizada explicitamente
+por meio da biblioteca `string`.
+
+    import "string"
+
+    create input = read("Digite um numero: ")
+    create number = string.toNumber(input)
+
+    view(number * 2)
+
+Não ocorre conversão automática dos valores recebidos.
+
+Para mais detalhes, consulte
+[Entrada e saída de dados](console-io.md).
 
 ## Comentários
 

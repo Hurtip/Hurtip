@@ -12,7 +12,7 @@ executar programas escritos em Hurtip.
 ## Obter o projeto
 
 ```bash
-git clone https://github.com/joao01020/Hurtip.git
+git clone https://github.com/Hurtip/Hurtip.git
 cd Hurtip
 ```
 
@@ -48,6 +48,27 @@ Execute:
 ```bash
 ./build/hurtip hello.hurtip
 ```
+
+### Criando um programa interativo
+
+Crie um arquivo chamado `interactive.hurtip`:
+
+    create name = read("Digite seu nome: ")
+
+    write("Bem-vindo, ")
+    view(name)
+
+Execute:
+
+    ./build/hurtip interactive.hurtip
+
+O programa aguardará a entrada do usuário antes de continuar.
+
+A função `read()` recebe uma linha de texto, enquanto `write()`
+exibe valores sem adicionar uma quebra de linha.
+
+Consulte [Entrada e saída de dados](features/console-io.md)
+para conhecer todos os comportamentos dessas funções.
 
 ### Utilizando loops e incremento
 

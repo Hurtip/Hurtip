@@ -1,6 +1,6 @@
 # 0001 — Console I/O
 
-**Status:** Em desenvolvimento\
+**Status:** Em revisão\
 **Branch:** `feature/console-io`\
 **Categoria:** Runtime / Built-in Functions\
 **Data:** 02/12/2026
@@ -49,7 +49,8 @@ Função responsável pela entrada de dados.
 
 - Aceitar zero ou um argumento.
 - Aceitar qualquer tipo de valor suportado como mensagem.
-- Retornar sempre uma string.
+- Avaliar o argumento opcional uma única vez.
+- Retornar uma string quando a leitura for bem-sucedida.
 - Preservar os espaços da entrada.
 - Permitir entradas vazias.
 - Exibir a mensagem sem adicionar uma quebra de linha.
@@ -93,20 +94,20 @@ para iniciantes e maior controle para programadores experientes.
 
 ## 4. Escopo da branch
 
-- [ ] Implementar a função interna `read()`.
-- [ ] Implementar a função interna `write()`.
-- [ ] Compartilhar a infraestrutura de formatação de valores.
-- [ ] Preservar o comportamento existente do `view()`.
-- [ ] Implementar validação e tratamento de erros.
-- [ ] Verificar conflitos com funções declaradas pelo usuário.
-- [ ] Criar testes automatizados.
+- [x] Implementar a função interna `read()`.
+- [x] Implementar a função interna `write()`.
+- [x] Compartilhar a infraestrutura de formatação de valores.
+- [x] Preservar o comportamento existente do `view()`.
+- [x] Implementar validação e tratamento de erros.
+- [x] Verificar conflitos com funções declaradas pelo usuário.
+- [x] Criar testes automatizados.
 - [ ] Validar a implementação em Linux e Windows.
-- [ ] Atualizar a documentação da linguagem.
+- [x] Atualizar a documentação da linguagem.
 - [ ] Integrar à branch `main`.
 
 ## 5. Limitações atuais
 
-A implementação utilizará diretamente os fluxos padrão `std::cin` e `std::cout`,
+A implementação utiliza diretamente os fluxos padrão `std::cin` e `std::cout`,
 mantendo a entrada síncrona e bloqueante.
 
 Essa abordagem atende às necessidades atuais da Hurtip, mas limita a
@@ -132,3 +133,44 @@ arquiteturais, mas não fazem parte do escopo desta branch.
 A prioridade desta implementação é ampliar os recursos da linguagem de maneira
 confiável, eficiente e de baixa complexidade, evitando abstrações prematuras sem
 comprometer sua evolução futura.
+
+## 8. Implementação e validação
+
+A implementação foi concluída na branch `feature/console-io`,
+reutilizando a infraestrutura existente do interpretador.
+
+### Commits
+
+- `5ca121b` — Implementação da função `write()`.
+- `5b0c347` — Testes automatizados da função `write()`.
+- `8616bf0` — Implementação da função `read()`.
+- `c202303` — Testes de entrada e flush.
+
+A resolução de conflitos com funções personalizadas foi
+implementada separadamente na proposta
+[0002 — Function Shadowing](0002-function-shadowing.md).
+
+### Resultados no Linux
+
+- Configuração de compilação: Debug.
+- Testes específicos de Console I/O: 27 de 27 aprovados.
+- Tempo dos testes específicos: 0,50 segundo.
+- Regressão completa: 226 de 226 testes aprovados.
+- Tempo da regressão completa: 7,43 segundos.
+- Nenhuma falha identificada nos testes executados.
+
+### Validação final
+
+Após a atualização da documentação, foi realizada uma
+compilação limpa em Linux, na configuração Debug.
+
+- Exemplos documentados: 5 de 5 aprovados.
+- Regressão completa: 226 de 226 testes aprovados.
+- Tempo total da regressão: 7,65 segundos.
+- Nenhuma falha identificada.
+
+### Pendências
+
+- Validação automatizada no Windows.
+- Revisão final da implementação.
+- Integração definitiva à branch principal.

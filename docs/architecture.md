@@ -143,7 +143,8 @@ Atualmente, ele consegue:
 - Executar operações com curto-circuito.
 - Criar e manipular arrays.
 - Validar acessos por índice.
-- Executar `view()`.
+- Executar as funções internas `view()`, `write()` e `read()`.
+- Realizar entrada e saída de dados pelos fluxos padrão.
 - Executar funções, parâmetros e retornos.
 - Executar funções recursivas.
 - Controlar ambientes e escopos.
@@ -182,6 +183,40 @@ resolução de módulos e bibliotecas nativas.
 
 A implementação reutiliza a arquitetura existente, sem alterações
 no lexer, parser, AST, tipos de dados ou registros de funções.
+
+### Entrada e saída de dados
+
+As funções internas de Console I/O são executadas pelo método
+`Interpreter::executeCall()`, respeitando a ordem de resolução
+de chamadas de funções.
+
+A implementação está localizada em
+`src/interpreter/interpreter_expressions.cpp`.
+
+As responsabilidades são distribuídas da seguinte maneira:
+
+- `view()`: saída de valores com quebra de linha.
+- `write()`: saída de valores sem quebra de linha e com flush.
+- `read()`: leitura de uma linha pela entrada padrão.
+- `printRuntimeValue()`: formatação compartilhada dos valores.
+
+A saída utiliza `std::cout`, enquanto a entrada utiliza
+`std::getline()` com `std::cin`.
+
+O argumento opcional de `read()` é avaliado uma única vez.
+O flush da saída é realizado antes do início da leitura.
+
+A implementação reutiliza o tipo `RuntimeValue` e o componente
+numérico compartilhado para a formatação dos valores.
+
+Não foram necessárias alterações no lexer, parser, AST ou
+sistema de tipos.
+
+Nesta etapa, a entrada permanece síncrona e bloqueante.
+Uma futura abstração dos fluxos poderá reduzir o acoplamento
+entre o interpretador e o terminal.
+
+Consulte [Entrada e saída de dados](features/console-io.md).
 
 ## Componente numérico compartilhado
 

@@ -92,7 +92,7 @@ A implementação deve concentrar-se na resolução de chamadas no interpretador
 
 Não estão previstas alterações no lexer, parser, AST, tipos de dados ou mecanismo de declaração de funções. Não será criado um novo registro de built-ins nesta etapa.
 
-A regra deverá abranger `view()`, `write()` e `read()` quando esta última estiver implementada.
+A regra abrange as funções internas `view()`, `write()` e `read()`.
 
 ## 6. Compatibilidade e limitações
 
@@ -150,8 +150,20 @@ reutilizando os registros de funções existentes no interpretador.
 - Tempo da regressão completa: 7,25 segundos.
 - Nenhuma falha identificada nos testes executados.
 
+### Validação complementar de Console I/O
+
+A implementação de `read()` também respeita as regras
+de resolução estabelecidas nesta proposta.
+
+Os testes verificam a sobreposição por funções globais,
+a resolução dentro de módulos e a ausência de fallback
+quando uma função personalizada recebe argumentos inválidos.
+
+- Implementação de `read()`: `8616bf0`.
+- Testes complementares: `c202303`.
+- Regressão completa no Linux: 226 de 226 testes aprovados.
+
 ### Pendências
 
 - Validação automatizada no Windows.
-- Aplicação e validação da regra para `read()`.
 - Integração definitiva à branch principal.
