@@ -495,6 +495,37 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
         // Fall back to built-in functions.
 
+        if (!function && functionName == "read")
+        {
+            if (expression.arguments.size() > 1)
+            {
+                throw std::runtime_error(
+                    "Line " + std::to_string(expression.line) +
+                    ": Function 'read' expects 0 or 1 argument(s), but received " +
+                    std::to_string(expression.arguments.size()));
+            }
+
+            if (!expression.arguments.empty())
+            {
+                RuntimeValue value = evaluate(*expression.arguments[0]);
+
+                printRuntimeValue(value);
+            }
+
+            std::cout.flush();
+
+            std::string input;
+
+            if (!std::getline(std::cin, input))
+            {
+                throw std::runtime_error(
+                    "Line " + std::to_string(expression.line) +
+                    ": Function 'read' failed to read input");
+            }
+
+            return input;
+        }
+
         if (!function && (functionName == "view" || functionName == "write"))
         {
             for (std::size_t i = 0; i < expression.arguments.size(); i++)
