@@ -20,10 +20,9 @@ A linguagem já oferece variáveis, expressões, operações matemáticas e lóg
 estruturas de controle como `if`, `while` e `for`, operador de incremento `++`,
 funções, recursividade, escopos, arrays, módulos com ambientes persistentes e
 bibliotecas nativas, incluindo `math` e `string`, para operações matemáticas e
-manipulação de texto. Também oferece entrada e saída interativa por meio
-das funções internas `read()`, `write()` e `view()`, além de permitir
-a sobreposição de funções internas por funções declaradas pelo usuário
-(Function Shadowing).
+manipulação de texto. Também oferece entrada e saída interativa por meio das
+funções internas `read()`, `write()` e `view()`, além de permitir a sobreposição
+de funções internas por funções declaradas pelo usuário (Function Shadowing).
 
 Consulte [Recursos implementados](docs/features.md) para conhecer as
 funcionalidades disponíveis, suas limitações e os recursos ainda não
@@ -51,8 +50,8 @@ view(age)
     write("Olá, ")
     view(name)
 
-A função `read()` permite receber dados do usuário, enquanto `write()`
-e `view()` permitem controlar a saída no terminal.
+A função `read()` permite receber dados do usuário, enquanto `write()` e
+`view()` permitem controlar a saída no terminal.
 
 ## Documentação
 
@@ -94,3 +93,12 @@ arquitetura podem evoluir ao longo do projeto.
 ## Licença
 
 Distribuído sob a licença [MIT](LICENSE).
+
+## Support the Project
+
+Hurtip is an independent, open-source programming language.
+
+If you find the project interesting and would like to support its continued
+development, consider sponsoring my work.
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/joao01020)
