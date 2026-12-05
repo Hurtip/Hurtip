@@ -418,7 +418,7 @@ coisas.
 
 ---
 
-**Etapa anterior:** [Tudo começa com curiosidade](README.md)
+**Etapa anterior:** [Antes de começar, conheça algumas coisas](00-before-starting.md)
 
 **Próxima etapa:** [Vamos criar algo?](02-first-program.md)
 

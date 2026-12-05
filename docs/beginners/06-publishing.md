@@ -440,7 +440,7 @@ fazer parte de outros projetos, inclusive da própria Hurtip.
 
 ---
 
-**Etapa anterior:** [Criando código em algo reutilizável](05-first-library.md)
+**Etapa anterior:** [Criando código reutilizável](05-first-library.md)
 
 **Próxima etapa:** [Você também pode fazer parte disso](07-contributing.md)
 
