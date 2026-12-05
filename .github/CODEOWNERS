@@ -1,19 +1,28 @@
 # Default owner
-
-- @joao01020
+* @joao01020
 
 # Core language implementation
+/src/ @joao01020
+/include/ @joao01020
 
-/src/
+# Libraries
+/libraries/ @joao01020
 
-# Tests
-
-/tests/
+# Automated tests
+/tests/ @joao01020
 
 # Documentation
+/docs/ @joao01020
 
-/docs/
+# Build system
+/CMakeLists.txt @joao01020
+/cmake/ @joao01020
+/scripts/ @joao01020
 
-# GitHub configuration
+# GitHub configuration and security policies
+/.github/ @joao01020
 
-/.github/
+# Security and governance
+/SECURITY.md @joao01020
+/MAINTAINERS.md @joao01020
+/GOVERNANCE.md @joao01020
