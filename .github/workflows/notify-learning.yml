@@ -23,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
+    if: github.ref == 'refs/heads/main'
+    environment: learning-sync
+
     steps:
       - name: Dispatch documentation update
         env:
