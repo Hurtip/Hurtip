@@ -44,7 +44,7 @@ e o conhecimento técnico necessário para avaliá-la.
 O autor de uma contribuição não pode substituir a revisão independente
 pela aprovação do próprio trabalho.
 
-As contribuições da liderança e dos mantenedores também estão sujeitas
+As contribuições da liderança e dos maintainers também estão sujeitas
 aos requisitos obrigatórios de revisão e validação.
 
 ## 2. Resultados da revisão
@@ -147,7 +147,7 @@ conforme as regras de proteção da branch.
 
 As conversas de revisão devem ser resolvidas antes da integração.
 
-Nenhum colaborador ou mantenedor deve contornar os mecanismos
+Nenhum colaborador ou maintainer deve contornar os mecanismos
 obrigatórios de revisão, testes ou segurança.
 
 Nenhuma contribuição deve ser aprovada sem análise adequada ou ter problemas
@@ -173,7 +173,7 @@ em `GOVERNANCE.md`.
   requisitos dos níveis de colaboração.
 
 - [MAINTAINERS.md](../../MAINTAINERS.md) — estrutura de manutenção,
-  responsabilidades e permissões dos mantenedores.
+  responsabilidades e permissões dos maintainers.
 - [SECURITY.md](../../SECURITY.md) — política de segurança e comunicação
   responsável de vulnerabilidades.
 

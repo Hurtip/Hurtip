@@ -25,9 +25,9 @@ A Hurtip utiliza a seguinte hierarquia:
 1. Contributor (Contribuidor)
 2. Reviewer (Revisor)
 3. Senior Reviewer (Revisor Sênior)
-4. Junior Maintainer (Mantenedor Júnior)
-5. Senior Maintainer (Mantenedor Sênior)
-6. Founder / Lead Maintainer (Fundador / Mantenedor Líder)
+4. Junior Maintainer
+5. Senior Maintainer
+6. Founder / Lead Maintainer
 
 Cada nível possui responsabilidades específicas e diferentes graus de
 participação na administração do projeto.
@@ -87,7 +87,7 @@ Responsabilidades:
 O cargo de Senior Reviewer não concede automaticamente permissão para integrar
 alterações à `main`.
 
-### 3.4 Junior Maintainer (Mantenedor Júnior)
+### 3.4 Junior Maintainer
 
 Junior Maintainers participam diretamente do desenvolvimento e da manutenção
 da Hurtip, sob a orientação da liderança e dos Senior Maintainers.
@@ -109,7 +109,7 @@ por meio da equipe `junior-maintainers`.
 Essa função não concede autoridade administrativa ou autorização para
 integrar alterações à branch `main`.
 
-### 3.5 Senior Maintainer (Mantenedor Sênior)
+### 3.5 Senior Maintainer
 
 Senior Maintainers possuem responsabilidades ampliadas de manutenção,
 coordenação técnica e acompanhamento da qualidade do projeto.
@@ -131,7 +131,7 @@ por meio da equipe `senior-maintainers`.
 Essa função não concede propriedade sobre a organização, acesso
 administrativo irrestrito ou autorização para integrar alterações à `main`.
 
-### 3.6 Founder / Lead Maintainer (Fundador / Mantenedor Líder)
+### 3.6 Founder / Lead Maintainer
 
 O Founder / Lead Maintainer possui a autoridade máxima na governança da Hurtip.
 
@@ -157,10 +157,10 @@ de Pull Requests.
 O processo geral funciona da seguinte maneira:
 
 1. Um colaborador abre um Pull Request.
-2. Um Reviewer ou mantenedor analisa as alterações propostas.
+2. Um Reviewer ou maintainer analisa as alterações propostas.
 3. Um Senior Reviewer ou Senior Maintainer pode realizar uma avaliação
    técnica adicional.
-4. Os mantenedores acompanham as correções, revisões e verificações necessárias.
+4. Os maintainers acompanham as correções, revisões e verificações necessárias.
 5. O Founder / Lead Maintainer toma a decisão final e realiza a integração
    na `main`, após o cumprimento das proteções obrigatórias.
 
@@ -202,7 +202,7 @@ avaliação cuidadosa e, quando possível, revisão independente.
 
 ## 6. Segurança e integridade do repositório
 
-Todos os contribuidores e mantenedores devem preservar a integridade do projeto.
+Todos os contribuidores e maintainers devem preservar a integridade do projeto.
 
 As contribuições devem ser avaliadas quanto a:
 
@@ -267,7 +267,7 @@ permissões quando necessário.
 A concessão de permissões administrativas deve ser limitada aos membros que
 realmente necessitam delas para executar suas funções.
 
-A estrutura de acesso adotada para os mantenedores é:
+A estrutura de acesso adotada para os maintainers é:
 
 | Função | Equipe no GitHub | Permissão no repositório |
 | --- | --- | --- |
@@ -284,7 +284,7 @@ A atribuição de uma função não substitui as regras de proteção do reposit
 A publicação de versões oficiais permanece sob responsabilidade da liderança,
 salvo delegação expressa.
 
-Os mantenedores ativos e suas responsabilidades estão registrados em
+Os maintainers ativos e suas responsabilidades estão registrados em
 [MAINTAINERS.md](MAINTAINERS.md).
 
 ## 9. Inatividade e manutenção das responsabilidades

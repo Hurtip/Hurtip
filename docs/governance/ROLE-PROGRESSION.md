@@ -140,7 +140,7 @@ O candidato deverá demonstrar:
 - Conhecimento aprofundado da arquitetura da Hurtip.
 - Capacidade de avaliar alterações técnicas complexas.
 - Autonomia na identificação e resolução de problemas.
-- Capacidade de orientar outros mantenedores e colaboradores.
+- Capacidade de orientar outros maintainers e colaboradores.
 - Capacidade de coordenar atividades de desenvolvimento.
 - Compreensão dos riscos de infraestrutura e segurança.
 - Responsabilidade com a estabilidade do projeto.

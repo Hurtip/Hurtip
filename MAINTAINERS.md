@@ -1,17 +1,17 @@
-# Mantenedores da Hurtip
+# Maintainers da Hurtip
 
 A Hurtip é uma linguagem de programação independente, experimental e de código
 aberto, construída por meio da colaboração, da curiosidade e do desenvolvimento
 contínuo.
 
 Este documento estabelece a estrutura de manutenção, os papéis, as
-responsabilidades e as permissões dos mantenedores do projeto.
+responsabilidades e as permissões dos maintainers do projeto.
 
 ## Liderança do projeto
 
 | Nome       | Função                          | GitHub                                     |
 | ---------- | ------------------------------- | ------------------------------------------ |
-| João Vitor | Fundador e mantenedor principal | [@joao01020](https://github.com/joao01020) |
+| João Vitor | Founder / Lead Maintainer | [@joao01020](https://github.com/joao01020) |
 
 A liderança é responsável pela direção técnica, pela governança, pela segurança
 e pela continuidade do projeto.
@@ -24,18 +24,18 @@ Suas responsabilidades incluem:
 - Estabelecer políticas de segurança.
 - Coordenar a integração de alterações na branch principal.
 - Gerenciar a publicação de versões oficiais.
-- Orientar e acompanhar os mantenedores.
+- Orientar e acompanhar os maintainers.
 - Preservar os princípios e a identidade do projeto.
 
-## Mantenedores ativos
+## Maintainers ativos
 
 ### Junior Maintainers
 
-Nenhum mantenedor atribuído no momento.
+Nenhum maintainer atribuído no momento.
 
 ### Senior Maintainers
 
-Nenhum mantenedor atribuído no momento.
+Nenhum maintainer atribuído no momento.
 
 ## Estrutura de manutenção
 
@@ -46,7 +46,7 @@ responsabilidades, a experiência no projeto e o nível de acesso necessário.
 | -------------------- | -------------------- | --------- |
 | Junior Maintainer    | `junior-maintainers` | Write     |
 | Senior Maintainer    | `senior-maintainers` | Maintain  |
-| Mantenedor principal | Liderança do projeto | Owner (organização) |
+| Lead Maintainer | Liderança do projeto | Owner (organização) |
 
 A função `Owner` corresponde à propriedade da organização no GitHub,
 enquanto `Write` e `Maintain` são permissões atribuídas no repositório.
@@ -102,10 +102,10 @@ Equipe:
 
 ## Permissões
 
-As permissões dos mantenedores são concedidas de acordo com suas
+As permissões dos maintainers são concedidas de acordo com suas
 responsabilidades e com o princípio do menor privilégio.
 
-A função de mantenedor não concede automaticamente acesso administrativo ou
+A função de maintainer não concede automaticamente acesso administrativo ou
 propriedade sobre a organização.
 
 | Atividade autorizada pela governança                 | Junior | Senior | Liderança |
@@ -148,7 +148,7 @@ separadamente.
 Todas as alterações destinadas à branch principal (`main`) devem respeitar o
 processo de contribuição e revisão estabelecido pelo projeto.
 
-Os mantenedores devem:
+Os maintainers devem:
 
 - Desenvolver alterações em branches separadas.
 - Submeter alterações por meio de Pull Requests.
@@ -162,7 +162,7 @@ Os mantenedores devem:
 A aprovação de um Pull Request não concede automaticamente autorização para
 integrá-lo à branch principal.
 
-As contribuições dos mantenedores estão sujeitas aos mesmos critérios de
+As contribuições dos maintainers estão sujeitas aos mesmos critérios de
 qualidade, revisão e segurança aplicáveis às demais contribuições.
 
 ## Progressão entre níveis
@@ -186,7 +186,7 @@ o tempo de participação no projeto.
 
 ## Segurança
 
-Todos os mantenedores devem:
+Todos os maintainers devem:
 
 - Utilizar autenticação segura de dois fatores.
 - Proteger suas credenciais e tokens de acesso.
@@ -206,7 +206,7 @@ política de segurança do projeto: [SECURITY.md](SECURITY.md).
 
 ## Gerenciamento de acesso
 
-As permissões são atribuídas de acordo com a função de cada mantenedor e com as
+As permissões são atribuídas de acordo com a função de cada maintainer e com as
 necessidades do projeto.
 
 Os acessos poderão ser revisados, ajustados ou revogados quando necessário para
@@ -216,7 +216,7 @@ usuários.
 A participação em uma equipe de manutenção não concede automaticamente acesso
 aos demais repositórios da organização.
 
-Qualquer mantenedor poderá deixar voluntariamente sua função a qualquer momento.
+Qualquer maintainer poderá deixar voluntariamente sua função a qualquer momento.
 
 O encerramento de uma função de manutenção não impede que a pessoa continue
 contribuindo com o projeto como integrante da comunidade.
@@ -234,5 +234,5 @@ A estrutura de manutenção existe para organizar responsabilidades, preservar a
 qualidade do código e garantir a continuidade do projeto, não para estabelecer
 uma hierarquia de importância entre os colaboradores.
 
-Ser mantenedor é assumir uma responsabilidade com o projeto, não uma posição de
+Ser maintainer é assumir uma responsabilidade com o projeto, não uma posição de
 autoridade sobre a comunidade.
