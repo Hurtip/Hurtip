@@ -11,6 +11,23 @@ dispositivos embarcados.
 Atualmente, possui um interpretador funcional desenvolvido em C++17, com Lexer,
 Parser, AST e Interpreter.
 
+## Nunca programou antes?
+
+Tem curiosidade sobre programação, vontade de criar algo ou simplesmente quer
+descobrir como as coisas funcionam?
+
+Você não precisa ter experiência, nem mesmo uma ideia definida para começar. As
+ideias também podem surgir durante o aprendizado.
+
+Com a Hurtip, você pode aprender programação enquanto experimenta, desenvolve
+pequenos projetos e utiliza a inteligência artificial como ferramenta de apoio.
+
+Criamos um guia passo a passo para ajudar você a explorar a programação,
+desenvolver seus primeiros projetos e, se quiser, compartilhá-los com a
+comunidade.
+
+[Comece do zero com a Hurtip](docs/beginners/README.md).
+
 ## Recursos
 
 - Variáveis, expressões e operadores.
@@ -51,6 +68,7 @@ organização Hurtip.
 
 ## Documentação
 
+- [Guia para iniciantes](docs/beginners/README.md)
 - [Primeiros passos](docs/getting-started.md)
 - [Recursos implementados](docs/features.md)
 - [Referência da linguagem](docs/language-reference.md)
