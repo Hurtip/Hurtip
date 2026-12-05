@@ -10,7 +10,7 @@ um projeto aberto. Este Código de Conduta estabelece as expectativas de
 comportamento para todas as pessoas que participam do projeto e define como
 situações inadequadas podem ser tratadas.
 
-Este documento se aplica a contribuidores, mantenedores, usuários,
+Este documento se aplica a contribuidores, maintainers, usuários,
 colaboradores, revisores e qualquer pessoa que participe dos espaços oficiais do
 Hurtip.
 
@@ -331,7 +331,7 @@ Todas essas formas de contribuição são importantes.
 
 Contribuidores devem procurar seguir as orientações existentes no projeto,
 incluindo a documentação de contribuição e os padrões técnicos definidos pelos
-mantenedores.
+maintainers.
 
 ---
 
@@ -370,7 +370,7 @@ Os contribuidores devem, sempre que possível:
 - atualizar a documentação quando necessário;
 - responder às revisões de maneira construtiva;
 - evitar discussões pessoais;
-- respeitar as decisões dos mantenedores.
+- respeitar as decisões dos maintainers.
 
 Um pull request pode ser recusado por razões técnicas.
 
@@ -401,9 +401,9 @@ propósito do projeto.
 
 ---
 
-# 11. Mantenedores
+# 11. Maintainers
 
-Mantenedores possuem responsabilidades adicionais.
+Maintainers possuem responsabilidades adicionais.
 
 Eles devem:
 
@@ -416,14 +416,14 @@ Eles devem:
 - proteger informações privadas recebidas em denúncias;
 - agir de maneira proporcional à gravidade dos incidentes.
 
-Ser mantenedor não concede autorização para assediar, humilhar ou intimidar
+Ser maintainer não concede autorização para assediar, humilhar ou intimidar
 outros participantes.
 
 ---
 
-# 12. Autoridade dos mantenedores
+# 12. Autoridade dos maintainers
 
-Os mantenedores podem tomar medidas para preservar o funcionamento saudável do
+Os maintainers podem tomar medidas para preservar o funcionamento saudável do
 projeto.
 
 Isso pode incluir:
@@ -444,7 +444,7 @@ histórico do comportamento.
 
 # 13. Conflitos de interesse
 
-Contribuidores e mantenedores devem, quando relevante, comunicar conflitos de
+Contribuidores e maintainers devem, quando relevante, comunicar conflitos de
 interesse que possam influenciar decisões importantes do projeto.
 
 Exemplos podem incluir:
@@ -529,7 +529,7 @@ risco significativo à segurança de pessoas ou sistemas.
 # 17. Como reportar uma violação
 
 Se você presenciar ou sofrer uma violação deste Código de Conduta, recomendamos
-que faça um relato aos mantenedores do Hurtip por meio dos canais oficiais
+que faça um relato aos maintainers do Hurtip por meio dos canais oficiais
 indicados no repositório.
 
 Um relato pode incluir:
@@ -547,7 +547,7 @@ Um relato pode incluir:
 Não é necessário possuir todas as informações para fazer uma denúncia.
 
 Se você não tiver certeza se uma situação viola este Código de Conduta, ainda
-assim pode entrar em contato com os mantenedores para solicitar orientação.
+assim pode entrar em contato com os maintainers para solicitar orientação.
 
 ---
 
@@ -615,7 +615,7 @@ comunidade ou para o projeto, o acesso aos espaços oficiais poderá ser removid
 
 ### Outras medidas
 
-Os mantenedores podem adotar outras medidas razoáveis de acordo com as
+Os maintainers podem adotar outras medidas razoáveis de acordo com as
 circunstâncias.
 
 ---
@@ -653,7 +653,7 @@ ocorrência.
 Quando apropriado, uma pessoa envolvida em uma decisão de moderação poderá
 apresentar esclarecimentos ou informações adicionais.
 
-Os mantenedores podem estabelecer limites razoáveis para evitar que o processo
+Os maintainers podem estabelecer limites razoáveis para evitar que o processo
 seja utilizado para prolongar conflitos ou assediar outras pessoas.
 
 ---
@@ -759,7 +759,7 @@ ocorreram dentro de um projeto open source.
 
 Este Código de Conduta não pretende prever todas as situações possíveis.
 
-Os mantenedores podem lidar com comportamentos que não estejam explicitamente
+Os maintainers podem lidar com comportamentos que não estejam explicitamente
 descritos neste documento quando forem incompatíveis com os princípios de
 respeito, colaboração, segurança e responsabilidade estabelecidos aqui.
 

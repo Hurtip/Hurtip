@@ -188,7 +188,7 @@ Caminho:
 Repository → Security → Advisories → Report a vulnerability.
 
 Caso esse recurso não esteja disponível, entre em contato diretamente com os
-mantenedores por um canal privado oficial indicado no perfil ou na página do
+maintainers por um canal privado oficial indicado no perfil ou na página do
 projeto.
 
 Não utilize uma issue pública para enviar detalhes de uma vulnerabilidade ainda
@@ -259,7 +259,7 @@ Caso conheça uma maneira de reduzir o risco, descreva-a.
 
 # 6. Processo de análise
 
-Após receber um relatório, os mantenedores poderão seguir as seguintes etapas:
+Após receber um relatório, os maintainers poderão seguir as seguintes etapas:
 
 1. Receber o relato.
 2. Confirmar o recebimento quando possível.
@@ -307,7 +307,7 @@ significativa.
 Problemas que mereçam registro ou investigação, mas que não representem
 necessariamente uma vulnerabilidade explorável.
 
-A classificação final será determinada pelos mantenedores considerando o
+A classificação final será determinada pelos maintainers considerando o
 contexto técnico e o impacto real.
 
 ---
@@ -339,7 +339,7 @@ relevantes.
 O Hurtip adota o princípio da divulgação responsável de vulnerabilidades.
 
 Isso significa que os detalhes técnicos de uma vulnerabilidade devem ser
-tratados de maneira coordenada, permitindo que os mantenedores tenham a
+tratados de maneira coordenada, permitindo que os maintainers tenham a
 oportunidade de investigar e disponibilizar uma correção antes da divulgação
 pública.
 
@@ -398,7 +398,7 @@ até que uma correção definitiva esteja disponível.
 
 # 12. Atualizações de segurança
 
-Quando uma vulnerabilidade for corrigida, os mantenedores poderão publicar
+Quando uma vulnerabilidade for corrigida, os maintainers poderão publicar
 informações contendo:
 
 - Identificação do problema.
@@ -534,7 +534,7 @@ O objetivo é incentivar a identificação responsável de problemas.
 
 # 19. Reconhecimento de pesquisadores
 
-Quando uma vulnerabilidade for confirmada e corrigida, os mantenedores poderão
+Quando uma vulnerabilidade for confirmada e corrigida, os maintainers poderão
 reconhecer publicamente a contribuição do pesquisador.
 
 O reconhecimento poderá ocorrer em:
@@ -591,7 +591,7 @@ Para comunicar vulnerabilidades, utilize preferencialmente o sistema privado de
 reporte de vulnerabilidades do GitHub, caso esteja habilitado no repositório.
 
 Se esse recurso não estiver disponível, procure um canal privado oficial dos
-mantenedores.
+maintainers.
 
 Não publique detalhes de vulnerabilidades ainda não corrigidas em canais
 públicos.

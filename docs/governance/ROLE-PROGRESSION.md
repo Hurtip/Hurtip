@@ -23,8 +23,9 @@ A Hurtip utiliza os seguintes níveis:
 1. Contributor
 2. Reviewer
 3. Senior Reviewer
-4. Maintainer
-5. Founder / Lead Maintainer
+4. Junior Maintainer
+5. Senior Maintainer
+6. Founder / Lead Maintainer
 
 Cada nível possui responsabilidades e critérios próprios.
 
@@ -105,29 +106,53 @@ O candidato deverá demonstrar independência técnica e capacidade de avaliar n
 apenas se uma alteração funciona, mas também suas consequências para a
 manutenção e evolução da linguagem.
 
-### 4.3 Senior Reviewer → Maintainer
+### 4.3 Senior Reviewer → Junior Maintainer
 
-A progressão para Maintainer exige um nível maior de confiança e
-responsabilidade.
+A progressão para Junior Maintainer exige confiança, responsabilidade
+e capacidade de participar diretamente da manutenção da Hurtip.
 
 O candidato deverá demonstrar:
 
-- Participação consistente no desenvolvimento da Hurtip.
-- Conhecimento aprofundado da estrutura e dos componentes do projeto.
-- Experiência em revisões técnicas e arquiteturais.
-- Capacidade de coordenar contribuições.
-- Capacidade de acompanhar problemas e decisões técnicas.
-- Responsabilidade na administração das atividades do projeto.
-- Conhecimento dos procedimentos de segurança e proteção do repositório.
+- Participação consistente no desenvolvimento do projeto.
+- Conhecimento da estrutura e dos componentes da linguagem.
+- Capacidade de desenvolver funcionalidades e corrigir bugs.
+- Capacidade de criar e manter testes automatizados.
+- Experiência em revisões técnicas.
+- Conhecimento do fluxo de desenvolvimento com Git e Pull Requests.
+- Conhecimento das políticas de segurança do repositório.
+- Responsabilidade no uso das permissões concedidas.
+- Comunicação adequada com os demais colaboradores.
+
+Não existe uma quantidade fixa de contribuições ou um período mínimo
+obrigatório para essa progressão.
+
+A avaliação deverá considerar a capacidade de assumir responsabilidades
+de manutenção e utilizar adequadamente a permissão `Write`.
+
+### 4.4 Junior Maintainer → Senior Maintainer
+
+A progressão para Senior Maintainer exige maior autonomia técnica,
+confiabilidade e capacidade de coordenar atividades de manutenção.
+
+O candidato deverá demonstrar:
+
+- Qualidade e consistência nas contribuições.
+- Conhecimento aprofundado da arquitetura da Hurtip.
+- Capacidade de avaliar alterações técnicas complexas.
+- Autonomia na identificação e resolução de problemas.
+- Capacidade de orientar outros maintainers e colaboradores.
+- Capacidade de coordenar atividades de desenvolvimento.
+- Compreensão dos riscos de infraestrutura e segurança.
+- Responsabilidade com a estabilidade do projeto.
 - Maturidade para lidar com divergências técnicas.
+- Uso responsável das permissões concedidas.
 
-Não existe uma quantidade fixa de Pull Requests ou revisões que garanta essa
-promoção.
+Não existe um período mínimo obrigatório para essa progressão.
 
-A avaliação deverá considerar o histórico completo do colaborador e sua
-capacidade de assumir responsabilidades de manutenção.
+A avaliação deverá considerar o histórico do colaborador, sua capacidade
+de assumir novas responsabilidades e a necessidade da permissão `Maintain`.
 
-### 4.4 Maintainer → Founder / Lead Maintainer
+### 4.5 Founder / Lead Maintainer
 
 Founder / Lead Maintainer é uma posição de fundação e liderança do projeto, não
 uma promoção convencional.
@@ -156,8 +181,10 @@ Exemplos:
   para avaliar decisões arquiteturais complexas.
 - Um Senior Reviewer que possui conhecimento técnico não está automaticamente
   preparado para administrar contribuições e responsabilidades de manutenção.
-- Um Maintainer precisa demonstrar confiabilidade e capacidade de preservar a
-  integridade do projeto.
+- Um Junior Maintainer precisa demonstrar confiabilidade e capacidade de
+  preservar a integridade do projeto.
+- Um Senior Maintainer precisa demonstrar autonomia técnica e capacidade
+  de coordenar responsabilidades de manutenção.
 
 A progressão representa uma ampliação de responsabilidades, e não apenas o
 reconhecimento de atividade.
@@ -184,6 +211,28 @@ O processo deve ser transparente e baseado em evidências verificáveis.
 O colaborador poderá receber feedback sobre os pontos que precisa desenvolver
 caso ainda não esteja preparado para avançar.
 
+### 6.1 Designação direta
+
+A liderança poderá convidar ou designar diretamente colaboradores para
+funções compatíveis com suas capacidades e responsabilidades.
+
+A avaliação deverá considerar:
+
+- Experiência e conhecimento técnico demonstrados.
+- Contribuições realizadas dentro ou fora da Hurtip.
+- Capacidade de assumir as responsabilidades da função.
+- Conhecimento das políticas de governança e segurança.
+- Confiabilidade e uso responsável das permissões.
+
+A designação direta não exige passagem obrigatória por todos os níveis
+anteriores, mas depende de avaliação e aprovação da liderança.
+
+Essa modalidade não dispensa os requisitos de segurança, revisão de código
+e proteção do repositório.
+
+As permissões poderão ser reavaliadas conforme a responsabilidade
+demonstrada e as necessidades do projeto.
+
 ## 7. Permissões e responsabilidades
 
 A progressão de cargos não concede automaticamente todas as permissões
@@ -199,8 +248,10 @@ Exemplos:
 - Contributors trabalham por meio de contribuições externas.
 - Reviewers recebem responsabilidades de revisão.
 - Senior Reviewers podem receber atribuições adicionais de avaliação técnica.
-- Maintainers podem receber permissões de manutenção e integração conforme
-  delegação.
+- Junior Maintainers recebem permissão `Write` nos repositórios autorizados.
+- Senior Maintainers recebem permissão `Maintain` nos repositórios autorizados.
+- Nenhum dos dois níveis possui autorização para integrar alterações
+  na `main` na configuração vigente.
 - O Founder / Lead Maintainer mantém a autoridade final sobre a administração e
   as decisões estratégicas do projeto.
 
