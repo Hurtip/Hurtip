@@ -1,4 +1,3 @@
-
 name: Hurtip - CodeQL
 
 on:
@@ -20,13 +19,27 @@ permissions:
 
 jobs:
   analyze:
-    name: Análise de Segurança (C/C++)
+    name: Análise de Segurança (${{ matrix.language }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     permissions:
       contents: read
       security-events: write
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        include:
+          - language: c-cpp
+            build-mode: manual
+
+          - language: python
+            build-mode: none
+
+          - language: actions
+            build-mode: none
 
     steps:
       - name: Baixar código do repositório
@@ -35,6 +48,7 @@ jobs:
           persist-credentials: false
 
       - name: Configurar Python
+        if: matrix.language == 'c-cpp'
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
@@ -42,17 +56,19 @@ jobs:
       - name: Inicializar CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
-          languages: c-cpp
-          build-mode: manual
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
           queries: security-extended
 
       - name: Configurar CMake
+        if: matrix.language == 'c-cpp'
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Compilar Hurtip
+        if: matrix.language == 'c-cpp'
         run: cmake --build build --config Release --parallel
 
       - name: Executar análise CodeQL
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
-          category: "/language:c-cpp"
+          category: "/language:${{ matrix.language }}"
