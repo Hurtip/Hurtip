@@ -31,7 +31,9 @@ Suas responsabilidades incluem:
 
 ### Junior Maintainers
 
-Nenhum maintainer atribuído no momento.
+| GitHub | Função |
+| --- | --- |
+| [@J9OOOO](https://github.com/J9OOOO) | Junior Maintainer |
 
 ### Senior Maintainers
 
