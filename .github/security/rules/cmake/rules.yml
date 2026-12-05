@@ -1,0 +1,50 @@
+rules:
+  - id: hurtip-sec-013-cmake-process
+    languages: [generic]
+    severity: WARNING
+    message: Execucao de processo pelo CMake exige revisao.
+    pattern-regex: '(?i)\bexecute_process\s*\('
+    paths:
+      include:
+        - "**/*.cmake"
+        - "**/CMakeLists.txt"
+
+  - id: hurtip-sec-014-cmake-download
+    languages: [generic]
+    severity: ERROR
+    message: Download de arquivo pelo CMake detectado.
+    pattern-regex: '(?i)\bfile\s*\(\s*DOWNLOAD\b'
+    paths:
+      include:
+        - "**/*.cmake"
+        - "**/CMakeLists.txt"
+
+  - id: hurtip-sec-015-cmake-external
+    languages: [generic]
+    severity: WARNING
+    message: Dependencia externa exige revisao.
+    pattern-regex: '(?i)\b(ExternalProject_Add|FetchContent_Declare|FetchContent_MakeAvailable|FetchContent_Populate)\s*\('
+    paths:
+      include:
+        - "**/*.cmake"
+        - "**/CMakeLists.txt"
+
+  - id: hurtip-sec-016-cmake-custom-command
+    languages: [generic]
+    severity: WARNING
+    message: Comando personalizado de compilacao exige revisao.
+    pattern-regex: '(?i)\b(add_custom_command|add_custom_target)\s*\('
+    paths:
+      include:
+        - "**/*.cmake"
+        - "**/CMakeLists.txt"
+
+  - id: hurtip-sec-017-cmake-file-removal
+    languages: [generic]
+    severity: WARNING
+    message: Exclusao recursiva de arquivos exige revisao.
+    pattern-regex: '(?i)\bfile\s*\(\s*REMOVE_RECURSE\b'
+    paths:
+      include:
+        - "**/*.cmake"
+        - "**/CMakeLists.txt"

@@ -1,0 +1,7 @@
+# Generated files
+/build/
+/build-*/
+/.git/
+
+# Hurtip language fixtures
+*.hurtip

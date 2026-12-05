@@ -1,0 +1,66 @@
+rules:
+  - id: hurtip-sec-018-actions-privileged-trigger
+    languages: [generic]
+    severity: WARNING
+    message: Evento pull_request_target exige revisao de seguranca.
+    pattern-regex: '\bpull_request_target\b'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"
+
+  - id: hurtip-sec-019-actions-write-all
+    languages: [generic]
+    severity: ERROR
+    message: Permissoes globais de escrita detectadas.
+    pattern-regex: '(?m)^\s*permissions:\s*write-all\b'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"
+
+  - id: hurtip-sec-020-actions-self-hosted
+    languages: [generic]
+    severity: WARNING
+    message: Runner proprio exige revisao de isolamento.
+    pattern-regex: '(?m)^[ \t]*(?!#)[^#\r\n]*\bself-hosted\b'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"
+
+  - id: hurtip-sec-021-actions-download-execution
+    languages: [generic]
+    severity: ERROR
+    message: Download com execucao direta no shell detectado.
+    pattern-regex: '(?m)\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(bash|sh)\b'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"
+
+  - id: hurtip-sec-022-actions-persist-credentials
+    languages: [generic]
+    severity: WARNING
+    message: Persistencia explicita de credenciais detectada.
+    pattern-regex: '(?m)^\s*persist-credentials:\s*true\b'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"
+
+  - id: hurtip-sec-023-actions-untrusted-expression
+    languages: [generic]
+    severity: WARNING
+    message: Expressao com conteudo externo exige revisao.
+    pattern-regex: '\$\{\{\s*github\.event\.(pull_request\.(title|body|head\.ref)|issue\.(title|body)|comment\.body)\s*\}\}'
+    paths:
+      include:
+        - "**/.github/workflows/*.yml"
+        - "**/.github/workflows/*.yaml"
+        - "**/rules.yaml"

@@ -1,0 +1,113 @@
+rules:
+  - id: hurtip-sec-001-command-execution
+    languages:
+      - cpp
+      - c
+    severity: ERROR
+    message: >
+      Execucao de comandos externos detectada.
+      Esta operacao exige revisao de seguranca.
+    pattern-either:
+      - pattern: system(...)
+      - pattern: std::system(...)
+      - pattern: popen(...)
+      - pattern: _popen(...)
+      - pattern: WinExec(...)
+      - pattern: ShellExecuteA(...)
+      - pattern: ShellExecuteW(...)
+
+  - id: hurtip-sec-002-process-creation
+    languages:
+      - cpp
+      - c
+    severity: ERROR
+    message: >
+      Criacao ou substituicao de processos detectada.
+      Esta operacao exige revisao de seguranca.
+    pattern-either:
+      - pattern: fork(...)
+      - pattern: vfork(...)
+      - pattern: execve(...)
+      - pattern: execvp(...)
+      - pattern: execl(...)
+      - pattern: posix_spawn(...)
+      - pattern: CreateProcessA(...)
+      - pattern: CreateProcessW(...)
+
+  - id: hurtip-sec-003-network-access
+    languages:
+      - cpp
+      - c
+    severity: ERROR
+    message: >
+      Operacao de rede detectada.
+      Verifique a finalidade da comunicacao externa.
+    pattern-either:
+      - pattern: socket(...)
+      - pattern: connect(...)
+      - pattern: curl_easy_perform(...)
+      - pattern: WinHttpConnect(...)
+      - pattern: InternetConnectA(...)
+      - pattern: InternetConnectW(...)
+
+  - id: hurtip-sec-004-dynamic-library
+    languages:
+      - cpp
+      - c
+    severity: ERROR
+    message: >
+      Carregamento dinamico de biblioteca detectado.
+      Verifique a origem e a integridade da biblioteca.
+    pattern-either:
+      - pattern: dlopen(...)
+      - pattern: LoadLibraryA(...)
+      - pattern: LoadLibraryW(...)
+      - pattern: LoadLibraryExA(...)
+      - pattern: LoadLibraryExW(...)
+
+  - id: hurtip-sec-005-environment-access
+    languages:
+      - cpp
+      - c
+    severity: WARNING
+    message: >
+      Acesso a variaveis de ambiente detectado.
+      Verifique se dados sensiveis podem ser acessados.
+    pattern-either:
+      - pattern: getenv(...)
+      - pattern: std::getenv(...)
+      - pattern: secure_getenv(...)
+      - pattern: GetEnvironmentVariableA(...)
+      - pattern: GetEnvironmentVariableW(...)
+
+  - id: hurtip-sec-006-file-deletion
+    languages:
+      - cpp
+      - c
+    severity: WARNING
+    message: >
+      Exclusao de arquivos ou diretorios detectada.
+      Verifique o escopo e a necessidade da operacao.
+    pattern-either:
+      - pattern: std::remove(...)
+      - pattern: unlink(...)
+      - pattern: rmdir(...)
+      - pattern: std::filesystem::remove(...)
+      - pattern: std::filesystem::remove_all(...)
+      - pattern: DeleteFileA(...)
+      - pattern: DeleteFileW(...)
+
+  - id: hurtip-sec-007-permission-change
+    languages:
+      - cpp
+      - c
+    severity: WARNING
+    message: >
+      Alteracao de permissoes detectada.
+      Esta operacao exige revisao de seguranca.
+    pattern-either:
+      - pattern: chmod(...)
+      - pattern: fchmod(...)
+      - pattern: chown(...)
+      - pattern: fchown(...)
+      - pattern: std::filesystem::permissions(...)

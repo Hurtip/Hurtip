@@ -1,0 +1,52 @@
+rules:
+  - id: hurtip-sec-008-python-process
+    languages: [python]
+    severity: WARNING
+    message: Execucao de processo externo exige revisao.
+    pattern-either:
+      - pattern: subprocess.Popen(...)
+      - pattern: subprocess.run(...)
+      - pattern: subprocess.call(...)
+      - pattern: subprocess.check_call(...)
+      - pattern: subprocess.check_output(...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)
+
+  - id: hurtip-sec-009-python-dynamic-code
+    languages: [python]
+    severity: ERROR
+    message: Execucao dinamica de codigo detectada.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: hurtip-sec-010-python-network
+    languages: [python]
+    severity: WARNING
+    message: Comunicacao de rede exige revisao.
+    pattern-either:
+      - pattern: requests.get(...)
+      - pattern: requests.post(...)
+      - pattern: requests.request(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: socket.socket(...)
+      - pattern: socket.create_connection(...)
+
+  - id: hurtip-sec-011-python-environment
+    languages: [python]
+    severity: WARNING
+    message: Acesso a variaveis de ambiente detectado.
+    pattern-either:
+      - pattern: os.getenv(...)
+      - pattern: os.environ[$KEY]
+      - pattern: os.environ.get(...)
+
+  - id: hurtip-sec-012-python-file-deletion
+    languages: [python]
+    severity: WARNING
+    message: Exclusao de arquivos exige revisao.
+    pattern-either:
+      - pattern: os.remove(...)
+      - pattern: os.unlink(...)
+      - pattern: os.rmdir(...)
+      - pattern: shutil.rmtree(...)
