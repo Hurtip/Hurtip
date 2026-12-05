@@ -63,7 +63,7 @@ executar um comando?
 Aprenda a utilizar a inteligência artificial para facilitar essas tarefas,
 preservar informações importantes e melhorar seu processo de desenvolvimento.
 
-[Não sabe como fazer? Explore com a IA](../ai/using-ai.md)
+[Não sabe como fazer? Explore com a IA](using-ai.md)
 
 Você pode consultar esse material em qualquer etapa do seu aprendizado.
 
