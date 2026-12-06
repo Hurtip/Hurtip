@@ -1,12 +1,11 @@
-# Antes de começar, conheça algumas coisas
+# 00 — Antes de começar, conheça algumas coisas
 
 Você não precisa dominar todos esses assuntos antes de começar a programar.
 
 Mas conhecer algumas ferramentas e conceitos vai ajudar você a entender como
 desenvolvemos, organizamos e compartilhamos nossos projetos.
 
-Explore cada assunto no seu ritmo. Utilize a inteligência artificial para fazer
-perguntas e aprofundar seu conhecimento.
+Explore cada assunto no seu ritmo. Volte a este material sempre que precisar.
 
 ## O que é open source?
 
@@ -16,40 +15,30 @@ condições.
 
 A Hurtip faz parte desse universo.
 
-Você pode explorar nosso código, entender como ele funciona, propor mudanças e
-participar do seu desenvolvimento.
+Você pode explorar nosso código, propor mudanças e participar do seu
+desenvolvimento.
 
-### Explore com a IA
+## O que são Git e GitHub?
 
-## O que é Git?
+Imagine que você modificou um programa e percebeu que alguma coisa deixou de
+funcionar.
 
-Imagine que você está desenvolvendo um projeto e, depois de algumas mudanças,
-percebe que algo deixou de funcionar.
+Como recuperar uma versão anterior? Como descobrir o que mudou?
 
-Como recuperar uma versão anterior?
-
-O Git permite registrar o histórico de alterações de um projeto, acompanhar sua
-evolução e colaborar com outras pessoas.
-
-### Explore com a IA
-
-> Explique o que é Git utilizando exemplos do cotidiano. Quero entender por que
-> ele existe e quais problemas resolve antes de aprender seus comandos.
-
-## O que é GitHub?
+O Git permite registrar o histórico de alterações de um projeto e acompanhar sua
+evolução.
 
 O GitHub é uma plataforma onde podemos hospedar repositórios, compartilhar
 projetos e colaborar com outras pessoas.
 
-Git e GitHub não são a mesma coisa, embora sejam frequentemente utilizados
-juntos.
+| Ferramenta | Responsabilidade                             |
+| ---------- | -------------------------------------------- |
+| Git        | Controlar o histórico de alterações.         |
+| GitHub     | Hospedar projetos e facilitar a colaboração. |
 
-Depois de pesquisar na IA, crie uma conta: https://github.com/
+São ferramentas diferentes que podem trabalhar juntas.
 
-### Explore com a IA
-
-> Explique a diferença entre Git e GitHub para uma pessoa que nunca programou.
-> Mostre como essas ferramentas podem trabalhar juntas.
+[Crie sua conta no GitHub](https://github.com/).
 
 ## O que é um repositório?
 
@@ -58,249 +47,203 @@ histórico de alterações.
 
 Ele pode conter código, documentação, testes, imagens e outros recursos.
 
-Seu repositório também pode fazer parte do seu portfólio, mostrando o que você
-está aprendendo e construindo.
+Seus repositórios também podem fazer parte do seu portfólio, mostrando o que
+você está aprendendo e construindo.
 
-### Explore com a IA
-
-> Explique o que é um repositório e como posso organizar meu primeiro projeto no
-> GitHub. Utilize um projeto pequeno como exemplo.
-
-## Quais documentos um projeto pode ter?
+## Quais arquivos um projeto pode ter?
 
 Um projeto não é feito apenas de código.
 
-A documentação ajuda outras pessoas a entender, utilizar e colaborar com aquilo
-que construímos.
-
-| Arquivo            | Para que serve?                                |
-| ------------------ | ---------------------------------------------- |
-| README.md          | Apresenta o projeto e explica como utilizá-lo. |
-| LICENSE            | Define as permissões de utilização do código.  |
-| CONTRIBUTING.md    | Orienta quem deseja colaborar.                 |
-| CHANGELOG.md       | Registra mudanças importantes entre versões.   |
-| CODE_OF_CONDUCT.md | Estabelece princípios de convivência.          |
-| .gitignore         | Define arquivos que o Git deve ignorar.        |
-| SECURITY.md        | Orienta como comunicar problemas de segurança. |
+| Arquivo              | Para que serve?                                        |
+| -------------------- | ------------------------------------------------------ |
+| `README.md`          | Apresenta o projeto e explica como utilizá-lo.         |
+| `LICENSE`            | Define as condições de utilização do código.           |
+| `CONTRIBUTING.md`    | Orienta quem deseja colaborar.                         |
+| `CHANGELOG.md`       | Registra mudanças importantes entre versões.           |
+| `CODE_OF_CONDUCT.md` | Estabelece princípios de convivência.                  |
+| `.gitignore`         | Define arquivos não rastreados que o Git deve ignorar. |
+| `SECURITY.md`        | Orienta como comunicar problemas de segurança.         |
 
 Nem todo projeto precisa começar com todos esses arquivos.
 
-Para seu primeiro projeto, um README e uma licença adequada já são um bom
-começo, caso queira compartilhá-lo como open source.
-
-### Explore com a IA
-
-> Explique a finalidade de cada documento encontrado em um repositório open
-> source. Mostre exemplos simples e me ajude a identificar quais documentos meu
-> primeiro projeto realmente precisa.
+Um README e uma licença adequada já são um bom começo para seu primeiro projeto
+open source.
 
 ## O que é um commit?
 
 Um commit registra um conjunto de alterações no histórico de um projeto.
 
-Cada commit possui uma mensagem que ajuda a explicar o que foi modificado.
+Sua mensagem ajuda outras pessoas a compreender o que foi modificado.
 
-Alguns exemplos:
+Alguns exemplos seguindo o padrão Conventional Commits:
 
-- feat: add calculator
-- fix: correct calculation
-- docs: update README
-- test: add calculation tests
+| Mensagem                      | Significado                  |
+| ----------------------------- | ---------------------------- |
+| `feat: add calculator`        | Adiciona uma funcionalidade. |
+| `fix: correct calculation`    | Corrige um problema.         |
+| `docs: update README`         | Atualiza a documentação.     |
+| `test: add calculation tests` | Adiciona testes.             |
 
-Não precisa decorar esses padrões agora.
+Não precisa memorizar esse padrão agora.
 
-O importante é entender que outras pessoas precisam conseguir compreender o
-histórico do seu projeto.
-
-### Explore com a IA
-
-> Explique o que é um commit, por que devemos escrever mensagens claras e como
-> organizar as alterações de um projeto em pequenos commits. Apresente também o
-> padrão Conventional Commits.
+O importante é registrar alterações de maneira organizada e compreensível.
 
 ## Algumas palavras que você encontrará
 
-| Termo        | Significado                                            |
-| ------------ | ------------------------------------------------------ |
-| Clone        | Criar uma cópia local de um repositório.               |
-| Branch       | Uma linha de desenvolvimento independente.             |
-| Fork         | Criar uma cópia de um repositório no GitHub.           |
-| Issue        | Registrar um problema, ideia ou proposta.              |
-| Pull Request | Propor alterações para revisão e integração.           |
-| Push         | Enviar commits para um repositório remoto.             |
-| Pull         | Buscar e integrar alterações de um repositório remoto. |
-| Release      | Uma versão disponibilizada de um projeto.              |
+| Termo        | Quando utilizar?                             |
+| ------------ | -------------------------------------------- |
+| Clone        | Criar uma cópia local de um repositório.     |
+| Branch       | Trabalhar em alterações separadamente.       |
+| Fork         | Criar uma cópia de um repositório no GitHub. |
+| Issue        | Registrar um problema, ideia ou proposta.    |
+| Commit       | Registrar alterações no histórico.           |
+| Push         | Enviar commits para um repositório remoto.   |
+| Pull         | Buscar e integrar alterações remotas.        |
+| Pull Request | Propor alterações para revisão e integração. |
+| Release      | Disponibilizar uma versão do projeto.        |
 
-### Explore com a IA
+Vamos conhecer alguns desses recursos na prática.
 
-> Explique cada um desses termos utilizando uma situação em que duas pessoas
-> estão desenvolvendo um projeto juntas. Mostre como eles se relacionam.
+## Vamos criar nosso primeiro Fork?
 
-## Quando devemos utilizar cada um desses recursos?
+Um Fork permite experimentar mudanças sem modificar diretamente o projeto
+original.
 
-Agora que conhecemos alguns termos, precisamos entender em quais situações
-devemos utilizá-los.
+Você pode utilizá-lo para estudar, desenvolver funcionalidades, corrigir
+problemas ou preparar uma contribuição.
 
-Não precisamos saber programar para começar a explorar essas possibilidades.
+1. Entre na sua conta do GitHub.
+2. Acesse o [repositório da Hurtip](https://github.com/Hurtip/Hurtip).
+3. Localize o botão `Fork`.
+4. Clique em `Create fork`.
 
-### Quando criar um Fork?
-
-Imagine que você encontrou um projeto interessante e gostaria de experimentar
-algumas mudanças sem modificar o projeto original.
-
-Um Fork permite criar uma cópia do repositório em sua própria conta do GitHub.
-
-Você pode utilizar um Fork para:
-
-- Estudar um projeto.
-- Experimentar mudanças.
-- Desenvolver novas funcionalidades.
-- Corrigir problemas.
-- Preparar uma contribuição.
+Agora você possui uma cópia da Hurtip em sua conta.
 
 As alterações realizadas no seu Fork não modificam automaticamente o projeto
 original.
 
-### Vamos criar nosso primeiro Fork?
-
-Acesse o repositório da Hurtip:
-
-https://github.com/Hurtip/Hurtip
-
-1. Entre na sua conta do GitHub.
-2. Localize o botão `Fork`.
-3. Clique em `Create fork`.
-4. Aguarde a criação do repositório.
-
-Agora você possui uma cópia da Hurtip em sua conta.
-
 Não precisa modificar nenhum código neste momento. Explore os arquivos e conheça
-a estrutura do projeto.
+o projeto.
 
-### Explore com a IA
+## Quando criar uma Issue?
 
-> Acabei de criar meu primeiro Fork de um projeto open source. Explique o que
-> posso fazer com ele, como manter minha cópia atualizada e como experimentar
-> mudanças sem afetar o projeto original.
+Uma Issue permite registrar algo que precisa ser discutido, investigado ou
+desenvolvido.
 
-### Quando criar uma Issue?
+Você pode utilizá-la para:
 
-Uma Issue é um espaço para registrar algo que precisa ser discutido, investigado
-ou desenvolvido.
-
-Você pode criar uma Issue quando:
-
-- Encontrar um problema.
+- Comunicar um problema.
 - Identificar um erro na documentação.
-- Tiver uma ideia para melhorar o projeto.
-- Quiser propor uma nova funcionalidade.
-- Identificar algo que precisa ser investigado.
+- Compartilhar uma ideia.
+- Propor uma funcionalidade.
 
-Você não precisa saber resolver um problema para ajudar a identificá-lo.
+Antes de criar uma Issue, verifique se alguém já registrou algo semelhante.
 
-Antes de criar uma Issue, verifique se outra pessoa já registrou algo
-semelhante.
+Não precisa saber resolver um problema para ajudar a identificá-lo.
 
-Conheça as Issues da Hurtip:
+[Conheça as Issues da Hurtip](https://github.com/Hurtip/Hurtip/issues).
 
-https://github.com/Hurtip/Hurtip/issues
+## Quando criar um Pull Request?
 
-### Explore com a IA
-
-> Explique o que é uma Issue no GitHub, quando devo criar uma e como descrever
-> um problema ou uma ideia de maneira que outras pessoas consigam entender.
-> Mostre exemplos de boas Issues.
-
-### Quando criar um Pull Request?
-
-Imagine que você identificou um problema na Hurtip, realizou uma alteração no
-seu Fork e gostaria de compartilhar sua solução com o projeto original.
-
-Um Pull Request permite propor essa alteração para que outras pessoas possam
+Um Pull Request permite propor alterações para que outras pessoas possam
 analisar, discutir e revisar.
 
-Você pode criar um Pull Request quando:
+Você pode utilizá-lo para compartilhar uma correção, funcionalidade, melhoria na
+documentação ou novos testes.
 
-- Corrigir um problema.
-- Melhorar a documentação.
-- Desenvolver uma funcionalidade.
-- Adicionar testes.
-- Implementar uma melhoria discutida pela comunidade.
+Uma contribuição não é aceita automaticamente. A revisão ajuda a manter a
+qualidade e a segurança do projeto.
 
-Um Pull Request não significa que sua alteração será aceita automaticamente.
-
-A revisão faz parte do processo de colaboração e ajuda a manter a qualidade e a
-segurança do projeto.
-
-Conheça os Pull Requests da Hurtip:
-
-https://github.com/Hurtip/Hurtip/pulls
-
-### Explore com a IA
-
-> Explique o que é um Pull Request no GitHub e como ele se relaciona com Fork,
-> Branch, Commit e Issue. Utilize um exemplo de colaboração entre duas pessoas
-> em um projeto open source.
+[Conheça os Pull Requests da Hurtip](https://github.com/Hurtip/Hurtip/pulls).
 
 ### Pull e Pull Request são a mesma coisa?
 
 Não.
 
-O Pull é uma operação do Git utilizada para buscar e integrar alterações de um
-repositório remoto.
+| Recurso      | Finalidade                                                      |
+| ------------ | --------------------------------------------------------------- |
+| Pull         | Buscar e integrar alterações remotas utilizando Git.            |
+| Pull Request | Propor alterações para revisão em uma plataforma como o GitHub. |
 
-O Pull Request é um recurso de plataformas como o GitHub utilizado para propor
-alterações e permitir que outras pessoas revisem uma contribuição.
+Apesar dos nomes semelhantes, possuem responsabilidades diferentes.
 
-Apesar dos nomes semelhantes, possuem finalidades diferentes.
+## Como esses recursos trabalham juntos?
 
-## Qual recurso devo utilizar?
+Imagine que você encontrou uma informação incorreta na documentação da Hurtip.
 
-| Situação                                        | Recurso      |
-| ----------------------------------------------- | ------------ |
-| Quero experimentar mudanças em um projeto.      | Fork         |
-| Quero registrar um problema ou uma ideia.       | Issue        |
-| Quero trabalhar em uma alteração separadamente. | Branch       |
-| Quero registrar minhas alterações.              | Commit       |
-| Quero enviar minhas alterações ao GitHub.       | Push         |
-| Quero buscar e integrar alterações remotas.     | Pull         |
-| Quero propor uma alteração ao projeto original. | Pull Request |
+Pode comunicar o problema através de uma Issue. Se quiser participar da solução,
+poderá seguir um caminho como este:
 
-Esses recursos fazem parte do desenvolvimento colaborativo de projetos open
-source.
-
-Com o tempo, você encontrará situações em que precisará utilizar cada um deles.
-
-## Vamos imaginar uma situação?
-
-Você encontrou uma informação incorreta na documentação da Hurtip.
-
-Pode criar uma Issue para comunicar o problema.
-
-Se quiser participar da solução, pode utilizar seu Fork, criar uma Branch,
-corrigir a informação, registrar um Commit e enviar um Pull Request.
+```text
+Identificar um problema
+        |
+Criar uma Issue
+        |
+Criar um Fork
+        |
+Clonar o repositório
+        |
+Criar uma Branch
+        |
+Realizar a alteração
+        |
+Registrar um Commit
+        |
+Enviar com Push
+        |
+Abrir um Pull Request
+        |
+Revisão da contribuição
+```
 
 Caso sua contribuição seja aceita, ela poderá fazer parte do histórico da
 Hurtip.
 
+Essa sequência é apenas um exemplo. Nem toda contribuição exige uma Issue ou um
+Fork.
+
 Uma pequena correção também é uma contribuição.
 
-Não precisamos começar resolvendo grandes problemas.
+Vamos explorar esse processo com mais detalhes em
+[Você também pode fazer parte disso](07-contributing.md).
+
+## Explore com a IA
+
+Você pode utilizar a inteligência artificial para compreender esses conceitos
+antes de aprender seus comandos.
+
+| Quero entender... | Posso perguntar...                               |
+| ----------------- | ------------------------------------------------ |
+| Open source       | O que é open source e como posso participar?     |
+| Git e GitHub      | Qual é a diferença entre essas ferramentas?      |
+| Repositórios      | Como posso organizar meu primeiro projeto?       |
+| Documentação      | Quais arquivos meu projeto realmente precisa?    |
+| Commits           | Como registrar alterações de maneira organizada? |
+| Fork e Branch     | Como experimentar sem afetar o projeto original? |
+| Issues            | Como descrever um problema ou uma ideia?         |
+| Pull Requests     | Como compartilhar uma contribuição?              |
+
+Experimente também:
+
+> Explique como Git, GitHub, Fork, Branch, Commit, Issue e Pull Request
+> trabalham juntos. Utilize um exemplo de duas pessoas desenvolvendo um pequeno
+> projeto open source.
+
+Questione as respostas e procure compreender os comandos antes de executá-los.
+
+[Explore outras maneiras de utilizar a IA](using-ai.md).
 
 ## Conheça o projeto do qual você faz parte
 
-Agora que conhece alguns desses conceitos, explore o repositório da Hurtip.
+Explore o [repositório da Hurtip](https://github.com/Hurtip/Hurtip).
 
-https://github.com/Hurtip/Hurtip
+Observe os arquivos, os commits, as Issues, os Pull Requests e a documentação.
 
-Observe os arquivos, os commits, as Issues, as contribuições e a documentação.
+Tente identificar os conceitos que acabamos de conhecer.
 
-Não precisa entender o código neste momento.
+Encontrou algo que não entende? Pergunte.
 
-Tente identificar o que acabou de aprender.
-
-Encontrou algo que não conhece? Pergunte. Percebeu algo que poderia melhorar?
-Compartilhe.
+Percebeu algo que poderia melhorar? Compartilhe.
 
 Você também pode colaborar enquanto aprende.
 
@@ -308,17 +251,25 @@ Você também pode colaborar enquanto aprende.
 
 Não.
 
-Este documento existe para apresentar ferramentas e conceitos que você
-encontrará pelo caminho.
+Este documento apresenta ferramentas e conceitos que você encontrará durante seu
+aprendizado.
 
-Volte sempre que precisar.
+Você pode começar a programar, explorar a lógica de programação e conhecer essas
+ferramentas conforme precisar delas.
 
-O aprendizado acontece enquanto experimentamos, construímos e compartilhamos.
+Escolha seu próximo passo:
+
+- [Introdução à programação](01-getting-started.md).
+- [Lógica de programação](logic/README.md).
+
+O conhecimento é livre. O caminho é seu. A construção é coletiva.
+
+**A Hurtip é do povo. De pessoas, para pessoas.**
 
 ---
 
 **Explore. Questione. Experimente. Construa. Compartilhe.**
 
-[Vamos começar?](01-getting-started.md)
+**Próxima etapa:** [Por onde começar?](01-getting-started.md).
 
-[Voltar para o guia](README.md)
+[Voltar ao guia de aprendizado](README.md).
