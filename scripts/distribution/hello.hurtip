@@ -1,0 +1,6 @@
+// Seu primeiro programa em Hurtip.
+
+create nome = read("Qual é o seu nome? ")
+
+view("Olá, " + nome)
+view("Bem-vindo à Hurtip!")
