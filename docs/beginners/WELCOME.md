@@ -12,12 +12,12 @@ começar.
 
 ## O que você encontrará aqui?
 
-- Material gratuito de aprendizado.
-- Um caminho organizado para aprender programação.
+- Material de aprendizado gratuito e aberto.
+- Trilhas de introdução à programação e lógica de programação.
 - Uma comunidade de iniciantes e pessoas experientes.
 - Inteligência artificial como ferramenta de apoio.
+- Exemplos práticos e desafios de aprendizado.
 - Projetos reais de código aberto.
-- Desafios para desenvolver seus conhecimentos.
 - Oportunidades de colaboração e reconhecimento.
 
 Você terá liberdade para aprender no seu ritmo, questionar, experimentar e
@@ -37,23 +37,36 @@ Uma pergunta sua pode ajudar outra pessoa que possui a mesma dúvida.
 
 ## Por onde devo começar?
 
-Sempre pelo README do nosso guia de aprendizado.
+Organizamos nosso material em duas trilhas que se complementam.
 
-Nele você encontrará o caminho que preparamos, desde os primeiros conceitos até
-a criação de programas, bibliotecas e contribuições reais.
+### Introdução à programação
 
-[Comece por aqui](README.md)
+Aprenda a escrever seus primeiros códigos, desenvolver programas e bibliotecas,
+utilizar ferramentas de desenvolvimento e compartilhar seus projetos.
 
-Não precisa concluir tudo de uma vez.
+[Explore a introdução à programação](README.md).
 
-Explore cada etapa, pratique e volte aos materiais sempre que precisar.
+### Lógica de programação
+
+Aprenda a compreender problemas, organizar instruções, desenvolver algoritmos,
+tomar decisões e investigar diferentes soluções.
+
+[Explore a lógica de programação](logic/README.md).
+
+Utilizaremos a Hurtip para colocar esses conhecimentos em prática, mas os
+fundamentos aprendidos poderão ser aplicados em outras linguagens de
+programação.
+
+Você não precisa concluir uma trilha para começar a outra.
+
+Aprenda lógica enquanto programa e programe enquanto aprende lógica.
 
 ## Aprenda participando de projetos reais
 
 A Hurtip é uma linguagem de programação experimental e de código aberto.
 
-Isso significa que existem problemas para resolver, funcionalidades para
-desenvolver e possibilidades que ainda não exploramos.
+Existem problemas para resolver, funcionalidades para desenvolver e
+possibilidades que ainda não exploramos.
 
 Durante seu aprendizado, você poderá participar de desafios, desenvolver
 projetos e colaborar com a Hurtip e seu ecossistema.
@@ -79,7 +92,8 @@ Queremos reconhecer não apenas quem escreve código, mas também quem compartil
 ideias, identifica problemas, melhora documentos e contribui com conhecimentos
 de outras áreas.
 
-Os critérios de certificação serão construídos e discutidos com a comunidade.
+Os critérios de certificação ainda serão definidos e discutidos com a
+comunidade.
 
 ## O que esperamos de você?
 
@@ -88,7 +102,7 @@ Comprometimento, curiosidade e vontade de aprender.
 Não esperamos que você saiba todas as respostas. Também não esperamos que seu
 primeiro código seja perfeito.
 
-Entregamos o material, o caminho, a comunidade e a liberdade para criar.
+Entregamos o conhecimento, o material, a comunidade e a liberdade para criar.
 
 Não cobramos por isso.
 
@@ -102,7 +116,10 @@ ajudando a manter a Hurtip viva, segura e em constante evolução.
 Mesmo que ainda não saiba com o que colaborar, suas experiências e sua maneira
 de enxergar os problemas têm valor.
 
-Não precisa esperar até se tornar um programador para fazer parte do nosso time.
+Não precisa esperar até se tornar um programador experiente para fazer parte do
+nosso time.
+
+O conhecimento é livre. O caminho é seu. A construção é coletiva.
 
 ---
 

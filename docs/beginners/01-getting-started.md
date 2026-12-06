@@ -2,58 +2,41 @@
 
 Já teve curiosidade de entender como um programa funciona?
 
-Antes de sair escrevendo código, vamos conhecer algumas ferramentas, preparar o
-computador e executar nosso primeiro experimento com a Hurtip.
+Vamos preparar nosso computador, conhecer algumas ferramentas e executar nosso
+primeiro programa em Hurtip.
 
-Se encontrar alguma palavra que ainda não conhece, continue explorando. Não
-precisa entender tudo de primeira.
+Não precisa entender tudo de primeira. Vamos aprender enquanto experimentamos.
 
 ## Afinal, o que é programar?
 
 Programar é escrever instruções para que um computador realize tarefas.
 
-Pode ser algo simples, como exibir uma mensagem, ou algo mais elaborado, como
-criar um jogo, organizar arquivos ou desenvolver uma ferramenta para resolver
-algum problema.
+Podemos criar jogos, organizar arquivos, automatizar atividades ou desenvolver
+ferramentas para resolver problemas.
 
-Uma linguagem de programação permite escrever essas instruções.
+Uma linguagem de programação permite escrever essas instruções. A Hurtip é uma
+dessas linguagens.
 
-A Hurtip é uma dessas linguagens.
-
-## Algumas linhas já são um programa
-
-Dá uma olhada nesse código:
+Observe:
 
 ```hurtip
 view("Olá, mundo!")
 ```
 
-O que você acha que acontece quando executamos essa instrução?
-
-O resultado é:
+Resultado esperado:
 
 ```text
 Olá, mundo!
 ```
 
-Sim, isso já é um pequeno programa.
+Uma única instrução já é suficiente para criar um pequeno programa.
 
-Uma única instrução foi suficiente para fazer o computador exibir uma mensagem.
+## Como o computador entende nosso código?
 
-Por enquanto, não precisa memorizar nada. Logo vamos experimentar outras
-possibilidades.
+A Hurtip utiliza um interpretador, responsável por analisar e executar as
+instruções que escrevemos.
 
-## Como o computador entende isso?
-
-O código que escrevemos em Hurtip precisa ser lido e executado por outro
-programa.
-
-Chamamos esse programa de interpretador.
-
-Ele lê nossas instruções, analisa o código e executa as operações
-correspondentes.
-
-De forma simplificada, acontece algo assim:
+De forma simplificada:
 
 ```text
 Código Hurtip
@@ -65,69 +48,42 @@ Interpretador
 Resultado
 ```
 
-Para começar a experimentar, precisamos ter esse interpretador funcionando no
-computador.
+Para começar, precisamos preparar esse interpretador em nosso computador.
 
 ## O que precisamos?
 
-Neste guia, vamos utilizar Linux.
+Neste guia, vamos utilizar Linux. Se você utiliza Windows ou macOS, alguns
+passos poderão ser diferentes.
 
-Se você utiliza Windows ou macOS, alguns passos de preparação podem ser
-diferentes.
+| Ferramenta      | Responsabilidade               |
+| --------------- | ------------------------------ |
+| Git             | Obter os arquivos da Hurtip.   |
+| GCC/G++         | Compilar o interpretador.      |
+| CMake           | Organizar a compilação.        |
+| Editor de texto | Escrever e modificar código.   |
+| Terminal        | Executar comandos e programas. |
 
-Estas são as ferramentas que vamos utilizar:
-
-| Ferramenta      | Para que serve?                    |
-| --------------- | ---------------------------------- |
-| Git             | Obter os arquivos da Hurtip.       |
-| GCC/G++         | Compilar o interpretador.          |
-| CMake           | Preparar e organizar a compilação. |
-| Editor de texto | Escrever e modificar código.       |
-| Terminal        | Executar comandos e programas.     |
-
-Talvez alguns desses nomes sejam novos para você.
-
-Vamos conhecer cada ferramenta conforme precisarmos dela.
+Vamos conhecer essas ferramentas conforme precisarmos delas.
 
 ## Já utilizou um terminal?
 
-O terminal permite interagir com o computador escrevendo comandos.
-
-Em vez de abrir uma pasta clicando sobre ela, por exemplo, podemos navegar
-utilizando algumas palavras.
+O terminal permite interagir com o computador utilizando comandos.
 
 Abra o terminal e experimente:
 
-```bash
-pwd
-```
+| Comando            | O que faz?                        |
+| ------------------ | --------------------------------- |
+| `pwd`              | Mostra o caminho da pasta atual.  |
+| `ls`               | Lista arquivos e pastas.          |
+| `cd nome-da-pasta` | Entra em uma pasta.               |
+| `cd ..`            | Retorna ao diretório superior.    |
+| `cd ~`             | Retorna ao seu diretório pessoal. |
 
-Esse comando mostra o caminho da pasta em que você está.
-
-Agora tente:
-
-```bash
-ls
-```
-
-Você verá os arquivos e pastas presentes nesse local.
-
-Outro comando interessante é:
-
-```bash
-cd ..
-```
-
-Ele permite voltar para a pasta anterior na hierarquia de diretórios.
-
-Execute `pwd` novamente e veja o que mudou.
-
-Esses são apenas alguns comandos. Existem muitos outros que você poderá
-descobrir conforme utilizar o terminal.
+Experimente executar esses comandos e observe o que acontece.
 
 ## Preparando o ambiente
 
-Se estiver utilizando Debian, Ubuntu ou uma distribuição Linux compatível,
+Se estiver utilizando Debian, Ubuntu ou uma distribuição compatível com APT,
 execute:
 
 ```bash
@@ -135,21 +91,17 @@ sudo apt update
 sudo apt install git build-essential cmake
 ```
 
-Mas o que estamos fazendo aqui?
-
-O primeiro comando atualiza as informações sobre os pacotes disponíveis no
-sistema.
-
-O segundo instala as ferramentas que precisamos para obter e compilar a Hurtip.
+O primeiro comando atualiza as informações sobre os pacotes disponíveis. O
+segundo instala as ferramentas necessárias.
 
 O `sudo` permite executar comandos com privilégios administrativos.
 
-O terminal poderá solicitar sua senha. Durante a digitação, é normal que nenhum
-caractere apareça na tela.
+Caso o terminal solicite sua senha, é normal que nenhum caractere apareça
+durante a digitação.
 
-### Será que tudo foi instalado?
+### Verificando a instalação
 
-Vamos conferir:
+Execute:
 
 ```bash
 git --version
@@ -162,107 +114,76 @@ Esses comandos mostram as versões das ferramentas instaladas.
 A Hurtip precisa de um compilador com suporte a C++17 e do CMake 3.16 ou
 superior.
 
-Se algum comando não funcionar, confira a mensagem apresentada. Ela pode ajudar
-a identificar o que está faltando.
-
-## Vamos buscar a Hurtip
+## Vamos buscar a Hurtip?
 
 O código-fonte da Hurtip está disponível publicamente no GitHub.
 
-O GitHub é um espaço onde pessoas compartilham código, desenvolvem projetos e
-colaboram entre si.
-
-Você pode explorar o projeto aqui:
-
-https://github.com/Hurtip/Hurtip
-
-Para obter uma cópia no seu computador, execute:
+Escolha uma pasta onde deseja armazenar o projeto e execute:
 
 ```bash
 git clone https://github.com/Hurtip/Hurtip.git
-```
 
-O Git vai baixar os arquivos do projeto e seu histórico de alterações.
-
-Agora entre na pasta criada:
-
-```bash
 cd Hurtip
 ```
 
-Lembra do comando `ls`?
+O comando `git clone` baixa uma cópia do repositório e seu histórico de
+alterações.
 
-Experimente utilizá-lo novamente:
+Agora execute:
 
 ```bash
 ls
 ```
 
-Você encontrará diferentes arquivos e pastas que fazem parte da Hurtip.
+Você encontrará os arquivos e diretórios que fazem parte da linguagem.
 
-Pode explorar o que quiser. O código está aberto.
+Pode explorar. O código está aberto.
 
-Não precisa entender como tudo funciona neste momento.
+[Conheça o repositório da Hurtip](https://github.com/Hurtip/Hurtip).
 
 ## Compilando a Hurtip
 
-O interpretador da Hurtip foi escrito em C++.
+O interpretador da Hurtip foi desenvolvido em C++.
 
-Para executá-lo, precisamos gerar um programa executável a partir do seu
-código-fonte.
-
-Esse processo é chamado de compilação.
+Precisamos gerar um programa executável a partir do seu código-fonte. Esse
+processo é chamado de compilação.
 
 Dentro da pasta `Hurtip`, execute:
 
 ```bash
 cmake -S . -B build
-```
 
-Esse comando prepara o ambiente de compilação.
-
-Agora execute:
-
-```bash
 cmake --build build
 ```
 
-A compilação começou.
+| Comando               | Responsabilidade                    |
+| --------------------- | ----------------------------------- |
+| `cmake -S . -B build` | Configura o ambiente de compilação. |
+| `cmake --build build` | Compila o projeto.                  |
 
-Você provavelmente verá várias mensagens aparecendo no terminal. Isso faz parte
-do processo.
+Dependendo do computador, esse processo poderá levar algum tempo.
 
-Dependendo do computador, pode levar algum tempo.
-
-Se tudo funcionar, o interpretador estará disponível dentro da pasta `build`.
+Se a compilação terminar sem erros, o interpretador estará disponível na pasta
+`build`.
 
 ## Hora de experimentar
 
-Vamos descobrir se conseguimos executar nosso primeiro código.
+Utilizando um editor de texto, crie um arquivo chamado `hello.hurtip` dentro da
+pasta `Hurtip`.
 
-Abra um editor de texto e crie um arquivo chamado:
-
-```text
-hello.hurtip
-```
-
-Salve esse arquivo dentro da pasta `Hurtip`.
-
-Agora escreva:
+Escreva:
 
 ```hurtip
 view("Olá, mundo!")
 ```
 
-Salve o arquivo e volte ao terminal.
-
-Certifique-se de que ainda está dentro da pasta `Hurtip` e execute:
+Salve o arquivo e execute no terminal:
 
 ```bash
 ./build/hurtip hello.hurtip
 ```
 
-O resultado esperado é:
+Resultado esperado:
 
 ```text
 Olá, mundo!
@@ -271,16 +192,14 @@ Olá, mundo!
 Se essa mensagem apareceu, você acabou de executar seu primeiro programa escrito
 em Hurtip.
 
-Mas não precisamos parar por aqui.
-
 ## E se mudarmos alguma coisa?
 
-Abra novamente o arquivo `hello.hurtip`.
-
-Troque a mensagem por qualquer outra coisa.
+Abra novamente o arquivo `hello.hurtip` e modifique seu conteúdo:
 
 ```hurtip
-view("O que mais posso criar?")
+view("Primeiro experimento")
+view("Explorando a Hurtip")
+view("O que acontece agora?")
 ```
 
 Salve e execute novamente:
@@ -289,137 +208,104 @@ Salve e execute novamente:
 ./build/hurtip hello.hurtip
 ```
 
-O resultado mudou?
+Antes de executar, tente imaginar o resultado.
 
-Agora experimente adicionar outra instrução:
+Agora experimente:
 
-```hurtip
-view("Primeiro experimento")
-view("Explorando a Hurtip")
-view("O que acontece agora?")
-```
+- Modificar as mensagens.
+- Alterar a ordem das instruções.
+- Adicionar ou remover uma linha.
 
-Antes de executar, tente imaginar o que vai aparecer no terminal.
+Compare suas expectativas com o resultado.
 
-Depois, compare o resultado com o que você imaginou.
+Observar, experimentar e investigar também fazem parte da lógica de programação.
 
-Essa é uma maneira de aprender programação: criar uma hipótese, experimentar e
-observar o resultado.
+[Explore como pensar sobre um problema](logic/01-problem-solving.md).
 
 ## Por que o arquivo termina com .hurtip?
 
-Você provavelmente já encontrou arquivos com extensões como:
+Assim como `.txt` identifica arquivos de texto e `.png` identifica imagens, a
+extensão `.hurtip` identifica arquivos de código da linguagem.
 
-- `.txt` para textos.
-- `.png` para imagens.
-- `.mp3` para áudio.
+Você pode utilizar um editor de texto simples ou um editor desenvolvido para
+programação.
 
-A extensão `.hurtip` identifica os arquivos de código da linguagem.
+A Hurtip também possui uma extensão para o Visual Studio Code que facilita a
+identificação visual dos elementos da linguagem.
 
-Dentro desses arquivos estão as instruções que o interpretador vai ler e
-executar.
-
-Você pode escrever código utilizando um editor de texto simples ou um editor
-desenvolvido especificamente para programação.
-
-Se quiser utilizar o Visual Studio Code, a Hurtip também possui uma extensão que
-ajuda a identificar visualmente os elementos da linguagem.
-
-Dá uma olhada na [extensão para VS Code](../vscode-extension.md).
-
-## A IA pode ajudar você?
-
-Pode, e não precisa esperar até aprender a programar para utilizá-la.
-
-Encontrou um comando que não entende? Uma mensagem estranha? Ficou curioso sobre
-alguma parte do código?
-
-Pergunte.
-
-Você pode começar com algo simples:
-
-> Nunca programei antes. O que é um terminal e como posso começar a utilizá-lo
-> no Linux?
-
-Ou tentar entender o que acabamos de fazer:
-
-> Estou começando a explorar a linguagem Hurtip. Explique o que acontece quando
-> executo os comandos git clone, cmake -S . -B build e cmake --build build.
-
-Se alguma coisa não funcionar:
-
-> Estou tentando compilar a Hurtip e encontrei este erro. Ajude-me a entender o
-> que aconteceu antes de sugerir uma solução.
-
-Compartilhe a mensagem de erro, informe qual sistema operacional está utilizando
-e forneça a documentação da Hurtip como referência.
-
-A IA pode cometer erros ou sugerir funcionalidades que ainda não existem na
-linguagem.
-
-Por isso, questione as respostas e teste o que for sugerido.
-
-Também evite executar comandos que não compreende, principalmente aqueles que
-utilizam `sudo`, removem arquivos ou alteram configurações do sistema.
-
-No decorrer deste guia, vamos explorar outras formas de utilizar a inteligência
-artificial para aprender e desenvolver projetos.
+[Conheça a extensão para VS Code](../vscode-extension.md).
 
 ## Alguma coisa não funcionou?
 
-Isso pode acontecer.
-
-Talvez uma ferramenta não esteja instalada, um arquivo esteja em outra pasta ou
-algum comando tenha sido escrito incorretamente.
-
 Antes de tentar novamente, confira:
 
+- As ferramentas foram instaladas?
 - Você está dentro da pasta `Hurtip`?
 - A compilação terminou sem erros?
 - O arquivo foi salvo como `hello.hurtip`?
 - O comando foi escrito corretamente?
 
-Leia as mensagens que aparecem no terminal.
+Leia as mensagens apresentadas no terminal. Elas podem ajudar a identificar o
+problema.
 
-Elas podem parecer estranhas no começo, mas geralmente oferecem informações
-importantes sobre o problema.
+Se ainda tiver dificuldades, consulte a documentação, utilize a IA ou converse
+com a comunidade.
 
-Se ainda tiver dificuldades, consulte a documentação, utilize a IA ou
-compartilhe sua dúvida com a comunidade.
+## A IA também pode ajudar
 
-## Olha o que você já consegue fazer
+Encontrou um comando que não compreende?
 
-Se chegou até aqui, você já teve contato com:
+Experimente perguntar:
 
-- Código-fonte.
-- Linguagens de programação.
-- Interpretadores.
-- Terminal.
-- Git e GitHub.
-- Compilação.
-- Arquivos `.hurtip`.
-- Execução de programas.
-- Inteligência artificial como ferramenta de apoio.
+> Estou começando a aprender programação. Explique o que fazem os comandos git
+> clone, cmake -S . -B build e cmake --build build.
 
-Não precisa decorar esses conceitos.
+Se encontrar um erro:
 
-Conforme você continuar explorando, eles começarão a fazer cada vez mais
-sentido.
+> Estou tentando compilar a Hurtip. Ajude-me a compreender esta mensagem de erro
+> antes de sugerir uma solução.
+
+Informe seu sistema operacional, compartilhe a mensagem de erro e forneça a
+documentação da linguagem.
+
+A IA pode cometer erros. Evite executar comandos que não compreende,
+principalmente aqueles que utilizam `sudo`, removem arquivos ou modificam
+configurações do sistema.
+
+[Explore outras maneiras de utilizar a IA](using-ai.md).
+
+## O que aprendemos?
+
+| Conceito           | O que descobrimos?                              |
+| ------------------ | ----------------------------------------------- |
+| Programação        | Escrever instruções para realizar tarefas.      |
+| Interpretador      | Analisar e executar código.                     |
+| Terminal           | Interagir com o computador utilizando comandos. |
+| Git                | Obter e acompanhar projetos.                    |
+| Compilação         | Gerar um executável a partir do código-fonte.   |
+| Arquivos `.hurtip` | Armazenar instruções da linguagem.              |
+
+Não precisa memorizar esses conceitos. Eles começarão a fazer mais sentido
+conforme você desenvolver seus projetos.
+
+## Quer explorar mais?
+
+- [Lógica de programação](logic/README.md).
+- [Primeiros passos](../getting-started.md).
+- [Referência da linguagem](../language-reference.md).
+- [Arquitetura da Hurtip](../architecture.md).
+- [Extensão para VS Code](../vscode-extension.md).
 
 Agora que temos a Hurtip funcionando, podemos começar a construir algumas
 coisas.
 
-## Quer explorar mais?
-
-- [Primeiros passos](../getting-started.md)
-- [Referência da linguagem](../language-reference.md)
-- [Arquitetura da Hurtip](../architecture.md)
-- [Extensão para VS Code](../vscode-extension.md)
-
 ---
 
-**Etapa anterior:** [Antes de começar, conheça algumas coisas](00-before-starting.md)
+**Explore. Questione. Experimente. Construa. Compartilhe.**
 
-**Próxima etapa:** [Vamos criar algo?](02-first-program.md)
+**Etapa anterior:**
+[Antes de começar, conheça algumas coisas](00-before-starting.md).
 
-[Voltar ao guia](README.md)
+**Próxima etapa:** [Vamos criar algo?](02-first-program.md).
+
+[Voltar ao guia de aprendizado](README.md).
