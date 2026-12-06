@@ -1,18 +1,40 @@
 {
+    "$schema": "vscode://schemas/language-configuration",
+    "comments": {
+        "lineComment": {
+            "comment": "//"
+        }
+    },
     "brackets": [
+        ["{", "}"],
+        ["[", "]"],
         ["(", ")"]
     ],
     "autoClosingPairs": [
         {
+            "open": "{",
+            "close": "}",
+            "notIn": ["string", "comment"]
+        },
+        {
+            "open": "[",
+            "close": "]",
+            "notIn": ["string", "comment"]
+        },
+        {
             "open": "(",
-            "close": ")"
+            "close": ")",
+            "notIn": ["string", "comment"]
         },
         {
             "open": "\"",
-            "close": "\""
+            "close": "\"",
+            "notIn": ["string", "comment"]
         }
     ],
     "surroundingPairs": [
+        ["{", "}"],
+        ["[", "]"],
         ["(", ")"],
         ["\"", "\""]
     ]
