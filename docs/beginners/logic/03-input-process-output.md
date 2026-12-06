@@ -11,53 +11,19 @@ Você encontrou três produtos:
 | Pão             | R$ 6,00  |
 | Queijo          | R$ 12,00 |
 
-Como descobrir o valor total da compra?
+Para descobrir o valor total da compra, precisamos conhecer os preços, realizar
+um cálculo e apresentar o resultado.
 
-Você precisa conhecer os preços, realizar uma soma e obter o resultado.
-
-Acabamos de realizar três etapas que estão presentes em muitos programas:
-entrada, processamento e saída.
+Essas três etapas estão presentes em muitos programas: entrada, processamento e
+saída (_input, processing and output_).
 
 ## De onde vêm as informações?
 
-Para calcular o valor da compra, precisamos conhecer o preço dos produtos.
+Imagine que você decidiu comprar dois sucos de laranja.
 
-Essas informações são nossas entradas.
+Agora precisamos conhecer não apenas os preços, mas também as quantidades.
 
-Mas imagine que você decidiu comprar dois sucos de laranja.
-
-Agora precisamos conhecer não apenas o preço, mas também a quantidade de cada
-produto.
-
-Uma informação que inicialmente parecia desnecessária passou a ser importante
-para resolver nosso problema.
-
-Na programação, precisamos identificar quais informações são necessárias para
-que nossas instruções possam ser executadas corretamente.
-
-## O que fazemos com essas informações?
-
-Agora que conhecemos os preços e as quantidades, podemos realizar nossos
-cálculos.
-
-```text
-Suco:   8 × 2 = 16
-Pão:    6 × 1 =  6
-Queijo: 12 × 1 = 12
-
-Total: 34
-```
-
-Utilizamos as informações recebidas, aplicamos algumas instruções e chegamos a
-um resultado.
-
-Essa etapa é chamada de processamento.
-
-Depois, podemos apresentar o valor total da compra.
-
-Essa é nossa saída.
-
-Podemos representar esse processo da seguinte maneira:
+Podemos organizar nosso raciocínio:
 
 ```text
 ENTRADA
@@ -72,20 +38,156 @@ SAÍDA
 R$ 34,00
 ```
 
-Perceba que ainda não precisamos escrever nenhuma linha de código para
-compreender o funcionamento desse programa.
+Na Hurtip, podemos representar esse processo utilizando variáveis:
+
+```hurtip
+// Informações dos produtos
+create precoSuco = 8
+create quantidadeSuco = 2
+create precoPao = 6
+create precoQueijo = 12
+
+// Processamento
+create total = (precoSuco * quantidadeSuco) + precoPao + precoQueijo
+
+// Saída
+view("Total da compra: R$", total)
+```
+
+Resultado esperado:
+
+```text
+Total da compra: R$ 34
+```
+
+Utilizamos `create` para armazenar informações, realizamos operações matemáticas
+e utilizamos `view()` para apresentar o resultado.
+
+Experimente alterar os preços e a quantidade de sucos. Antes de executar, tente
+calcular mentalmente o resultado.
+
+## Realizando operações matemáticas
+
+Na Hurtip, podemos utilizar diferentes operadores para realizar cálculos:
+
+| Operador | Operação      | Exemplo |
+| -------- | ------------- | ------- |
+| `+`      | Adição        | `8 + 2` |
+| `-`      | Subtração     | `8 - 2` |
+| `*`      | Multiplicação | `8 * 2` |
+| `/`      | Divisão       | `8 / 2` |
+
+Podemos utilizar parênteses para organizar nossos cálculos e indicar quais
+operações devem ser realizadas primeiro.
+
+Experimente comparar:
+
+```hurtip
+view(2 + 3 * 4)
+view((2 + 3) * 4)
+```
+
+Por que os resultados são diferentes?
+
+## Recebendo informações do usuário
+
+Até agora, definimos as informações diretamente no código.
+
+Mas imagine que queremos permitir que uma pessoa forneça suas próprias
+informações durante a execução do programa.
+
+Na Hurtip, podemos utilizar `read()`:
+
+```hurtip
+// Receber uma informação
+create nome = read("Digite seu nome: ")
+
+// Apresentar o resultado
+view("Olá,", nome)
+```
+
+Agora o resultado depende da informação fornecida pelo usuário.
+
+Também podemos utilizar `write()` para apresentar informações sem adicionar
+automaticamente uma quebra de linha.
+
+```hurtip
+write("Digite seu nome: ")
+create nome = read()
+
+view("Bem-vindo,", nome)
+```
+
+| Função    | Responsabilidade                                       |
+| --------- | ------------------------------------------------------ |
+| `read()`  | Receber informações pelo terminal.                     |
+| `view()`  | Apresentar informações com quebra de linha.            |
+| `write()` | Apresentar informações sem quebra de linha automática. |
+
+## Todas as informações são iguais?
+
+Observe estas duas variáveis:
+
+```hurtip
+create preco = 8
+create produto = "Suco de laranja"
+```
+
+A primeira armazena um número. A segunda armazena um texto.
+
+Chamamos essas diferentes representações de tipos de dados (_data types_).
+
+| Tipo    | Significado  | Exemplo           |
+| ------- | ------------ | ----------------- |
+| Number  | Número       | `25`              |
+| String  | Texto        | `"Suco"`          |
+| Boolean | Valor lógico | `true` ou `false` |
+
+Na Hurtip, a função `read()` retorna um texto, mesmo quando digitamos números.
+
+Para utilizar esse texto em cálculos, precisamos convertê-lo em um valor
+numérico.
+
+Podemos utilizar a biblioteca `string`:
+
+```hurtip
+import "string"
+
+create entrada = read("Digite o preco: ")
+create preco = string.toNumber(entrada)
+
+view("Preco de duas unidades:", preco * 2)
+```
+
+Não precisamos conhecer todas as funcionalidades das bibliotecas agora. Basta
+compreender que podemos utilizar recursos existentes para realizar determinadas
+tarefas.
+
+Esse exemplo espera que o usuário informe um número válido.
+
+## Como outras linguagens recebem informações?
+
+Cada linguagem possui sua própria sintaxe e seus recursos para entrada e saída.
+
+| Linguagem              | Entrada    | Saída           |
+| ---------------------- | ---------- | --------------- |
+| Python                 | `input()`  | `print()`       |
+| JavaScript (navegador) | `prompt()` | `console.log()` |
+| C++                    | `std::cin` | `std::cout`     |
+| Hurtip                 | `read()`   | `view()`        |
+
+Esses recursos possuem particularidades, mas podemos utilizá-los para
+representar ideias semelhantes.
+
+Utilizar nomes de variáveis em inglês é uma convenção amplamente adotada.
+Durante nosso aprendizado, utilizaremos nomes e comentários em português para
+facilitar a compreensão.
 
 ## Toda entrada vem de um teclado?
 
 Imagine uma lâmpada que acende automaticamente quando o ambiente fica escuro.
 
-Ninguém precisa digitar uma informação para que ela funcione.
-
-Podemos utilizar um sensor para identificar a quantidade de luz presente no
-ambiente.
-
-O sistema recebe essa informação, verifica se o ambiente está escuro e decide se
-deve acender a lâmpada.
+Podemos utilizar um sensor para identificar a luminosidade do ambiente.
 
 ```text
 ENTRADA
@@ -100,117 +202,126 @@ SAÍDA
 Acender ou apagar a lâmpada
 ```
 
-Nesse exemplo, nossa entrada veio de um componente eletrônico e nossa saída foi
-uma ação no mundo físico.
+Nesse exemplo, nossa entrada vem de um componente eletrônico e nossa saída é uma
+ação no mundo físico.
 
-As entradas podem vir de diferentes lugares:
-
-- Um teclado.
-- Um sensor.
-- Uma câmera.
-- Um arquivo.
-- Outro programa.
-
-As saídas também podem assumir diferentes formas:
-
-- Uma mensagem na tela.
-- Um arquivo criado.
-- Um som.
-- Uma informação enviada para outro programa.
-- Um componente eletrônico acionado.
+| Possíveis entradas | Possíveis saídas               |
+| ------------------ | ------------------------------ |
+| Teclado            | Mensagem na tela               |
+| Sensor             | Componente eletrônico acionado |
+| Câmera             | Imagem processada              |
+| Arquivo            | Novo arquivo                   |
+| Outro programa     | Informação enviada             |
 
 A programação não está limitada ao que acontece dentro de uma tela.
 
 ## E se recebermos uma informação incorreta?
 
-Vamos voltar ao nosso exemplo do mercado.
+Vamos voltar ao mercado.
 
 Imagine que alguém informou uma quantidade negativa de sucos.
 
-```text
-Preço: R$ 8,00
-Quantidade: -2
-Total: R$ -16,00
+```hurtip
+create preco = 8
+create quantidade = -2
+
+view(preco * quantidade)
 ```
 
-Matematicamente, o cálculo está correto.
+Resultado:
 
-Mas esse resultado faz sentido para uma compra comum?
+```text
+-16
+```
 
-O programa executou suas instruções, porém recebeu uma informação que não
-deveria aceitar nessa situação.
+Matematicamente, o resultado está correto.
 
-Poderíamos verificar a quantidade antes de realizar o cálculo.
+Mas faz sentido comprar uma quantidade negativa de produtos?
 
-Esse processo é conhecido como validação.
+Precisamos verificar se as informações recebidas são adequadas antes de
+utilizá-las.
 
-Não basta saber o que fazer com uma informação. Também precisamos compreender
-quais informações fazem sentido dentro do problema que estamos resolvendo.
+Chamamos esse processo de validação (_validation_).
+
+No próximo capítulo, vamos conhecer instruções que nos permitem tomar decisões
+com base nessas informações.
 
 ## Experimente
 
 ### Desafio 01 — Quanto ainda posso gastar?
 
-Imagine que você foi ao mercado com R$ 50,00 e deseja saber quanto dinheiro
-ainda possui depois de escolher seus produtos.
+Imagine que você possui R$ 50,00 para realizar uma compra.
 
-Pense sobre:
+Desenvolva um programa que calcule o valor total dos produtos e informe quanto
+dinheiro restou.
 
-- Quais informações você precisa receber?
-- Quais cálculos precisa realizar?
-- Qual resultado precisa apresentar?
-- O que acontece se o valor da compra ultrapassar o dinheiro disponível?
+Você pode começar utilizando:
 
-Organize sua solução identificando a entrada, o processamento e a saída.
+```hurtip
+create orcamento = 50
+create preco = 8
+create quantidade = 3
+```
+
+Identifique a entrada, o processamento e a saída.
+
+O que aconteceria se a compra ultrapassasse o orçamento?
 
 ### Desafio 02 — Um ventilador inteligente
 
 Imagine que você deseja criar um ventilador que funciona automaticamente de
 acordo com a temperatura do ambiente.
 
+Pense sobre:
+
 - De onde viria a informação sobre a temperatura?
 - Como o sistema decidiria quando ligar o ventilador?
 - O que aconteceria quando a temperatura diminuísse?
 - E se o sensor deixasse de funcionar?
 
-Desenvolva suas próprias instruções.
+Organize suas instruções em português ou pseudocódigo.
 
 Não precisamos conhecer eletrônica para começar a pensar sobre o funcionamento
 desse sistema.
 
 ## Explore com a inteligência artificial
 
-Experimente apresentar suas soluções para uma inteligência artificial:
+Apresente sua solução para uma inteligência artificial:
 
-> Estou aprendendo sobre entrada, processamento e saída. Analise minha solução,
-> identifique quais informações são necessárias, quais instruções precisam ser
-> executadas e quais resultados devem ser produzidos. Questione possíveis
-> informações inválidas e me ajude a melhorar meu raciocínio sem entregar uma
-> solução pronta.
+> Estou aprendendo sobre entrada, processamento e saída. Analise minhas
+> instruções, identifique informações necessárias e possíveis valores inválidos.
+> Ajude-me a melhorar meu raciocínio sem entregar uma solução pronta.
 
 Se quiser continuar praticando:
 
-> Apresente situações do cotidiano em que eu precise identificar a entrada, o
-> processamento e a saída. Apresente uma situação por vez, aguarde minha
-> resposta e indique os pontos que posso melhorar. Aumente a dificuldade
-> conforme eu evoluir.
+> Apresente desafios envolvendo entrada, processamento e saída relacionados aos
+> meus interesses. Apresente um desafio por vez, aguarde minha resposta e
+> aumente a dificuldade conforme eu evoluir. Utilize a documentação da Hurtip
+> como referência para os exemplos em código.
 
-Experimente também pedir situações relacionadas a jogos, eletrônica, segurança
-ou qualquer outra área que desperte sua curiosidade.
+Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
+que precisar.
 
 ## Antes de continuar
 
-Um programa pode receber informações, executar instruções e produzir resultados.
+Aprendemos que um programa pode receber informações, executar instruções e
+produzir resultados.
+
+| Etapa                        | Responsabilidade                                  |
+| ---------------------------- | ------------------------------------------------- |
+| Entrada (_input_)            | Receber informações.                              |
+| Processamento (_processing_) | Executar instruções utilizando essas informações. |
+| Saída (_output_)             | Apresentar ou produzir um resultado.              |
 
 Mas nem sempre queremos executar as mesmas instruções para todas as informações
 recebidas.
 
-Lembra daquele dia em que sua mãe pediu para você ir ao mercado?
+Lembra da história do mercado?
 
-Dependendo dos produtos disponíveis, você precisaria tomar decisões diferentes.
+Dependendo dos produtos disponíveis, precisaríamos tomar decisões diferentes.
 
-No próximo capítulo, vamos explorar como podemos representar essas decisões
-dentro de um algoritmo.
+No próximo capítulo, vamos descobrir como representar essas decisões dentro de
+um programa.
 
 ---
 

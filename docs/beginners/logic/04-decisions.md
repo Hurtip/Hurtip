@@ -6,25 +6,18 @@ Se estiver chovendo, talvez leve um guarda-chuva. Se estiver com fome, procure
 algo para comer. Se a bateria do celular estiver acabando, procure um
 carregador.
 
-Em cada uma dessas situações, observamos uma condição antes de decidir o que
-fazer.
+Em cada situação, observamos uma condição antes de decidir o que fazer.
 
-Na programação, podemos utilizar um raciocínio semelhante.
+Na programação, utilizamos um raciocínio semelhante.
 
 ## Voltando ao mercado
 
 Lembra daquele dia em que sua mãe pediu para você comprar um suco de laranja?
 
-Vamos recuperar parte das instruções:
-
 > Se encontrar o suco da marca solicitada, compre. Caso contrário, procure um
 > suco de outra marca.
 
-Agora temos dois caminhos possíveis.
-
-A decisão depende de uma informação: a disponibilidade do produto.
-
-Podemos representar esse raciocínio da seguinte maneira:
+Agora temos dois caminhos possíveis:
 
 ```text
 O suco está disponível?
@@ -37,191 +30,227 @@ Comprar     Procurar outra
  o suco          marca
 ```
 
-Não precisamos executar todas as instruções. Executamos aquelas que correspondem
-à situação encontrada.
+Executamos apenas as instruções que correspondem à situação encontrada.
 
-Na programação, chamamos isso de estrutura condicional.
+Chamamos isso de estrutura condicional (_conditional statement_).
 
-## Verdadeiro ou falso?
+Na Hurtip, podemos representar essa decisão utilizando `if` e `else`:
+
+```hurtip
+create sucoDisponivel = true
+
+if (sucoDisponivel) {
+    view("Comprar o suco")
+} else {
+    view("Procurar outra marca")
+}
+```
+
+| Instrução | Significado                                      |
+| --------- | ------------------------------------------------ |
+| `create`  | Declara uma variável.                            |
+| `true`    | Representa verdadeiro.                           |
+| `false`   | Representa falso.                                |
+| `if`      | Executa instruções se a condição for verdadeira. |
+| `else`    | Executa instruções caso a condição seja falsa.   |
+| `view()`  | Apresenta informações no terminal.               |
+
+Os valores `true` e `false` são conhecidos como valores booleanos (_boolean
+values_).
+
+Experimente alterar `sucoDisponivel` para `false` e observe o resultado.
+
+## Comparando informações
 
 Imagine que precisamos responder à seguinte pergunta:
 
 > O suco custa menos de R$ 10,00?
 
-Se o suco custa R$ 8,00, a resposta é verdadeira.
+Se custa R$ 8,00, a resposta é verdadeira. Se custa R$ 12,00, a resposta é
+falsa.
 
-Se custa R$ 12,00, a resposta é falsa.
+Na Hurtip:
 
-Podemos representar essa condição em pseudocódigo:
+```hurtip
+create preco = 8
 
-```text
-SE preço < 10
-    Informar que o suco custa menos de 10 reais
-SENÃO
-    Informar que o suco custa 10 reais ou mais
+if (preco < 10) {
+    view("O suco custa menos de 10 reais")
+} else {
+    view("O suco custa 10 reais ou mais")
+}
 ```
 
-A expressão `preço < 10` representa uma comparação.
+A expressão `preco < 10` representa uma comparação.
 
-O resultado dessa comparação determina qual caminho será seguido.
+Existem diferentes operadores de comparação:
 
-Existem diferentes maneiras de comparar informações:
+| Operador | Significado      |
+| -------- | ---------------- |
+| `==`     | Igual a          |
+| `!=`     | Diferente de     |
+| `>`      | Maior que        |
+| `<`      | Menor que        |
+| `>=`     | Maior ou igual a |
+| `<=`     | Menor ou igual a |
 
-| Símbolo | Significado      |
-| ------- | ---------------- |
-| `==`    | Igual a          |
-| `!=`    | Diferente de     |
-| `>`     | Maior que        |
-| `<`     | Menor que        |
-| `>=`    | Maior ou igual a |
-| `<=`    | Menor ou igual a |
+Não confunda `=` com `==`. Na Hurtip, utilizamos `=` para atribuir um valor e
+`==` para comparar valores.
 
-Esses símbolos são utilizados na Hurtip e em diversas outras linguagens de
-programação, embora possam variar dependendo da linguagem.
+## Como outras linguagens representam condições?
 
-Não se preocupe em memorizá-los agora. Procure compreender o que cada comparação
-representa.
+Cada linguagem possui sua própria sintaxe, ou seja, sua maneira de escrever
+instruções.
+
+Observe como podemos representar uma mesma condição:
+
+| Linguagem  | Início da condição |
+| ---------- | ------------------ |
+| Python     | `if preco < 10:`   |
+| JavaScript | `if (preco < 10)`  |
+| C++        | `if (preco < 10)`  |
+| Hurtip     | `if (preco < 10)`  |
+
+Esses exemplos representam apenas o início da estrutura condicional.
+
+A maneira de escrever pode mudar, mas o raciocínio permanece semelhante.
+
+Utilizar nomes de variáveis em inglês é uma convenção amplamente adotada na
+programação. Durante nosso aprendizado, utilizaremos nomes e comentários em
+português para facilitar a compreensão.
 
 ## Podemos ter mais de dois caminhos?
 
-Imagine que você deseja desenvolver um sistema para controlar a temperatura de
-um ambiente.
+Imagine que precisamos controlar a temperatura de um ambiente.
 
-Podemos estabelecer algumas regras:
+| Temperatura     | Aquecedor | Ventilador |
+| --------------- | --------- | ---------- |
+| Abaixo de 20 °C | Ligado    | Desligado  |
+| De 20 a 28 °C   | Desligado | Desligado  |
+| Acima de 28 °C  | Desligado | Ligado     |
 
-- Abaixo de 20 graus, ligar o aquecedor.
-- Acima de 28 graus, ligar o ventilador.
-- Entre essas temperaturas, manter os dois desligados.
+Na Hurtip, podemos utilizar `else if` para verificar outra condição quando a
+anterior for falsa.
 
-Podemos organizar nossas instruções:
+```hurtip
+create temperatura = 30
 
-```text
-SE temperatura < 20
-    Desligar ventilador
-    Ligar aquecedor
-
-SENÃO SE temperatura > 28
-    Desligar aquecedor
-    Ligar ventilador
-
-SENÃO
-    Desligar aquecedor
-    Desligar ventilador
+// Verificar a temperatura do ambiente
+if (temperatura < 20) {
+    view("Desligar ventilador")
+    view("Ligar aquecedor")
+} else if (temperatura > 28) {
+    view("Desligar aquecedor")
+    view("Ligar ventilador")
+} else {
+    view("Desligar aquecedor")
+    view("Desligar ventilador")
+}
 ```
-
-Agora temos três caminhos possíveis.
-
-Perceba que também definimos o que deve acontecer com os equipamentos que não
-precisam funcionar.
 
 Imagine que o aquecedor estava ligado e a temperatura aumentou.
 
 Se apenas ligássemos o ventilador, sem desligar o aquecedor, poderíamos manter
 os dois equipamentos funcionando ao mesmo tempo.
 
-Uma pequena instrução que esquecemos pode produzir um comportamento diferente
-daquele que desejamos.
+Uma instrução esquecida pode produzir um comportamento indesejado.
+
+Neste exemplo, estamos apenas simulando as decisões. Nenhum equipamento real
+está sendo controlado.
 
 ## Cuidado com os limites
 
-Vamos imaginar que o suco custa exatamente R$ 10,00.
+Imagine que o suco custa exatamente R$ 10,00.
 
-Se nossa instrução fosse:
+Observe estas duas condições:
 
-```text
-SE preço < 10
-    Comprar o suco
-SENÃO
-    Não comprar
+```hurtip
+preco < 10
+preco <= 10
 ```
 
-O suco seria comprado?
+Qual delas permite comprar um produto que custa exatamente R$ 10,00?
 
-Não.
+| Preço    | `preco < 10` | `preco <= 10` |
+| -------- | ------------ | ------------- |
+| R$ 9,00  | Verdadeiro   | Verdadeiro    |
+| R$ 10,00 | Falso        | Verdadeiro    |
+| R$ 11,00 | Falso        | Falso         |
 
-Dez não é menor que dez.
+Acrescentamos apenas um símbolo, mas alteramos o comportamento da nossa solução.
 
-Mas imagine que nossa intenção fosse permitir a compra de produtos que custam
-até R$ 10,00.
-
-Nesse caso, precisaríamos utilizar outra comparação:
-
-```text
-SE preço <= 10
-    Comprar o suco
-SENÃO
-    Não comprar
-```
-
-Mudamos apenas um símbolo, mas alteramos o comportamento da nossa solução.
-
-Esses pequenos detalhes fazem diferença.
-
-Quando desenvolver suas próprias condições, experimente testar valores próximos
-dos limites que você estabeleceu.
+Ao desenvolver condições, experimente testar valores próximos aos limites
+estabelecidos.
 
 ## Experimente
 
-### Desafio 01 — Um elevador
-
-Imagine que você está desenvolvendo as instruções para controlar um elevador.
+### Desafio 01 — Controlando um elevador
 
 Uma pessoa está no terceiro andar e solicita o elevador.
 
-O que deveria acontecer se o elevador estivesse:
+O que deveria acontecer se o elevador estivesse no primeiro, no quinto ou no
+próprio terceiro andar?
 
-- No primeiro andar?
-- No quinto andar?
-- No próprio terceiro andar?
+Você pode começar utilizando:
 
-Organize suas condições e determine qual ação deveria ser executada em cada
-situação.
+```hurtip
+create andarAtual = 1
+create andarSolicitado = 3
+```
+
+Desenvolva as condições necessárias para decidir se o elevador deve subir,
+descer ou permanecer no mesmo andar.
 
 ### Desafio 02 — Quanto posso gastar?
 
 Imagine que você possui R$ 50,00 para realizar uma compra.
 
-Desenvolva instruções que apresentem uma mensagem diferente para cada situação:
+Desenvolva um programa que apresente uma mensagem diferente quando:
 
-- O valor da compra é menor que o dinheiro disponível.
-- O valor da compra é exatamente igual ao dinheiro disponível.
-- O valor da compra ultrapassa o dinheiro disponível.
+- O valor da compra for menor que o orçamento.
+- O valor for exatamente igual ao orçamento.
+- O valor ultrapassar o orçamento.
 
-Experimente utilizar pseudocódigo e teste suas instruções com diferentes
-valores.
+Experimente utilizar `if`, `else if` e `else`.
+
+Teste diferentes valores e compare os resultados com suas expectativas.
 
 ## Explore com a inteligência artificial
 
-Apresente suas condições para uma inteligência artificial e experimente
-perguntar:
+Apresente suas condições para uma inteligência artificial:
 
 > Estou aprendendo sobre estruturas condicionais. Analise minhas instruções,
 > identifique situações que não considerei e apresente valores que possam
-> revelar falhas nas minhas comparações. Não corrija imediatamente minha
-> solução. Permita que eu investigue e tente corrigir os problemas.
+> revelar falhas. Ajude-me a investigar sem entregar a correção imediatamente.
 
 Se quiser continuar praticando:
 
-> Apresente situações do cotidiano em que eu precise tomar decisões utilizando
-> condições e comparações. Apresente um desafio por vez, aguarde minha resposta
-> e indique o que posso melhorar. Aumente a dificuldade conforme eu evoluir.
+> Apresente desafios envolvendo condições e comparações. Apresente um desafio
+> por vez, aguarde minha resposta e aumente a dificuldade conforme eu evoluir.
+> Utilize a documentação da Hurtip como referência para os exemplos em código.
 
-Experimente também criar condições relacionadas a situações que você encontra no
-seu próprio dia a dia.
+Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
+que precisar.
 
 ## Antes de continuar
 
 Aprendemos que nossas instruções podem seguir diferentes caminhos dependendo das
 informações recebidas.
 
+| Estrutura | Comportamento                                                        |
+| --------- | -------------------------------------------------------------------- |
+| `if`      | Verifica uma condição.                                               |
+| `else if` | Verifica outra condição quando as anteriores são falsas.             |
+| `else`    | Define o que acontece quando nenhuma condição anterior é verdadeira. |
+
 Mas será que uma única condição é sempre suficiente?
 
 Imagine que você encontrou o suco no mercado, mas ele está vencido.
 
 Não basta verificar se o produto está disponível. Também precisamos verificar se
-ele está dentro da validade.
+está dentro da validade.
 
-Como podemos combinar essas duas condições?
+Como podemos combinar essas condições?
 
 É isso que vamos explorar no próximo capítulo.
 

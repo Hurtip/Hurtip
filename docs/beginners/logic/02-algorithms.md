@@ -5,12 +5,7 @@ Você já seguiu uma receita para preparar alguma coisa?
 Mesmo sem perceber, provavelmente já utilizou algo muito próximo de um
 algoritmo.
 
-Imagine que você deseja preparar um bolo, mas nunca fez isso antes.
-
-Você procura uma receita, separa os ingredientes e começa a seguir as
-instruções.
-
-Vamos imaginar uma receita simplificada:
+Imagine que você deseja preparar um bolo. Podemos organizar nossas instruções:
 
 1. Separar os ingredientes.
 2. Misturar os ingredientes.
@@ -19,32 +14,37 @@ Vamos imaginar uma receita simplificada:
 5. Colocar a forma no forno.
 6. Aguardar o tempo necessário.
 7. Verificar se o bolo está pronto.
-8. Retirar o bolo do forno quando estiver pronto.
+8. Retirar o bolo do forno.
 
-Agora imagine que algumas dessas instruções fossem executadas em uma ordem
-diferente.
+O que aconteceria se colocássemos a forma no forno antes de preparar a massa? E
+se esquecêssemos algum ingrediente?
 
-O que aconteceria se colocássemos a forma no forno antes de preparar a massa?
-
-E se esquecêssemos algum ingrediente?
-
-Na programação, a ordem das instruções também pode influenciar diretamente o
-resultado.
+Na programação, a ordem das instruções também influencia o resultado.
 
 ## Afinal, o que é um algoritmo?
 
-Um algoritmo é uma sequência organizada e finita de instruções para resolver um
-problema ou realizar determinada tarefa.
+Um algoritmo (_algorithm_) é uma sequência organizada e finita de instruções
+para resolver um problema ou realizar uma tarefa.
 
-Não precisamos de um computador ou de uma linguagem de programação para
-desenvolver um algoritmo.
+Não precisamos de um computador para desenvolver um algoritmo. Podemos utilizar
+palavras, desenhos, diagramas ou outras formas de representar nossas ideias.
 
-Podemos utilizar palavras, desenhos, diagramas ou qualquer outra forma que nos
-permita representar nossas instruções com clareza.
+Na Hurtip, podemos representar uma sequência simples de instruções:
 
-Uma receita não é necessariamente um programa de computador, mas existe uma
-relação interessante entre os dois: ambos podem descrever instruções para
-alcançar determinado resultado.
+```hurtip
+view("Separar os ingredientes")
+view("Preparar a massa")
+view("Colocar a massa na forma")
+view("Preaquecer o forno")
+view("Colocar a forma no forno")
+```
+
+A função `view()` apresenta informações no terminal.
+
+Nesse exemplo, o programa apenas apresenta as instruções da receita. Ele não
+prepara um bolo de verdade.
+
+Experimente alterar a ordem das linhas e observe o resultado.
 
 ## O computador sabe o que estamos pensando?
 
@@ -54,35 +54,26 @@ Você simplesmente diz:
 
 > Prepare um sanduíche para mim.
 
-Parece uma instrução simples, mas o robô sabe como preparar um sanduíche?
-
-Se ele ainda não possui instruções para realizar essa tarefa, precisaremos
-explicar o que deve fazer.
-
-Podemos começar assim:
+Se o robô ainda não conhece essa tarefa, precisaremos explicar o que deve fazer:
 
 1. Pegar duas fatias de pão.
 2. Colocar uma fatia sobre um prato.
 3. Colocar uma fatia de queijo sobre o pão.
 4. Colocar a segunda fatia de pão sobre o queijo.
 
-Agora temos instruções mais específicas.
-
 Mas e se o pão tiver acabado?
 
-Lembra da situação do mercado que exploramos no capítulo anterior?
+Lembra da história do mercado?
 
 Novamente, encontramos uma situação que não estava prevista em nossas
 instruções.
 
-Desenvolver um algoritmo também envolve pensar sobre essas possibilidades.
+Desenvolver um algoritmo também envolve investigar essas possibilidades.
 
 ## Representando nossas instruções
 
-Podemos organizar nossas ideias de uma maneira que se aproxima da programação,
-mesmo sem utilizar uma linguagem específica.
-
-Veja este exemplo:
+Podemos organizar nosso raciocínio sem utilizar uma linguagem de programação
+específica.
 
 ```text
 INÍCIO
@@ -97,18 +88,55 @@ INÍCIO
 FIM
 ```
 
-Essa forma de representar instruções é conhecida como pseudocódigo.
+Essa representação é conhecida como pseudocódigo (_pseudocode_).
 
-Não existe uma sintaxe universal para escrever pseudocódigo. Seu objetivo é
-facilitar a representação e a compreensão do nosso raciocínio.
+Não existe uma sintaxe universal para escrevê-lo. Seu objetivo é facilitar a
+organização e a compreensão das nossas instruções.
 
-Por enquanto, não se preocupe em memorizar palavras como `SE` ou `SENÃO`.
+Na Hurtip, podemos representar esse mesmo raciocínio:
 
-Vamos explorar essas decisões nos próximos capítulos.
+```hurtip
+// Simular a disponibilidade do pão
+create temPao = true
+
+if (temPao) {
+    view("Preparar o sanduíche")
+} else {
+    view("O pão acabou")
+}
+```
+
+Não se preocupe em compreender todas essas instruções agora. Vamos explorá-las
+nos próximos capítulos.
+
+Observe apenas como uma informação pode determinar qual instrução será
+executada.
+
+## Um mesmo raciocínio, diferentes linguagens
+
+Cada linguagem de programação possui sua própria sintaxe, ou seja, sua maneira
+de escrever instruções.
+
+Observe como podemos apresentar uma mensagem:
+
+| Linguagem  | Instrução             |
+| ---------- | --------------------- |
+| Python     | `print("Olá")`        |
+| JavaScript | `console.log("Olá")`  |
+| C++        | `std::cout << "Olá";` |
+| Hurtip     | `view("Olá")`         |
+
+A maneira de escrever muda, mas nossa intenção continua sendo a mesma.
+
+Durante nosso aprendizado, utilizaremos nomes de variáveis e comentários em
+português, embora utilizar nomes em inglês seja uma convenção amplamente adotada
+na programação.
+
+O mais importante agora é compreender o raciocínio por trás das instruções.
 
 ## Existe apenas um algoritmo para cada problema?
 
-Imagine que existem cinco cartões sobre uma mesa:
+Imagine cinco cartões sobre uma mesa:
 
 ```text
 12     7     25     3     18
@@ -116,29 +144,35 @@ Imagine que existem cinco cartões sobre uma mesa:
 
 Seu objetivo é encontrar o maior número.
 
-Você provavelmente conseguiu identificar a resposta apenas observando os
-cartões.
-
-Mas como explicaria ao computador o que fez?
+Você provavelmente identificou a resposta apenas observando os cartões. Mas como
+explicaria esse processo ao computador?
 
 Uma possibilidade seria:
 
 1. Considerar o primeiro número como o maior encontrado.
 2. Compará-lo com o próximo número.
-3. Se o próximo número for maior, guardar esse novo valor.
-4. Continuar comparando até verificar todos os cartões.
+3. Se encontrar um número maior, atualizar o valor guardado.
+4. Repetir até verificar todos os cartões.
 5. Apresentar o maior número encontrado.
+
+Podemos acompanhar esse raciocínio:
+
+| Número observado | Maior encontrado |
+| ---------------- | ---------------- |
+| 12               | 12               |
+| 7                | 12               |
+| 25               | 25               |
+| 3                | 25               |
+| 18               | 25               |
 
 Agora imagine que existissem cem cartões.
 
-Precisaríamos criar um algoritmo completamente diferente?
+Não precisaríamos criar um algoritmo completamente diferente. Poderíamos
+reutilizar as mesmas instruções.
 
-Não. Podemos aplicar as mesmas instruções a uma quantidade maior de cartões.
+Também poderíamos investigar outras estratégias para resolver o problema.
 
-Também podemos investigar outras maneiras de resolver esse problema.
-
-O importante é compreender por que nossas instruções funcionam e em quais
-situações podem ser utilizadas.
+O importante é compreender por que nossa solução funciona.
 
 ## Experimente
 
@@ -146,11 +180,7 @@ situações podem ser utilizadas.
 
 Imagine que você precisa ensinar um robô a preparar um copo de suco de laranja.
 
-Ele consegue executar ações simples, mas ainda não sabe preparar o suco.
-
-Crie uma sequência de instruções para ajudá-lo.
-
-Depois, leia suas próprias instruções e tente identificar:
+Crie uma sequência de instruções e investigue:
 
 - Existe alguma ação fora de ordem?
 - Alguma instrução depende de outra?
@@ -159,7 +189,7 @@ Depois, leia suas próprias instruções e tente identificar:
 
 ### Desafio 02 — Encontrando o menor número
 
-Utilize os mesmos cartões que apresentamos anteriormente:
+Utilize os mesmos cartões:
 
 ```text
 12     7     25     3     18
@@ -167,40 +197,38 @@ Utilize os mesmos cartões que apresentamos anteriormente:
 
 Dessa vez, seu objetivo é encontrar o menor número.
 
-Desenvolva suas próprias instruções.
+Você precisaria desenvolver um algoritmo completamente novo ou poderia
+aproveitar parte da solução anterior?
 
-Você precisaria criar uma solução completamente nova ou poderia aproveitar parte
-do algoritmo anterior?
-
-Experimente antes de continuar.
+Experimente representar suas instruções em português ou pseudocódigo.
 
 ## Explore com a inteligência artificial
 
-Você pode utilizar a inteligência artificial para investigar os algoritmos que
-desenvolveu.
+Apresente seu algoritmo para uma inteligência artificial:
 
-Experimente perguntar:
-
-> Estou aprendendo sobre algoritmos. Vou apresentar uma sequência de instruções
-> que desenvolvi. Simule sua execução, seguindo apenas as instruções que
-> escrevi. Identifique possíveis ambiguidades, erros na ordem das ações e
-> situações que não considerei. Ajude-me a melhorar meu algoritmo sem entregar
-> uma solução pronta.
+> Estou aprendendo sobre algoritmos. Simule a execução das minhas instruções,
+> identifique ambiguidades, erros na ordem das ações e situações que não
+> considerei. Ajude-me a melhorar meu raciocínio sem entregar uma solução
+> pronta.
 
 Se quiser continuar praticando:
 
-> Apresente desafios do cotidiano que eu possa resolver criando algoritmos em
-> linguagem natural ou pseudocódigo. Apresente um desafio por vez, aguarde minha
-> resposta e avalie meu raciocínio. Aumente a dificuldade conforme eu evoluir.
+> Apresente desafios do cotidiano que eu possa resolver utilizando algoritmos.
+> Apresente um desafio por vez, aguarde minha resposta e aumente a dificuldade
+> conforme eu evoluir. Utilize a documentação da Hurtip como referência caso
+> apresente exemplos em código.
 
 Questione as sugestões recebidas e experimente suas próprias soluções.
 
 ## Antes de continuar
 
-Um algoritmo pode começar com uma ideia escrita em um pedaço de papel.
+Aprendemos que podemos desenvolver algoritmos antes mesmo de escrever código.
 
-Não precisamos conhecer uma linguagem de programação para organizar nossas
-instruções, testar possibilidades e encontrar soluções.
+| Conceito     | Significado                                                           |
+| ------------ | --------------------------------------------------------------------- |
+| Algoritmo    | Sequência organizada de instruções para resolver um problema.         |
+| Pseudocódigo | Representação do raciocínio sem depender de uma linguagem específica. |
+| Sequência    | Ordem em que as instruções são executadas.                            |
 
 Mas existe algo que ainda precisamos investigar.
 
