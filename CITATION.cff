@@ -3,7 +3,8 @@ message: "If you use Hurtip in your research, please cite it as follows."
 title: "Hurtip"
 type: software
 authors:
-  - given-names: "Joao Vitor"
-version: "0.1.0-alpha.2"
+  - given-names: "João Vitor"
+version: "0.1.0-alpha.3"
+date-released: "2026-12-06"
 repository-code: "https://github.com/Hurtip/Hurtip"
 license: MIT
