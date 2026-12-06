@@ -6,7 +6,9 @@ on:
 
   push:
     branches:
-      - feature/binary-distribution
+      - "release/**"
+    tags:
+      - "v*"
 
   pull_request:
     branches:
@@ -14,6 +16,10 @@ on:
     paths:
       - ".github/workflows/release.yml"
       - "scripts/distribution/**"
+      - "CMakeLists.txt"
+      - "src/**"
+      - "include/**"
+      - "tests/**"
 
 permissions:
   contents: read
@@ -46,8 +52,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Configurar CMake
+      - name: Configurar CMake (Linux)
+        if: runner.os == 'Linux'
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Configurar CMake (Windows)
+        if: runner.os == 'Windows'
+        run: >
+          cmake -S . -B build
+          -A x64
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
 
       - name: Compilar Hurtip
         run: cmake --build build --config Release --parallel
