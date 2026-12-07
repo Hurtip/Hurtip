@@ -1,16 +1,23 @@
 # 02 — Vamos criar algo?
 
-Na etapa anterior, executamos nosso primeiro código em Hurtip.
+Agora que nosso computador está preparado, vamos colocar em prática o que
+aprendemos.
 
-Mas o que podemos fazer além de exibir mensagens no terminal?
+Abra o VS Code e vamos experimentar algumas ideias.
 
-Podemos criar jogos, ferramentas, automatizar tarefas e resolver problemas.
+## Criando nosso primeiro arquivo
 
-Vamos experimentar?
+Abra no VS Code a pasta onde você extraiu os arquivos da Hurtip.
 
-## Algumas linhas, várias possibilidades
+Crie um arquivo chamado:
 
-Observe:
+```text
+primeiro.hurtip
+```
+
+A extensão `.hurtip` identifica nossos arquivos de código.
+
+Escreva as seguintes instruções:
 
 ```hurtip
 view("Estou aprendendo programação")
@@ -18,17 +25,37 @@ view("Este é meu primeiro programa")
 view("O que posso criar com isso?")
 ```
 
-A função `view()` exibe informações no terminal.
+Como já vimos, utilizamos `view()` para apresentar informações no terminal.
 
-As mensagens aparecem na mesma ordem em que foram escritas, pois o computador
-está seguindo uma sequência de instruções.
+As mensagens serão apresentadas na mesma ordem em que escrevemos as instruções.
 
-Experimente modificar essa ordem. Antes de executar, tente prever o resultado.
+Salve o arquivo utilizando `Ctrl + S`.
 
-## Como podemos guardar informações?
+### Como executar nosso código?
 
-Podemos utilizar variáveis para armazenar informações e acessá-las em diferentes
-partes do programa.
+No VS Code, abra o menu **Terminal** e selecione **Novo Terminal**.
+
+Se estiver utilizando Windows:
+
+```powershell
+.\hurtip.exe primeiro.hurtip
+```
+
+Se estiver utilizando Linux:
+
+```bash
+./hurtip primeiro.hurtip
+```
+
+Agora experimente alterar as mensagens, adicionar outras ou modificar sua ordem.
+
+Antes de executar novamente, tente imaginar qual será o resultado.
+
+## Vamos guardar algumas informações?
+
+Lembra das variáveis que utilizamos durante os desafios de lógica?
+
+Vamos utilizá-las novamente:
 
 ```hurtip
 create name = "Maria"
@@ -38,33 +65,16 @@ view("Nome:", name)
 view("Idade:", age)
 ```
 
-| Elemento  | Responsabilidade       |
-| --------- | ---------------------- |
-| `create`  | Cria uma variável.     |
-| `name`    | Nome da variável.      |
-| `=`       | Atribui um valor.      |
-| `"Maria"` | Informação armazenada. |
-| `view()`  | Exibe informações.     |
+Experimente substituir essas informações pelas suas.
 
-Cada linguagem possui sua própria maneira de declarar variáveis.
+Utilizamos nomes de variáveis em inglês porque essa é uma prática comum na
+programação.
 
-| Linguagem  | Exemplo           |
-| ---------- | ----------------- |
-| Python     | `age = 25`        |
-| JavaScript | `let age = 25;`   |
-| C++        | `int age = 25;`   |
-| Hurtip     | `create age = 25` |
+Mas você também pode utilizar nomes em português.
 
-Utilizamos nomes em inglês por ser uma convenção comum na programação, mas você
-também pode utilizar nomes em português.
+O importante é escolher nomes que ajudem a entender o código.
 
-O importante é escolher nomes claros e manter a consistência.
-
-Experimente substituir as informações pelas suas.
-
-## Nem toda informação é igual
-
-Podemos armazenar diferentes tipos de valores:
+### Podemos guardar outras informações?
 
 ```hurtip
 create name = "Maria"
@@ -73,15 +83,11 @@ create temperature = 23.5
 create isActive = true
 ```
 
-| Tipo     | Exemplo           | Utilização              |
-| -------- | ----------------- | ----------------------- |
-| Texto    | `"Maria"`         | Nomes e mensagens.      |
-| Número   | `25` ou `23.5`    | Quantidades e cálculos. |
-| Booleano | `true` ou `false` | Verdadeiro ou falso.    |
+Aqui temos textos, números e valores booleanos.
 
-Observe que os textos estão entre aspas, enquanto os números e booleanos não.
+Lembra da diferença entre eles?
 
-Experimente:
+Experimente executar:
 
 ```hurtip
 view(10 + 5)
@@ -92,28 +98,9 @@ Os resultados foram iguais?
 
 Investigue o que aconteceu.
 
-## Podemos fazer cálculos?
+## Vamos fazer alguns cálculos?
 
-A Hurtip permite realizar operações matemáticas utilizando operadores.
-
-```hurtip
-create a = 10
-create b = 5
-
-view(a + b)
-view(a - b)
-view(a * b)
-view(a / b)
-```
-
-| Operador | Operação      | Resultado |
-| -------- | ------------- | --------: |
-| `+`      | Adição        |        15 |
-| `-`      | Subtração     |         5 |
-| `*`      | Multiplicação |        50 |
-| `/`      | Divisão       |         2 |
-
-Também podemos armazenar o resultado de um cálculo:
+Lembra da nossa calculadora de compras?
 
 ```hurtip
 create price = 20
@@ -130,11 +117,24 @@ Resultado esperado:
 Total: 60
 ```
 
-Experimente calcular o preço de cinco produtos que custam 12 reais cada.
+Agora tente acrescentar novas informações.
+
+- Qual é o valor disponível para a compra?
+- Quanto dinheiro vai sobrar?
+- O valor da compra ultrapassa o orçamento?
+
+Você já conhece as instruções necessárias para desenvolver essas
+funcionalidades.
+
+Consulte os capítulos anteriores caso precise.
 
 ## E se o programa conversasse com você?
 
-Podemos receber informações durante a execução utilizando `read()`.
+Até agora, estamos escrevendo diretamente os valores das nossas variáveis.
+
+Mas podemos permitir que outra pessoa informe esses valores.
+
+Lembra da função `read()`?
 
 ```hurtip
 create name = read("Qual é seu nome? ")
@@ -144,23 +144,28 @@ view("Nome:", name)
 view("Cidade:", city)
 ```
 
-O programa aguarda que você digite uma informação e pressione Enter.
+Execute o programa e responda às perguntas.
 
-| Função   | Responsabilidade    |
-| -------- | ------------------- |
-| `read()` | Recebe informações. |
-| `view()` | Exibe informações.  |
+Agora experimente acrescentar outras:
 
-A função `read()` retorna texto, mesmo quando digitamos um número. Para realizar
-cálculos com esse valor, precisamos convertê-lo para um número.
+- Qual é seu jogo favorito?
+- O que você gosta de fazer?
+- O que gostaria de aprender?
 
-Que outras perguntas você poderia adicionar?
+Lembre-se de que `read()` recebe informações como texto, mesmo quando digitamos
+números.
 
-[Explore entrada, processamento e saída](logic/03-input-process-output.md).
+[Relembre entrada, processamento e saída](logic/03-input-process-output.md).
 
-## Como um programa toma decisões?
+## Vamos criar um jogo de perguntas?
 
-Imagine um jogo que precisa verificar se uma resposta está correta.
+Agora podemos reunir alguns dos conhecimentos que desenvolvemos até aqui.
+
+Imagine um jogo que apresenta perguntas e verifica nossas respostas.
+
+Crie um arquivo chamado `quiz.hurtip`.
+
+Vamos começar com apenas uma pergunta:
 
 ```hurtip
 create answer = read("Quanto é 5 + 5? ")
@@ -172,168 +177,71 @@ if (answer == "10") {
 }
 ```
 
-Estamos utilizando uma estrutura condicional.
+Como já vimos, utilizamos `if` e `else` para tomar decisões.
 
-| Elemento | Responsabilidade                   |
-| -------- | ---------------------------------- |
-| `if`     | Verifica uma condição.             |
-| `==`     | Compara dois valores.              |
-| `else`   | Executa quando a condição é falsa. |
+Estamos comparando a resposta com `"10"` porque `read()` retorna texto.
 
-Comparamos a resposta com `"10"` entre aspas porque `read()` retorna texto.
+Execute o programa e experimente responder corretamente e incorretamente.
 
-Experimente fornecer respostas diferentes e observe o comportamento.
+## Podemos adicionar uma pontuação?
 
-[Explore como um programa toma decisões](logic/04-decisions.md).
-
-## Precisamos escrever a mesma coisa várias vezes?
-
-Imagine que precisamos exibir mil números.
-
-Em vez de escrever uma instrução para cada número, podemos utilizar uma
-estrutura de repetição, também conhecida como loop.
+Vamos criar uma variável para guardar os pontos do jogador.
 
 ```hurtip
-create counter = 1
+create score = 0
 
-while (counter <= 5) {
-    view(counter)
-    counter = counter + 1
+create answer = read("Quanto é 5 + 5? ")
+
+if (answer == "10") {
+    view("Resposta correta!")
+    score = score + 1
+} else {
+    view("Resposta incorreta!")
 }
+
+view("Pontuação:", score)
 ```
 
-Resultado esperado:
+Quando o jogador acerta, acrescentamos um ponto à variável `score`.
 
-```text
-1
-2
-3
-4
-5
-```
+O que aconteceria se acrescentássemos mais perguntas?
 
-O `while` repete as instruções enquanto sua condição for verdadeira.
+## E se quisermos criar várias perguntas?
 
-A cada repetição, adicionamos uma unidade ao contador. Quando ele ultrapassa 5,
-a repetição termina.
+Poderíamos escrever novamente todas as instruções para cada pergunta.
 
-Experimente alterar o limite, o valor inicial ou a quantidade adicionada.
+Mas lembra das funções?
 
-Se a condição nunca deixar de ser verdadeira, o programa poderá executar
-indefinidamente. No terminal, você pode interrompê-lo com `Ctrl+C`.
-
-[Explore padrões e repetições](logic/06-repetition.md).
-
-## E quando nosso código começa a crescer?
-
-Podemos organizar instruções em funções e reutilizá-las sempre que necessário.
+Podemos reutilizar as mesmas instruções sem precisar escrevê-las várias vezes.
 
 ```hurtip
-function greet(name) {
-    view("Olá,", name)
+function ask(question, expected) {
+    create answer = read(question)
+
+    if (answer == expected) {
+        view("Resposta correta!")
+        return 1
+    } else {
+        view("Resposta incorreta!")
+        return 0
+    }
 }
-
-greet("Maria")
-greet("Pedro")
 ```
 
-Resultado esperado:
+Nossa função recebe duas informações:
 
-```text
-Olá, Maria
-Olá, Pedro
-```
+- `question`: a pergunta que será apresentada.
+- `expected`: a resposta que esperamos receber.
 
-Também podemos criar funções que devolvem resultados:
+Quando o jogador acerta, a função devolve `1`.
 
-```hurtip
-function sum(a, b) {
-    return a + b
-}
+Quando erra, devolve `0`.
 
-create result = sum(10, 5)
+Agora podemos utilizar essa função para criar várias perguntas.
 
-view(result)
-```
+## Juntando nossas instruções
 
-Resultado esperado:
-
-```text
-15
-```
-
-| Elemento   | Responsabilidade                |
-| ---------- | ------------------------------- |
-| `function` | Declara uma função.             |
-| `sum`      | Nome da função.                 |
-| `a, b`     | Parâmetros que recebem valores. |
-| `return`   | Devolve um resultado.           |
-
-Experimente modificar a função para realizar uma multiplicação.
-
-## E se dividirmos o problema?
-
-Imagine uma ferramenta que calcula o preço total de uma compra.
-
-Podemos dividir o problema em três responsabilidades:
-
-```text
-Obter informações
-        |
-Calcular o total
-        |
-Apresentar o resultado
-```
-
-Em Hurtip:
-
-```hurtip
-function calculateTotal(price, quantity) {
-    return price * quantity
-}
-
-function showResult(total) {
-    view("Valor total:", total)
-}
-
-create price = 15
-create quantity = 4
-
-create total = calculateTotal(price, quantity)
-
-showResult(total)
-```
-
-Resultado esperado:
-
-```text
-Valor total: 60
-```
-
-Uma função realiza o cálculo e outra apresenta o resultado.
-
-Separar responsabilidades facilita a compreensão, a investigação de problemas e
-a reutilização do código.
-
-Mas não precisamos criar uma função para absolutamente tudo. A organização deve
-facilitar nosso trabalho, não criar complexidade desnecessária.
-
-[Explore a decomposição de problemas](logic/07-decomposition.md).
-
-## Vamos criar nosso primeiro jogo?
-
-Vamos reunir alguns dos conceitos que aprendemos em um jogo de perguntas e
-respostas.
-
-Nosso programa precisa:
-
-1. Apresentar uma pergunta.
-2. Receber uma resposta.
-3. Verificar se está correta.
-4. Atualizar a pontuação.
-5. Exibir o resultado final.
-
-Crie um arquivo chamado `quiz.hurtip`:
+Vamos reunir tudo em um único programa:
 
 ```hurtip
 function ask(question, expected) {
@@ -359,124 +267,106 @@ score = score + ask("Quanto é 10 - 4? ", "6")
 view("Pontuação final:", score)
 ```
 
-Execute a partir do diretório da Hurtip:
+Salve e execute o arquivo `quiz.hurtip`.
 
-```bash
-./build/hurtip quiz.hurtip
+No Windows:
+
+```powershell
+.\hurtip.exe quiz.hurtip
 ```
 
-Se o arquivo estiver em outro diretório, ajuste o caminho.
+No Linux:
 
-### Como nosso jogo funciona?
+```bash
+./hurtip quiz.hurtip
+```
 
-| Elemento      | Responsabilidade                      |
-| ------------- | ------------------------------------- |
-| `ask()`       | Apresenta e verifica uma pergunta.    |
-| `read()`      | Recebe a resposta.                    |
-| `if` e `else` | Verificam se a resposta está correta. |
-| `return`      | Devolve a pontuação da pergunta.      |
-| `score`       | Armazena os pontos acumulados.        |
-| `view()`      | Exibe mensagens e resultados.         |
+Você acabou de reunir variáveis, funções, condições, operações matemáticas e
+entrada e saída de informações em um único programa.
 
-Agora jogue e observe o comportamento do programa.
-
-Não precisa compreender tudo de primeira. Volte aos exemplos anteriores e
-investigue cada parte.
+Tudo aquilo que aprendemos separadamente começa a fazer sentido quando juntamos
+as instruções.
 
 ## Agora o projeto é seu
 
-O que você gostaria de modificar?
+O que você gostaria de acrescentar ao jogo?
 
-- Adicionar perguntas sobre um assunto que conhece.
-- Alterar o sistema de pontuação.
-- Criar níveis de dificuldade.
-- Exibir mensagens diferentes conforme o resultado.
+- [ ] Adicionar novas perguntas.
+- [ ] Criar perguntas sobre jogos, música ou tecnologia.
+- [ ] Alterar o sistema de pontuação.
+- [ ] Mostrar uma mensagem quando o jogador acertar tudo.
+- [ ] Criar níveis de dificuldade.
+- [ ] Permitir que o jogador tente novamente.
 
-Antes de escrever código, pense sobre quais partes precisam mudar e quais
-informações serão necessárias.
+Escolha uma ideia e comece experimentando.
 
-Não precisa encontrar todas as respostas sozinho. O importante é participar das
-decisões.
+Antes de modificar o código, pense:
 
-## Onde a IA entra nisso?
+1. Quais informações preciso guardar?
+2. Quais instruções preciso modificar?
+3. Qual resultado espero encontrar?
 
-Você pode utilizar a inteligência artificial para compreender o código e
-explorar novas funcionalidades.
+Não precisa acrescentar tudo de uma vez.
 
-Experimente perguntar:
+## Algo não funcionou?
 
-> Estou aprendendo programação com a Hurtip. Explique este código utilizando
-> exemplos simples que eu possa executar e modificar.
+Lembra de quando aprendemos a investigar erros?
 
-Se quiser desenvolver uma funcionalidade:
+Observe o resultado, descubra qual parte do código pode estar causando o
+problema e altere uma coisa de cada vez.
 
-> Ajude-me a identificar quais partes do programa precisam mudar. Quero
-> desenvolver uma parte de cada vez e compreender as decisões.
+[Relembre como investigar erros](logic/08-logical-errors.md).
 
-Forneça a [documentação da Hurtip](../language-reference.md) para que a IA
-conheça os recursos disponíveis.
+## Podemos criar com a ajuda da IA?
 
-A IA também pode cometer erros. Questione suas sugestões, execute o código e
-observe os resultados.
+Experimente apresentar seu jogo para uma inteligência artificial:
 
-Vamos explorar isso com mais detalhes na próxima etapa.
+> Estou desenvolvendo um jogo de perguntas utilizando a Hurtip. Quero
+> acrescentar uma nova funcionalidade. Ajude-me a identificar quais instruções
+> precisam mudar e explique o motivo. Quero participar das decisões e
+> compreender o código que estou criando.
 
-## Ainda não sabe o que criar?
+Forneça a [documentação da Hurtip](../language-reference.md) como referência.
 
-| Projeto               | O que podemos explorar? |
-| --------------------- | ----------------------- |
-| Calculadora           | Operações matemáticas.  |
-| Jogo de perguntas     | Condições e funções.    |
-| Tabuada               | Repetições e cálculos.  |
-| Conversor de medidas  | Funções e operações.    |
-| Gerador de mensagens  | Textos e variáveis.     |
-| Controle de pontuação | Variáveis e condições.  |
+Questione as sugestões, experimente e observe os resultados.
 
-Você também pode utilizar seus conhecimentos em música, eletrônica, matemática,
-design ou outras áreas para imaginar novos projetos.
+## Quer criar outra coisa?
 
-Não precisa ter uma grande ideia. Um problema do cotidiano pode ser um ótimo
-começo.
+Você não precisa continuar desenvolvendo o jogo de perguntas.
 
-[Explore os desafios de raciocínio lógico](logic/09-challenges.md).
+Pode explorar outras ideias:
 
-## O que aprendemos?
+| Projeto              | O que podemos utilizar? |
+| -------------------- | ----------------------- |
+| Calculadora          | Variáveis e operações.  |
+| Tabuada              | Repetições e cálculos.  |
+| Contador de pontos   | Variáveis e condições.  |
+| Conversor de medidas | Funções e operações.    |
+| Gerador de mensagens | Textos e variáveis.     |
 
-| Conceito         | O que permite fazer?                 |
-| ---------------- | ------------------------------------ |
-| Variáveis        | Armazenar informações.               |
-| Tipos de valores | Representar diferentes informações.  |
-| Operadores       | Realizar cálculos e comparações.     |
-| Entrada e saída  | Interagir com o usuário.             |
-| Condições        | Tomar decisões.                      |
-| Repetições       | Repetir instruções.                  |
-| Funções          | Organizar e reutilizar código.       |
-| Decomposição     | Dividir problemas em partes menores. |
+Também pode recuperar algum dos projetos que imaginamos durante os capítulos de
+lógica.
 
-Mais importante do que memorizar instruções é compreender como podemos
-combiná-las para resolver problemas.
+[Explore os desafios anteriores](logic/09-challenges.md).
 
-Esses conceitos também estão presentes em outras linguagens de programação.
+## Continue criando
 
-## Quer explorar mais?
+Teve uma ideia diferente?
 
-- [Lógica de programação](logic/README.md).
-- [Referência da linguagem](../language-reference.md).
-- [Recursos implementados](../features.md).
-- [Entrada e saída de dados](../features/console-io.md).
-- [Sistema de módulos e bibliotecas](../modules.md).
+Experimente.
 
-Não precisa esperar até saber tudo para começar.
+Encontrou um problema?
 
-Experimente, desenvolva suas ideias e compartilhe suas descobertas com a
-comunidade.
+Investigue.
+
+Criou algo interessante?
+
+Compartilhe com a comunidade.
+
+Na próxima etapa, vamos explorar como utilizar a inteligência artificial para
+desenvolver nossos projetos enquanto aprendemos programação.
 
 ---
 
-**Explore. Questione. Experimente. Construa. Compartilhe.**
-
-**Etapa anterior:** [Por onde começar?](01-getting-started.md).
-
-**Próxima etapa:** [Aprendendo e criando com IA](03-learning-with-ai.md).
-
-[Voltar ao guia de aprendizado](README.md).
+[Anterior: Por onde começar?](01-getting-started.md) |
+[Próximo: Aprendendo e criando com IA](03-learning-with-ai.md)

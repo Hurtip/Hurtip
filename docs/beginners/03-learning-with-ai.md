@@ -1,161 +1,178 @@
 # 03 — Aprendendo e criando com IA
 
-Existe uma diferença entre pedir para a inteligência artificial criar um
-programa e aprender programação enquanto construímos esse programa com ela.
+E se pudéssemos aprender programação enquanto desenvolvemos nossas próprias
+ideias com a ajuda da IA?
 
-Podemos utilizar a IA para compreender conceitos, explorar ideias, investigar
-problemas e desenvolver nossos próprios projetos.
+Não precisamos escolher entre aprender a programar e utilizar inteligência
+artificial.
 
-Vamos experimentar?
-
-## Você não precisa saber tudo para começar
-
-Talvez você tenha uma ideia, mas ainda não saiba como desenvolvê-la.
-
-Experimente perguntar:
-
-> Estou começando a aprender programação. Tenho interesse em música, eletrônica
-> e tecnologia. Que pequenos projetos posso desenvolver enquanto aprendo lógica
-> de programação?
-
-Substitua esses interesses pelos seus.
-
-O conhecimento que você possui em outras áreas pode ser um ótimo ponto de
-partida.
+Podemos fazer as duas coisas.
 
 ## Quem está tomando as decisões?
 
-Imagine que queremos criar uma calculadora.
+Imagine que queremos criar um jogo.
 
 Poderíamos pedir:
 
-> Crie uma calculadora completa para mim.
+> Crie um jogo completo para mim.
 
-Ou experimentar outra abordagem:
+Mas também podemos experimentar outra abordagem:
 
-> Quero desenvolver uma calculadora enquanto aprendo programação. Ajude-me a
-> entender o problema, explorar possibilidades e participar das decisões.
+> Quero criar um jogo enquanto aprendo programação. Ajude-me a desenvolver uma
+> parte de cada vez e compreender as decisões.
 
-Nas duas situações, podemos utilizar a IA para escrever código. Na segunda,
-também participamos do raciocínio e da construção do programa.
+Nas duas situações, a IA pode escrever código.
 
-## Utilize a IA para aprender
+A diferença está na nossa participação.
 
-Observe:
+Queremos entender o que estamos criando, questionar as sugestões e desenvolver
+nossas próprias ideias.
 
-```hurtip
-create counter = 1
+## Não sabe o que criar?
 
-while (counter <= 5) {
-    view(counter)
-    counter = counter + 1
-}
-```
+O que você gosta de fazer?
 
-Ainda não compreendeu como a repetição funciona?
+Música, jogos, eletrônica, desenho, esportes?
 
-Experimente perguntar:
+Experimente conversar com a IA:
 
-> Explique esse código utilizando uma situação do cotidiano. Depois, apresente
-> um pequeno desafio para verificar se compreendi seu funcionamento.
+> Estou aprendendo programação e gosto de música. Quais pequenos projetos posso
+> desenvolver utilizando os conhecimentos que tenho até agora?
 
-Você também pode pedir explicações diferentes, exemplos práticos e exercícios
-progressivos.
+Substitua a música por algum assunto do seu interesse.
 
-Não precisamos utilizar a IA apenas para receber respostas. Podemos utilizá-la
-para desenvolver nosso raciocínio.
+Talvez você descubra uma ideia que ainda não havia imaginado.
 
-[Explore padrões e repetições](logic/06-repetition.md).
+## Antes de pedir código, faça perguntas
 
-## Antes do código, entenda o problema
+Lembra do jogo de perguntas que criamos anteriormente?
 
-Imagine que queremos desenvolver um programa para organizar nossos gastos.
+Imagine que queremos adicionar níveis de dificuldade.
 
-Podemos dividir o problema em pequenas responsabilidades:
+Antes de escrever código, podemos pensar:
 
-1. Receber informações sobre os gastos.
-2. Armazenar os valores.
-3. Calcular o total.
-4. Apresentar o resultado.
+- Como o jogador escolherá a dificuldade?
+- O que mudará entre os níveis?
+- As perguntas mais difíceis valerão mais pontos?
+- O jogador poderá mudar de dificuldade durante o jogo?
 
-Vamos começar pelo cálculo:
+Compartilhe suas ideias com a IA:
 
-```hurtip
-function calculateTotal(first, second) {
-    return first + second
-}
+> Quero adicionar níveis de dificuldade ao meu jogo. Ajude-me a explorar
+> diferentes possibilidades, mas ainda não escreva o código.
 
-create total = calculateTotal(25, 15)
+Compare as sugestões e escolha aquilo que faz mais sentido para o seu projeto.
 
-view("Total:", total)
-```
+Você também pode apresentar uma ideia diferente.
 
-Resultado esperado:
+## Uma coisa de cada vez
 
-```text
-Total: 40
-```
+Lembra de quando dividimos problemas em partes menores?
 
-Ainda não temos um programa completo, mas já conseguimos desenvolver,
-compreender e testar uma parte dele.
+Vamos utilizar essa mesma estratégia.
+
+Podemos desenvolver nosso sistema de dificuldade em pequenas etapas:
+
+1. Permitir que o jogador escolha uma dificuldade.
+2. Apresentar perguntas de acordo com a escolha.
+3. Definir a pontuação de cada nível.
+4. Testar o funcionamento do jogo.
+
+Comece pela primeira etapa.
 
 Experimente perguntar:
 
-> Ajude-me a dividir meu projeto em pequenas responsabilidades. Quero
-> desenvolver e testar uma parte de cada vez, sem criar complexidade
-> desnecessária.
+> Vamos desenvolver apenas a escolha da dificuldade. Quero entender e testar
+> essa parte antes de continuar.
 
-Essa estratégia é conhecida como decomposição de problemas.
+Funcionou?
 
-[Aprenda mais sobre decomposição](logic/07-decomposition.md).
+Agora podemos avançar para a próxima etapa.
 
-## Desenvolva uma parte de cada vez
-
-Podemos utilizar esta sequência como referência:
-
-```text
-Ideia
-  |
-Entender o problema
-  |
-Dividir responsabilidades
-  |
-Desenvolver uma pequena parte
-  |
-Entender e testar
-  |
-Decidir o próximo passo
-```
-
-Não precisamos seguir uma sequência rígida. Durante o desenvolvimento, podemos
-descobrir novas possibilidades e rever nossas decisões.
-
-O importante é compreender aquilo que estamos construindo.
+Assim, fica mais fácil compreender o código e identificar o que mudou.
 
 ## A IA conhece a Hurtip?
 
 Não necessariamente.
 
-A Hurtip é uma linguagem experimental. Uma ferramenta de IA pode não conhecer
-sua sintaxe, funcionalidades ou limitações.
+A Hurtip é uma linguagem experimental. A IA pode sugerir instruções, funções ou
+bibliotecas que ainda não existem.
 
-Por isso, forneça contexto:
+Por isso, precisamos fornecer algumas informações.
 
-- Documentação da linguagem.
-- Objetivo do projeto.
-- Código e estrutura dos arquivos.
-- Mensagens de erro.
-- Decisões tomadas durante o desenvolvimento.
+| Informação       | Por que fornecer?                        |
+| ---------------- | ---------------------------------------- |
+| Documentação     | Para conhecer os recursos da linguagem.  |
+| Código atual     | Para entender o que já criamos.          |
+| Objetivo         | Para entender o que queremos fazer.      |
+| Mensagem de erro | Para ajudar a investigar um problema.    |
+| Versão da Hurtip | Para considerar os recursos disponíveis. |
 
-Você pode utilizar este prompt:
+Experimente copiar e enviar a seguinte instrução no início de uma conversa com a
+IA:
 
-> Estou desenvolvendo um projeto com a linguagem Hurtip. Utilize a documentação
-> que vou fornecer como referência. Não invente funções, bibliotecas ou recursos
-> que não estejam documentados.
+Experimente copiar e enviar a seguinte instrução no início de uma conversa com a
+IA:
+
+> Estou começando a aprender programação e quero desenvolver meus próprios
+> projetos utilizando a Hurtip, uma linguagem experimental, independente e de
+> código aberto.
 >
-> Caso algum recurso necessário ainda não exista, explique a limitação e
-> apresente alternativas. Quero compreender as decisões tomadas durante o
-> desenvolvimento.
+> Utilize a documentação oficial como referência:
+>
+> - Repositório: https://github.com/Hurtip/Hurtip
+> - Referência da linguagem:
+>   https://github.com/Hurtip/Hurtip/blob/main/docs/language-reference.md
+> - Recursos implementados:
+>   https://github.com/Hurtip/Hurtip/blob/main/docs/features.md
+> - Módulos e bibliotecas:
+>   https://github.com/Hurtip/Hurtip/blob/main/docs/modules.md
+>
+> Considere que sou iniciante. Utilize uma linguagem simples, apresente exemplos
+> práticos e explique as decisões.
+>
+> Quero desenvolver uma parte de cada vez, participar das decisões e compreender
+> o código que estamos criando.
+>
+> Não invente funções, bibliotecas ou instruções. Se identificar alguma
+> limitação na linguagem, explique por que ela existe, quando for possível
+> verificar, e apresente alternativas.
+>
+> Também quero descobrir maneiras de colaborar com o projeto open source
+> enquanto aprendo.
+>
+> Caso identifique oportunidades de melhoria, recursos ausentes, possíveis bugs
+> ou dificuldades na documentação, apresente essas descobertas e sugira como
+> posso contribuir de acordo com meu nível de conhecimento.
+>
+> Diferencie problemas confirmados de possíveis problemas que ainda precisam ser
+> investigados.
+>
+> Caso não consiga acessar a documentação, solicite as informações necessárias
+> antes de continuar.
+
+## Aprender também é colaborar
+
+Durante seus experimentos, você poderá descobrir algo que ainda não existe na
+Hurtip.
+
+Talvez seja uma função, uma biblioteca, um recurso ou até mesmo uma explicação
+que poderia ser melhor.
+
+Que tal compartilhar essa descoberta com a comunidade?
+
+## Quando utilizar esse prompt?
+
+Você não precisa saber implementar uma solução para ajudar a identificar um
+problema.
+
+Enquanto você aprende, também pode ajudar a construir a linguagem que está
+utilizando.
+
+Você não precisa enviar essa instrução a cada mensagem. Utilize-a para
+apresentar a Hurtip à IA no início da conversa.
+
+## Conheça nossa documentação
 
 Documentação disponível:
 
@@ -163,142 +180,136 @@ Documentação disponível:
 - [Recursos implementados](../features.md).
 - [Sistema de módulos e bibliotecas](../modules.md).
 
-Fornecer contexto ajuda, mas não garante respostas corretas.
+Se a IA não conseguir acessar os links, compartilhe os trechos relevantes da
+documentação.
 
-## E se a IA estiver errada?
+## E se eu não entender o código?
 
-A IA pode sugerir códigos incorretos, interpretar mal um problema ou utilizar
-recursos inexistentes.
+Não precisa aceitar uma explicação que você não conseguiu compreender.
 
-Antes de aceitar uma solução, procure compreender:
+Experimente pedir:
 
-- Por que essa abordagem foi escolhida?
-- Existe uma solução mais simples?
-- Quais são suas limitações?
-- Como podemos verificar seu funcionamento?
+> Explique essa instrução utilizando um exemplo do cotidiano.
 
-Consulte a documentação, execute o código e compare os resultados.
+Ou:
 
-Você pode discordar de uma sugestão e explorar outro caminho.
+> Apresente um pequeno exemplo que eu possa executar e modificar.
 
-A decisão continua sendo sua.
+Você também pode pedir um desafio:
 
-## Funcionar é suficiente?
+> Faça algumas perguntas para descobrir se compreendi o funcionamento desse
+> código. Não apresente as respostas inicialmente.
 
-Imagine que desenvolvemos uma função para somar dois números:
+Questione quantas vezes precisar.
 
-```hurtip
-function sum(a, b) {
-    return a + b
-}
+## A IA também pode errar
 
-view(sum(10, 5))
-view(sum(0, 0))
-view(sum(-5, 10))
-view(sum(2.5, 1.5))
-```
+Imagine que adicionamos três níveis ao nosso jogo:
 
-Antes de executar, tente descobrir os resultados.
+- Fácil.
+- Médio.
+- Difícil.
 
-| Entrada   | Resultado esperado |
-| --------- | -----------------: |
-| 10 e 5    |                 15 |
-| 0 e 0     |                  0 |
-| -5 e 10   |                  5 |
-| 2.5 e 1.5 |                  4 |
+Testamos a opção fácil e tudo funcionou.
 
-Testar apenas uma situação não garante que nossa função esteja correta em todas
-as outras.
+Isso significa que o programa está funcionando corretamente em todas as
+situações?
 
-Experimente perguntar:
+Ainda não sabemos.
 
-> Quais situações ainda não considerei ao testar essa função? Explique o que
-> cada teste pode ajudar a verificar.
+| O que podemos testar?                    |
+| ---------------------------------------- |
+| Escolher o nível fácil.                  |
+| Escolher o nível médio.                  |
+| Escolher o nível difícil.                |
+| Digitar uma opção inexistente.           |
+| Pressionar Enter sem escolher uma opção. |
 
-## Prompts para explorar
+Lembra de quando investigamos situações que poderiam gerar comportamentos
+inesperados?
 
-Um prompt é uma instrução ou pergunta que fornecemos à IA.
+Podemos pedir ajuda à IA:
 
-Não existe uma fórmula obrigatória. Você pode conversar naturalmente e adaptar
-suas perguntas.
+> Quais situações ainda não considerei? Ajude-me a identificar possíveis
+> problemas antes de modificar o código.
 
-| Quero...             | Posso perguntar...                                    |
-| -------------------- | ----------------------------------------------------- |
-| Entender um conceito | Explique com um exemplo prático.                      |
-| Explorar uma ideia   | Quais possibilidades podemos investigar?              |
-| Resolver um problema | Como podemos dividi-lo em partes menores?             |
-| Aprender lógica      | Faça perguntas que me ajudem a encontrar uma solução. |
-| Organizar código     | Quais responsabilidades podemos separar?              |
-| Investigar um erro   | Ajude-me a compreender sua causa.                     |
-| Testar um programa   | Quais situações ainda não considerei?                 |
-| Avaliar uma solução  | Existe uma abordagem mais simples?                    |
+Não aceite uma solução apenas porque ela parece funcionar.
+
+Experimente e observe os resultados.
+
+## Cuidado com o que já funciona
+
+Imagine que nosso jogo está funcionando, mas queremos adicionar uma nova
+funcionalidade.
+
+A IA sugere várias alterações e, depois de aplicá-las, o sistema de pontuação
+deixa de funcionar.
+
+Como podemos evitar isso?
+
+- Guarde uma cópia do código que está funcionando.
+- Solicite apenas as alterações necessárias.
+- Entenda o que será modificado.
+- Teste novamente as funcionalidades anteriores.
+
+Experimente incluir esta instrução:
+
+> Preserve as funcionalidades que já estão funcionando. Antes de modificar o
+> código, explique quais partes precisam mudar e por quê.
+
+Adicionar algo novo não deveria significar perder aquilo que já construímos.
+
+Mais adiante, vamos conhecer ferramentas que ajudam a guardar e recuperar
+versões dos nossos projetos.
+
+## Algumas perguntas que podem ajudar
+
+Não existe uma maneira obrigatória de conversar com a IA.
+
+Utilize suas próprias palavras.
+
+| Quero...                  | Posso perguntar...                    |
+| ------------------------- | ------------------------------------- |
+| Entender uma instrução    | Por que precisamos dela?              |
+| Explorar uma ideia        | De quais maneiras podemos fazer isso? |
+| Simplificar um código     | Existe uma solução mais simples?      |
+| Investigar um erro        | Como podemos descobrir sua causa?     |
+| Testar uma funcionalidade | Quais situações ainda não considerei? |
+| Aprender um conceito      | Pode criar um desafio para mim?       |
+| Avaliar uma sugestão      | Quais são as vantagens e limitações?  |
 
 [Explore outras maneiras de utilizar a IA](using-ai.md).
 
-## Um desafio para você
-
-Volte ao jogo de perguntas e respostas que desenvolvemos anteriormente.
-
-Imagine que queremos adicionar níveis de dificuldade.
-
-Antes de solicitar código, pense:
-
-- Como o jogador escolherá a dificuldade?
-- O que mudará entre os níveis?
-- Como funcionará a pontuação?
-
-Compartilhe suas ideias com a IA:
-
-> Quero adicionar níveis de dificuldade ao meu jogo desenvolvido em Hurtip.
-> Ajude-me a explorar diferentes possibilidades antes de escrever código.
-
-Escolha uma abordagem, desenvolva uma pequena parte e teste o resultado.
-
-Você não precisa aceitar todas as sugestões.
-
-O projeto é seu.
-
 ## Nem toda resposta precisa vir da IA
 
-Também podemos consultar documentações, explorar outros projetos e conversar com
-pessoas.
+Explore documentações, conheça outros projetos e converse com pessoas.
 
-Durante seus experimentos, talvez você encontre um problema, desenvolva uma
-função interessante ou perceba que alguma biblioteca poderia oferecer novos
-recursos.
+Encontrou um problema na Hurtip? Sentiu falta de alguma funcionalidade? Teve uma
+ideia interessante?
 
-Compartilhe essas descobertas com a comunidade.
+Compartilhe com a comunidade.
 
-Com o apoio da documentação, da IA e de outros colaboradores, seu aprendizado
-poderá gerar uma contribuição real para a Hurtip.
+Suas descobertas também podem ajudar outras pessoas que estão aprendendo.
 
-Não precisa saber programar para ter algo a acrescentar.
+## Agora é com você
 
-## Experimente do seu jeito
+Escolha uma funcionalidade para acrescentar ao jogo que criamos anteriormente.
 
-Escolha um projeto ou uma funcionalidade que gostaria de desenvolver.
+- [ ] Adicionar níveis de dificuldade.
+- [ ] Permitir que o jogador tente novamente.
+- [ ] Criar diferentes sistemas de pontuação.
+- [ ] Permitir que o jogador escolha um assunto.
+- [ ] Desenvolver uma ideia própria.
 
-Entenda o problema, explore possibilidades, desenvolva pequenas partes, teste e
-compartilhe suas descobertas.
+Converse com a IA, explore possibilidades, escolha uma abordagem e comece
+experimentando.
 
-Se precisar de ideias, explore:
+A IA pode ajudar a escrever o código, mas o projeto continua sendo seu.
 
-- [Lógica de programação](logic/README.md).
-- [Desafios de raciocínio lógico](logic/09-challenges.md).
-- [Do raciocínio ao código](logic/10-from-logic-to-code.md).
-
-A IA é uma ferramenta de apoio. O conhecimento que você desenvolve durante o
-processo é seu.
-
-Na próxima etapa, vamos descobrir como investigar problemas quando alguma coisa
-não funciona.
+Na próxima etapa, vamos descobrir o que fazer quando alguma coisa não funciona
+como esperávamos.
 
 ---
 
-**Explore. Questione. Experimente. Construa. Compartilhe.**
-
-**Etapa anterior:** [Vamos criar algo?](02-first-program.md).
-
-**Próxima etapa:** [E quando o código não funciona?](04-debugging.md).
-
-[Voltar ao guia de aprendizado](README.md).
+[Anterior: Vamos criar algo?](02-first-program.md) |
+[Próximo: E quando o código não funciona?](04-debugging.md)
