@@ -4,14 +4,9 @@ Você escreveu um código, executou e alguma coisa não aconteceu como esperava.
 
 E agora?
 
-Encontrar problemas faz parte da programação, independentemente do seu nível de
-experiência.
+Não precisamos começar tudo novamente. Vamos descobrir o que aconteceu.
 
-Cada problema pode revelar alguma coisa que ainda não conhecemos.
-
-Vamos aprender a investigar.
-
-## O que aconteceu?
+## O terminal pode ajudar
 
 Observe:
 
@@ -21,311 +16,279 @@ create name = "Maria"
 view(nam)
 ```
 
+Consegue identificar o problema?
+
 Criamos uma variável chamada `name`, mas tentamos acessar `nam`.
 
-Para nós, pode parecer um pequeno erro de digitação. Para o computador, são dois
-nomes diferentes.
+Para o computador, são dois nomes diferentes.
 
-Experimente executar esse código, observar a mensagem apresentada pela Hurtip e
-corrigir o problema.
+Experimente executar esse código e observe a mensagem apresentada pela Hurtip.
 
-## O terminal pode estar tentando ajudar você
+Ao encontrar uma mensagem de erro, procure identificar:
 
-Quando encontrar uma mensagem de erro, procure identificar:
-
-- Qual arquivo estava sendo executado?
+- Qual arquivo apresenta o problema?
 - Existe alguma indicação de linha?
-- O que a mensagem está informando?
-- Em qual momento ocorreu o problema?
+- O que a mensagem está tentando informar?
 
-Nem sempre compreenderemos uma mensagem de erro imediatamente.
+Essas informações podem ajudar a descobrir por onde começar.
 
-Podemos consultar a documentação, pesquisar ou utilizar a IA para investigar seu
-significado.
+## E quando nenhuma mensagem de erro aparece?
 
-## Nem todo problema apresenta uma mensagem de erro
+Lembra do jogo de perguntas que criamos?
 
-Imagine que estamos calculando o total de uma compra:
+Imagine que queremos acrescentar um ponto sempre que o jogador acertar.
 
 ```hurtip
-create price = 20
-create quantity = 3
+create score = 0
+create answer = read("Quanto é 5 + 5? ")
 
-create total = price + quantity
+if (answer == "10") {
+    view("Resposta correta!")
+    score = score - 1
+}
 
-view("Total:", total)
+view("Pontuação:", score)
+```
+
+Ao responder corretamente, esperamos receber um ponto.
+
+Mas o resultado será:
+
+```text
+Resposta correta!
+Pontuação: -1
+```
+
+O programa executou normalmente, mas não fez aquilo que esperávamos.
+
+Consegue descobrir por quê?
+
+Como já vimos, nem todo erro impede a execução de um programa.
+
+[Relembre os erros de lógica](logic/08-logical-errors.md).
+
+## Vamos investigar nosso código?
+
+Imagine que nosso jogo possui várias perguntas, mas a pontuação final está
+incorreta.
+
+Como podemos descobrir em qual momento o problema acontece?
+
+Podemos utilizar `view()` para acompanhar as mudanças na pontuação.
+
+```hurtip
+create score = 0
+
+view("Pontuação inicial:", score)
+
+score = score + 1
+view("Primeira pergunta:", score)
+
+score = score - 1
+view("Segunda pergunta:", score)
+
+score = score + 1
+view("Terceira pergunta:", score)
 ```
 
 Resultado:
 
 ```text
-Total: 23
-```
-
-O programa executou normalmente, mas o resultado deveria ser 60.
-
-O problema está na lógica utilizada. Precisamos multiplicar os valores:
-
-```hurtip
-create total = price * quantity
-```
-
-Um programa executar sem erros não significa que esteja funcionando
-corretamente.
-
-## Que tipo de problema encontramos?
-
-| Tipo     | O que acontece?                                           |
-| -------- | --------------------------------------------------------- |
-| Sintaxe  | O código não respeita as regras da linguagem.             |
-| Execução | Um problema ocorre durante a execução.                    |
-| Lógica   | O programa executa, mas apresenta um resultado incorreto. |
-
-Essas categorias ajudam a identificar por onde começar uma investigação.
-
-[Explore os erros de lógica](logic/08-logical-errors.md).
-
-## Vamos observar o que acontece dentro do programa?
-
-Podemos utilizar `view()` para acompanhar os valores durante a execução.
-
-```hurtip
-create score = 0
-view("Pontuação inicial:", score)
-
-score = score + 10
-view("Depois de adicionar 10:", score)
-
-score = score + 5
-view("Depois de adicionar 5:", score)
-
-score = score - 3
-view("Depois de remover 3:", score)
-```
-
-Resultado esperado:
-
-```text
 Pontuação inicial: 0
-Depois de adicionar 10: 10
-Depois de adicionar 5: 15
-Depois de remover 3: 12
+Primeira pergunta: 1
+Segunda pergunta: 0
+Terceira pergunta: 1
 ```
 
-Agora conseguimos observar cada mudança e identificar em qual etapa um
-comportamento inesperado poderia acontecer.
+Agora conseguimos observar o que aconteceu em cada etapa.
 
-Essa prática faz parte da depuração de código, também conhecida como debugging.
+Em qual momento perdemos um ponto?
+
+Investigar o comportamento de um programa para encontrar e corrigir problemas
+faz parte de uma prática conhecida como depuração (_debugging_).
 
 ## Investigue uma parte de cada vez
 
-Imagine que um programa possui várias funções e apresenta um resultado
-incorreto.
+Lembra das funções que criamos?
 
-Em vez de investigar tudo de uma vez, podemos testar uma pequena parte:
+Podemos testar uma função separadamente para descobrir se ela está funcionando
+como esperamos.
+
+Imagine que criamos uma função para calcular a pontuação de um jogador:
 
 ```hurtip
-function calculateTotal(price, quantity) {
-    return price * quantity
+function calculateScore(correctAnswers, points) {
+    return correctAnswers * points
 }
 
-view(calculateTotal(10, 3))
-view(calculateTotal(5, 2))
-view(calculateTotal(0, 10))
+view(calculateScore(3, 2))
+view(calculateScore(5, 2))
+view(calculateScore(0, 2))
 ```
 
 Resultado esperado:
 
 ```text
-30
+6
 10
 0
 ```
 
-Estamos investigando apenas a função responsável pelo cálculo.
+Se os resultados estiverem corretos, podemos continuar investigando outras
+partes do programa.
 
-Se ela funciona nos casos testados, podemos investigar outras partes do
-programa.
+Não precisamos modificar tudo de uma vez.
 
-Essa estratégia está relacionada à
-[decomposição de problemas](logic/07-decomposition.md).
+## Funcionou! Mas será que está tudo certo?
 
-Também procure realizar uma mudança de cada vez.
+Imagine que nosso jogo possui três níveis de dificuldade:
 
-Se modificarmos várias partes simultaneamente, poderá ser difícil descobrir qual
-alteração resolveu ou introduziu um problema.
+- Fácil.
+- Médio.
+- Difícil.
 
-## Vamos investigar um problema?
+Testamos o primeiro nível e tudo funcionou.
 
-Observe:
+Mas e os outros?
 
-```hurtip
-create counter = 1
+| Situação                       | O que precisamos verificar?                     |
+| ------------------------------ | ----------------------------------------------- |
+| Escolher fácil                 | Apresenta perguntas fáceis?                     |
+| Escolher médio                 | Apresenta perguntas médias?                     |
+| Escolher difícil               | Apresenta perguntas difíceis?                   |
+| Digitar uma opção inexistente  | O programa sabe o que fazer?                    |
+| Pressionar Enter sem responder | O programa continua funcionando como esperamos? |
 
-while (counter <= 5) {
-    view(counter)
-    counter = counter + 2
-}
-```
+Antes de testar, pense sobre qual resultado você espera encontrar em cada
+situação.
 
-Nossa intenção é exibir todos os números de 1 até 5.
+Testar diferentes possibilidades ajuda a descobrir problemas que ainda não
+percebemos.
 
-Antes de executar, pense:
+## Vamos corrigir sem perder o que já funciona?
 
-- Qual é o valor inicial de `counter`?
-- Quanto adicionamos a cada repetição?
-- Quando a repetição termina?
-- Quais números serão exibidos?
+Imagine que encontramos um problema no sistema de pontuação.
 
-Execute, compare o resultado com sua expectativa e modifique apenas o
-necessário.
+Antes de modificar o código:
 
-Não precisa pedir uma solução imediatamente.
+1. Guarde uma cópia da versão que está funcionando.
+2. Identifique a parte que apresenta o problema.
+3. Modifique apenas o necessário.
+4. Execute novamente.
+5. Teste as outras funcionalidades.
 
-Experimente investigar.
+Se modificarmos várias partes ao mesmo tempo, pode ser difícil descobrir qual
+alteração resolveu ou criou um problema.
 
-## Onde a IA pode ajudar?
+Mais adiante, vamos conhecer ferramentas que facilitam esse processo.
 
-Em vez de simplesmente pedir que a IA corrija seu código, experimente:
+## Podemos investigar com a ajuda da IA?
 
-> Estou aprendendo programação com a Hurtip. Ajude-me a compreender a causa
-> deste problema antes de apresentar uma solução. Vamos investigar uma
-> possibilidade de cada vez.
+Como já vimos, a IA pode nos ajudar a compreender o código.
 
-Compartilhe o código, a mensagem de erro e o comportamento esperado.
+Mas, em vez de pedir uma correção completa, experimente perguntar:
 
-Se quiser tentar resolver sozinho:
+> Ajude-me a investigar este problema. Quero compreender sua causa antes de
+> modificar o código. Apresente uma possibilidade de cada vez.
 
-> Apresente uma pequena pista e aguarde minha tentativa antes de mostrar a
-> solução completa.
+Compartilhe algumas informações:
 
-Quando a IA sugerir uma correção, procure compreender:
+- O código que apresenta o problema.
+- A mensagem de erro, caso exista.
+- O resultado que você esperava.
+- O resultado que recebeu.
 
-- O que foi modificado e por quê?
-- A solução utiliza recursos disponíveis na Hurtip?
-- Existe algum impacto em outras partes do programa?
-- Como podemos verificar se o problema foi resolvido?
-
-Consulte a documentação e teste as sugestões.
-
-[Explore outras maneiras de utilizar a IA](using-ai.md).
-
-## Vamos testar situações diferentes?
-
-Observe esta função:
-
-```hurtip
-function doubleValue(value) {
-    return value * 2
-}
-
-view(doubleValue(5))
-view(doubleValue(0))
-view(doubleValue(-5))
-view(doubleValue(2.5))
-```
-
-Antes de executar, tente descobrir os resultados.
-
-Estamos utilizando diferentes tipos de valores para investigar o comportamento
-da mesma função.
-
-| Entrada | Resultado esperado |
-| ------- | -----------------: |
-| 5       |                 10 |
-| 0       |                  0 |
-| -5      |                -10 |
-| 2.5     |                  5 |
-
-Conseguir o resultado correto em um único teste não garante que a função esteja
-correta em todas as situações.
-
-Que outros valores você gostaria de testar?
-
-Esse hábito será importante quando começarmos a desenvolver bibliotecas.
-
-## E se o problema estiver na própria Hurtip?
-
-A Hurtip é experimental. Você poderá encontrar comportamentos inesperados,
-limitações ou funcionalidades que ainda precisam ser desenvolvidas.
-
-Nem todo problema estará necessariamente no seu código.
-
-Se encontrar algo estranho, reúna algumas informações:
-
-- O que estava tentando fazer?
-- Qual código permite reproduzir o problema?
-- Qual resultado esperava?
-- Qual resultado recebeu?
-- Qual versão da Hurtip estava utilizando?
-
-Sempre que possível, tente reproduzir o problema com um exemplo pequeno.
-
-[Compartilhe um problema com a Hurtip](https://github.com/Hurtip/Hurtip/issues).
-
-Não precisa saber como corrigir um problema para ajudar a identificá-lo.
-
-## Um caminho para investigar problemas
-
-Podemos utilizar estas etapas como referência:
-
-```text
-Observar o problema
-        |
-Entender o comportamento esperado
-        |
-Investigar possíveis causas
-        |
-Experimentar uma mudança
-        |
-Executar e comparar os resultados
-        |
-Compartilhar o que descobrimos
-```
-
-Não existe uma sequência obrigatória. Podemos voltar a qualquer etapa durante a
-investigação.
-
-O importante é compreender nossas decisões e seus resultados.
-
-## Um desafio para você
-
-Volte ao jogo de perguntas que desenvolvemos anteriormente.
+Quer tentar descobrir a solução por conta própria?
 
 Experimente:
 
-- Responder de maneiras diferentes.
-- Modificar a pontuação.
-- Alterar alguma condição.
-- Investigar comportamentos inesperados.
+> Apresente uma pequena pista e aguarde minha tentativa antes de mostrar a
+> solução.
 
-Tente identificar a causa de cada problema antes de solicitar uma solução.
+Quando receber uma sugestão, procure entender o que precisa mudar e por quê.
 
-Se descobrir alguma coisa interessante, compartilhe com a comunidade. Outra
-pessoa pode estar enfrentando a mesma dificuldade.
+## E se o problema estiver na Hurtip?
 
-## Quer explorar mais?
+Estamos utilizando uma linguagem experimental.
 
-- [Investigando erros e possibilidades](logic/08-logical-errors.md).
-- [Desafios de raciocínio lógico](logic/09-challenges.md).
-- [Referência da linguagem](../language-reference.md).
-- [Diagnósticos](../diagnostics.md).
-- [Testes](../testing.md).
-- [Issues da Hurtip](https://github.com/Hurtip/Hurtip/issues).
+Durante seus projetos, você poderá encontrar bugs, limitações ou recursos que
+ainda não existem.
 
-Encontrar um problema não significa que precisamos começar novamente.
+Mas isso não acontece apenas na Hurtip. Mesmo linguagens maduras, utilizadas há
+décadas, podem apresentar bugs e limitações.
 
-Significa que temos alguma coisa para investigar.
+Nenhuma linguagem de programação está livre de problemas.
 
-Na próxima etapa, vamos descobrir como organizar código que poderá ser
-reutilizado em diferentes programas.
+Mas como podemos descobrir se o problema está no nosso código ou na própria
+linguagem?
+
+Consulte a documentação e tente reproduzir o comportamento utilizando um código
+menor.
+
+Caso encontre um possível problema, reúna algumas informações:
+
+| Informação  | O que compartilhar?                        |
+| ----------- | ------------------------------------------ |
+| Versão      | Qual versão da Hurtip você utiliza?        |
+| Código      | Qual código permite reproduzir o problema? |
+| Expectativa | O que deveria acontecer?                   |
+| Resultado   | O que aconteceu?                           |
+| Sistema     | Está utilizando Windows ou Linux?          |
+
+Verifique também se alguém já compartilhou o mesmo problema.
+
+[Explore os problemas relatados na Hurtip](https://github.com/Hurtip/Hurtip/issues).
+
+Ainda não conseguiu identificar a causa?
+
+Compartilhe sua descoberta com a comunidade.
+
+Você não precisa saber corrigir um bug para ajudar a encontrá-lo.
+
+## Um caminho para investigar problemas
+
+```text
+O que aconteceu?
+       |
+O que deveria acontecer?
+       |
+Onde pode estar o problema?
+       |
+O que podemos testar?
+       |
+A mudança resolveu o problema?
+```
+
+Podemos repetir esse processo quantas vezes forem necessárias.
+
+## Agora é sua vez de investigar
+
+Volte ao jogo de perguntas que criamos.
+
+Experimente modificar alguma instrução e observe o que acontece.
+
+- [ ] Altere uma condição.
+- [ ] Modifique o cálculo da pontuação.
+- [ ] Utilize o nome incorreto de uma variável.
+- [ ] Experimente respostas inesperadas.
+- [ ] Identifique e corrija os problemas encontrados.
+
+Antes de pedir ajuda, tente descobrir o que está acontecendo.
+
+Se precisar, utilize a IA para receber pistas.
+
+## Encontrou algo interessante?
+
+Uma solução, um possível bug ou uma limitação?
+
+Compartilhe com a comunidade.
+
+Outra pessoa pode estar enfrentando a mesma dificuldade.
+
+Na próxima etapa, vamos descobrir como aproveitar o código que já criamos em
+outros projetos.
 
 ---
 
-**Explore. Questione. Experimente. Construa. Compartilhe.**
-
-**Etapa anterior:** [Aprendendo e criando com IA](03-learning-with-ai.md).
-
-**Próxima etapa:** [Criando código reutilizável](05-first-library.md).
-
-[Voltar ao guia de aprendizado](README.md).
+[Anterior: Aprendendo e criando com IA](03-learning-with-ai.md) |
+[Próximo: Criando código reutilizável](05-first-library.md)

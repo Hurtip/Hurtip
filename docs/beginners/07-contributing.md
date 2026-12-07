@@ -1,36 +1,42 @@
-# 07 — Você também pode fazer parte disso
+# 07 — Construa com a gente
 
-Talvez você esteja aprendendo lógica de programação, desenvolvendo seus
-primeiros programas ou explorando uma linguagem diferente.
+Até aqui, aprendemos a pensar sobre problemas, desenvolver programas, investigar
+erros, criar bibliotecas e compartilhar projetos.
 
-Independentemente de onde começou, você tem algo a acrescentar.
+Mas e se pudéssemos utilizar tudo isso para construir alguma coisa juntos?
 
-A Hurtip é um projeto open source, experimental e independente. Existem
-problemas para resolver, ideias para explorar e possibilidades que ainda não
-descobrimos.
+A Hurtip é um projeto open source, experimental e independente.
 
-Você também pode participar disso.
+Existem problemas para resolver, ideias para explorar e possibilidades que ainda
+não descobrimos.
+
+Você também pode fazer parte disso.
 
 ## Não precisa saber programar para contribuir
 
 Imagine que estamos desenvolvendo uma biblioteca de eletrônica.
 
-Uma pessoa que trabalha nessa área pode conhecer uma solução que ainda não foi
-considerada pelos desenvolvedores, mesmo sem saber programar.
+Uma pessoa que conhece eletrônica pode apresentar uma solução que ainda não foi
+considerada pelos desenvolvedores.
+
+Mesmo sem saber programar.
 
 Isso também acontece com matemática, música, design, mecânica e diversas outras
 áreas.
 
-A programação é uma ferramenta. O conhecimento que utilizamos para resolver
-problemas pode vir de qualquer lugar.
+A programação é uma ferramenta.
+
+O conhecimento que utilizamos para resolver problemas pode vir de qualquer
+lugar.
 
 Você pode contribuir:
 
 - Compartilhando ideias e conhecimentos.
-- Identificando problemas e sugerindo funcionalidades.
-- Melhorando documentações e exemplos.
-- Testando funcionalidades.
-- Desenvolvendo programas e bibliotecas.
+- Identificando problemas.
+- Sugerindo funcionalidades.
+- Melhorando a documentação.
+- Testando programas e bibliotecas.
+- Desenvolvendo novos recursos.
 - Ajudando outras pessoas a aprender.
 
 O que parece simples para você pode ser uma descoberta importante para outra
@@ -38,248 +44,421 @@ pessoa.
 
 ## Aprenda enquanto contribui
 
-Durante seu aprendizado, uma solução desenvolvida em um exercício pode dar
-origem a uma ferramenta, biblioteca ou funcionalidade.
+Lembra da biblioteca que desenvolvemos nos capítulos anteriores?
 
-Você também pode identificar erros nos materiais, sugerir desafios e
-compartilhar diferentes maneiras de resolver um problema.
+Ela poderia crescer, receber novas funções e ser utilizada por outros projetos.
 
-Não precisa concluir as trilhas para começar a colaborar.
+Durante seus estudos, você também poderá encontrar uma dificuldade, descobrir um
+bug ou perceber que alguma funcionalidade ainda não existe.
 
-- [Introdução à programação](README.md).
-- [Lógica de programação](logic/README.md).
+Essas descobertas podem dar origem a novas contribuições.
 
-## Como compartilhar uma ideia ou problema?
+Não precisa terminar todo o material para começar a colaborar.
+
+Você pode aprender enquanto ajuda a construir aquilo que está utilizando.
+
+## Encontrou um problema ou teve uma ideia?
 
 Utilizamos as Issues do GitHub para registrar problemas, propostas e discussões.
 
-Antes de abrir uma Issue, verifique se existe alguma discussão semelhante.
+Uma Issue pode começar com uma pergunta:
 
-Ao apresentar sua ideia, explique:
+- Por que esse código não funciona?
+- Podemos acrescentar essa funcionalidade?
+- Existe uma maneira mais simples de fazer isso?
+- Como podemos melhorar esta explicação?
 
-- O que estava tentando fazer?
-- Qual dificuldade encontrou?
-- O que gostaria que fosse possível?
-- Por que isso seria útil?
-
-Não precisa apresentar uma solução completa.
+Antes de criar uma Issue, verifique se alguém já compartilhou algo semelhante.
 
 [Explore as Issues da Hurtip](https://github.com/Hurtip/Hurtip/issues).
 
-## E se eu quiser desenvolver uma funcionalidade?
+Ao compartilhar sua descoberta, procure explicar o que estava tentando fazer e
+por que isso seria importante.
 
-Comece com uma pequena responsabilidade: uma função, um teste, uma biblioteca ou
-uma melhoria na documentação.
+Não precisa apresentar uma solução completa.
 
-Antes de desenvolver, converse com os responsáveis pelo projeto e procure
-compreender:
+## Não sabe com o que contribuir?
 
-- Qual problema precisa ser resolvido?
+Comece explorando aquilo que desperta sua curiosidade.
+
+| Se você gosta de... | Poderia explorar...                                  |
+| ------------------- | ---------------------------------------------------- |
+| Matemática          | Funções e bibliotecas matemáticas.                   |
+| Eletrônica          | Cálculos e ferramentas para circuitos.               |
+| Jogos               | Sistemas de pontuação e outras funcionalidades.      |
+| Cibersegurança      | Validação de informações e ferramentas de segurança. |
+| Organização         | Ferramentas para arquivos e diretórios.              |
+| Design              | Identidade visual e materiais da comunidade.         |
+| Educação            | Documentação, exemplos e desafios.                   |
+| Programação         | Funcionalidades, testes e bibliotecas.               |
+
+Essas são apenas algumas possibilidades.
+
+Talvez a Hurtip ainda não possua os recursos necessários para desenvolver sua
+ideia.
+
+Podemos investigar juntos o que precisa ser implementado.
+
+Uma limitação também pode ser uma oportunidade de contribuição.
+
+## Vamos escolher uma pequena contribuição?
+
+Imagine que encontramos uma explicação na documentação que poderia ser mais
+clara.
+
+Podemos começar por ela.
+
+Antes de modificar alguma coisa, procure compreender:
+
+- Qual problema queremos resolver?
 - Alguém já está trabalhando nisso?
-- Qual comportamento esperamos?
-- Como podemos testar a solução?
+- Qual resultado esperamos?
+- Como podemos verificar nossa contribuição?
 
-Isso evita trabalho duplicado e facilita a colaboração.
+Converse com a comunidade e compartilhe aquilo que pretende desenvolver.
 
-Assim como aprendemos na [decomposição de problemas](logic/07-decomposition.md),
-podemos dividir um projeto complexo em pequenas responsabilidades.
+Não precisamos resolver tudo de uma vez.
 
-Se a Hurtip ainda não possui os recursos necessários para sua ideia, compartilhe
-essa necessidade. Podemos investigar juntos o que precisa ser desenvolvido.
+Uma pequena contribuição também pode fazer diferença.
 
-## Vamos realizar uma contribuição?
+## Como podemos contribuir com um projeto open source?
 
-### 1. Crie um Fork
+No capítulo anterior, aprendemos a utilizar Git e GitHub para compartilhar
+nossos projetos.
 
-Um Fork é uma cópia de um repositório associada à sua conta no GitHub.
+Agora vamos utilizar essas ferramentas para colaborar com um projeto existente.
 
-Acesse o [repositório da Hurtip](https://github.com/Hurtip/Hurtip), selecione a
-opção Fork e crie sua cópia.
+Conheceremos três novos conceitos:
 
-Depois, clone o Fork:
+| Conceito     | O que permite fazer?                            |
+| ------------ | ----------------------------------------------- |
+| Fork         | Criar uma cópia de um repositório na sua conta. |
+| Branch       | Desenvolver alterações separadamente.           |
+| Pull Request | Apresentar suas alterações ao projeto original. |
+
+Vamos experimentar?
+
+## Criando nosso primeiro Fork
+
+Acesse o repositório da Hurtip:
+
+[Hurtip no GitHub](https://github.com/Hurtip/Hurtip).
+
+Procure a opção `Fork` e crie uma cópia do repositório na sua conta.
+
+Agora você possui sua própria cópia do projeto no GitHub.
+
+Podemos baixar essa cópia para o computador.
+
+Abra um terminal na pasta onde deseja guardar o projeto e execute:
 
 ```bash
 git clone https://github.com/SEU-USUARIO/Hurtip.git Hurtip-contribution
-
-cd Hurtip-contribution
 ```
 
 Substitua `SEU-USUARIO` pelo seu nome de usuário no GitHub.
 
-Se o diretório já existir, escolha outro nome.
+Depois:
 
-### 2. Crie uma branch
+```bash
+cd Hurtip-contribution
+```
 
-Uma branch permite desenvolver mudanças separadamente da linha principal do
-projeto.
+O comando `git clone` permite baixar um repositório Git para o computador.
+
+Abra a pasta `Hurtip-contribution` no VS Code.
+
+## Criando uma branch
+
+Imagine que queremos melhorar um exemplo na documentação.
+
+Podemos criar um espaço separado para desenvolver essa alteração.
 
 ```bash
 git switch -c docs/improve-example
 ```
 
-Agora você pode modificar os arquivos relacionados à sua contribuição.
+Acabamos de criar uma branch.
 
-### 3. Revise suas mudanças
+Uma branch permite desenvolver mudanças sem modificar diretamente a linha
+principal do projeto.
+
+Podemos imaginar algo assim:
+
+```text
+main
+  |
+  |-------------------->
+  |
+  └── docs/improve-example
+              |
+              └── Nossa contribuição
+```
+
+Agora podemos modificar os arquivos relacionados à nossa proposta.
+
+Antes de criar uma branch, consulte as orientações do projeto.
+
+Cada projeto pode possuir suas próprias convenções e formas de organização.
+
+## Vamos revisar o que modificamos?
+
+Como já aprendemos, podemos utilizar:
 
 ```bash
 git status
 git diff
 ```
 
-Observe o que foi modificado e selecione os arquivos que deseja registrar.
+Observe quais arquivos foram modificados e quais alterações realizamos.
 
-Por exemplo:
+Imagine que melhoramos um exemplo no capítulo sobre nossos primeiros programas.
 
 ```bash
 git add docs/beginners/02-first-program.md
 ```
 
-Ou, se estiver contribuindo com a trilha de lógica:
+Selecione apenas os arquivos relacionados à sua contribuição.
 
-```bash
-git add docs/beginners/logic/01-problem-solving.md
-```
-
-Selecione apenas os arquivos que realmente modificou.
-
-Revise o conteúdo selecionado:
+Depois, revise:
 
 ```bash
 git diff --staged
+```
+
+Também podemos verificar alguns problemas de formatação nas alterações:
+
+```bash
 git diff --staged --check
 ```
 
-### 4. Registre e envie sua contribuição
+Tudo certo?
+
+## Registrando nossa contribuição
+
+Vamos criar um commit:
 
 ```bash
 git commit -m "docs: improve beginner programming example"
+```
 
+Utilizamos `docs:` para indicar que estamos registrando uma alteração na
+documentação.
+
+A mensagem deve representar aquilo que realmente modificamos.
+
+Agora envie sua branch ao GitHub:
+
+```bash
 git push -u origin docs/improve-example
 ```
 
-A mensagem do commit deve representar a alteração realizada. Nesse exemplo,
-`docs:` indica uma mudança na documentação.
+Nossa contribuição está disponível no nosso Fork.
 
-Após o envio, suas alterações estarão disponíveis no seu Fork.
+Mas ainda não faz parte do repositório original da Hurtip.
 
-### 5. Abra um Pull Request
+## Apresentando nossa contribuição
 
-Um Pull Request, também conhecido como PR, permite apresentar suas mudanças ao
-projeto original.
+Acesse seu Fork no GitHub.
 
-No GitHub, abra seu Fork e crie um Pull Request direcionado ao repositório
-original da Hurtip e à branch indicada pelo projeto.
+Procure a opção para criar um Pull Request.
 
-Descreva:
+Um Pull Request, também conhecido como PR, permite apresentar nossas alterações
+ao projeto original.
 
-- O problema identificado.
-- O que foi modificado.
+Verifique se está direcionando sua contribuição ao repositório da Hurtip e à
+branch indicada nas orientações do projeto.
+
+Ao escrever a descrição, procure explicar:
+
+- Qual problema identificou.
+- O que modificou.
 - Por que escolheu essa solução.
 - Como verificou o resultado.
 
-Sua contribuição poderá ser revisada antes de ser incorporada ao projeto.
+Não precisa utilizar palavras complicadas.
 
-## E quando alguém revisar meu código?
+O importante é permitir que outras pessoas compreendam sua contribuição.
+
+## Como funciona esse processo?
+
+```text
+Projeto original
+       |
+      Fork
+       |
+      Clone
+       |
+     Branch
+       |
+  Desenvolver
+       |
+ Revisar e testar
+       |
+     Commit
+       |
+      Push
+       |
+ Pull Request
+       |
+     Revisão
+       |
+ Possível integração
+```
+
+Não precisa memorizar todas essas etapas.
+
+Com o tempo, elas começarão a fazer parte do seu processo de desenvolvimento.
+
+## E se alguém sugerir mudanças?
 
 Durante uma revisão, outras pessoas poderão fazer perguntas, identificar
-problemas e sugerir mudanças.
+problemas ou apresentar sugestões.
 
 Isso faz parte do desenvolvimento coletivo.
 
-Você também pode questionar sugestões, explicar suas decisões e apresentar
-outras soluções.
+Você também pode:
 
-Nem toda contribuição será aceita. Existem prioridades, decisões técnicas,
-requisitos de segurança e limitações que precisam ser considerados.
+- Explicar suas decisões.
+- Questionar uma sugestão.
+- Apresentar outra solução.
+- Pedir ajuda para compreender um problema.
 
-Mesmo assim, podemos aprender durante esse processo.
+Caso precise modificar sua contribuição, continue trabalhando na mesma branch.
 
-## A IA também pode ajudar na colaboração
+Registre as novas alterações e envie novamente ao GitHub.
 
-Encontrou uma Issue interessante, mas ainda não compreende o problema?
+O Pull Request será atualizado.
 
-Experimente perguntar:
+Nem toda contribuição será aceita.
 
-> Ajude-me a compreender esta Issue, identificar o que preciso aprender e
-> explorar possíveis soluções. Não implemente tudo imediatamente.
+Existem decisões técnicas, prioridades, requisitos de segurança e limitações que
+precisam ser considerados.
 
-Durante o desenvolvimento:
+Uma contribuição não aceita também pode proporcionar uma experiência de
+aprendizado.
 
-> Explique como minha alteração pode afetar outras funcionalidades e apresente
-> as vantagens e limitações da minha abordagem.
+## Podemos colaborar com a ajuda da IA?
 
-Antes de apresentar sua contribuição:
+Como já vimos, a IA pode nos ajudar a compreender problemas e explorar soluções.
 
-> Revise minhas alterações e me ajude a identificar problemas e situações que
-> ainda precisam ser testadas.
+Encontrou uma Issue interessante?
+
+Experimente:
+
+> Estou aprendendo programação e quero contribuir com este projeto open source.
+>
+> Ajude-me a compreender esta Issue, identificar os conhecimentos necessários e
+> explorar possíveis soluções.
+>
+> Não implemente tudo imediatamente. Quero participar das decisões e desenvolver
+> uma parte de cada vez.
+
+Durante o desenvolvimento, podemos perguntar:
+
+> Como minha alteração pode afetar outras partes do projeto?
+
+Antes de apresentar uma contribuição:
+
+> Ajude-me a revisar minhas alterações e identificar situações que ainda
+> precisam ser testadas.
 
 Lembre-se:
 
-- Compreenda o código e suas decisões.
-- Teste as soluções apresentadas.
-- Não informe que realizou testes que ainda não executou.
-- Não compartilhe senhas, tokens ou informações confidenciais.
+- Compreenda aquilo que está propondo.
+- Consulte as orientações do projeto.
+- Teste suas alterações.
+- Não informe que realizou testes que não executou.
+- Não compartilhe informações confidenciais.
 
-A IA pode ajudar, mas você precisa compreender aquilo que está propondo.
+A IA pode participar do processo, mas você precisa compreender suas decisões.
 
-[Explore outras maneiras de utilizar a IA](using-ai.md).
+## Seu aprendizado também faz parte do seu portfólio
 
-## O conhecimento também merece reconhecimento
+Lembra dos projetos que desenvolvemos?
 
-Uma contribuição aceita pode fazer parte do histórico de um projeto, registrando
-publicamente o trabalho de quem ajudou a construí-lo.
+Seus programas, bibliotecas, documentações, Issues e Pull Requests podem
+demonstrar aquilo que você está aprendendo.
 
-Também estamos desenvolvendo uma proposta de certificação gratuita e
-reconhecimento de diferentes experiências:
+Não precisa criar algo complexo.
 
-- Aprendizado de programação e lógica.
-- Desenvolvimento de projetos práticos.
+Um pequeno projeto pode apresentar:
+
+- Sua capacidade de identificar problemas.
+- As soluções que desenvolveu.
+- As decisões que tomou.
+- Os testes que realizou.
+- Sua capacidade de colaborar.
+
+Seu portfólio também pode contar a história do seu aprendizado.
+
+## O conhecimento merece reconhecimento
+
+Uma contribuição incorporada ao projeto pode fazer parte de seu histórico,
+registrando o trabalho de quem ajudou a construí-lo.
+
+Também estamos explorando uma proposta de certificação gratuita e reconhecimento
+de diferentes experiências:
+
+- Aprendizado de lógica e programação.
+- Desenvolvimento de projetos.
 - Contribuições técnicas.
 - Melhorias na documentação.
-- Identificação de problemas e compartilhamento de conhecimento.
+- Identificação de problemas.
+- Compartilhamento de conhecimento.
 
-Os critérios de avaliação, reconhecimento e emissão dos certificados ainda serão
-definidos e discutidos com a comunidade.
+Essa proposta ainda está em desenvolvimento.
+
+Os critérios de avaliação, reconhecimento e emissão dos certificados serão
+discutidos e definidos com a comunidade.
 
 Queremos reconhecer aquilo que as pessoas aprendem, compartilham e ajudam a
 construir.
 
-## E se eu já tiver experiência?
+## E se você já tiver experiência?
 
-Você pode desenvolver funcionalidades, criar bibliotecas, investigar problemas,
+Talvez você já desenvolva programas, trabalhe com outras linguagens ou possua
+conhecimentos em alguma área.
+
+Você também pode participar.
+
+Pode criar bibliotecas, desenvolver funcionalidades, investigar problemas,
 revisar contribuições ou ajudar quem está começando.
 
-Não queremos separar iniciantes de pessoas experientes. Queremos aproximá-las.
+Não queremos separar iniciantes de pessoas experientes.
+
+Queremos aproximá-las.
 
 Todos podemos ensinar alguma coisa.
 
 Todos podemos aprender alguma coisa.
 
-## Construa seu portfólio enquanto colabora
+## Conheça nossos projetos
 
-Seus programas, bibliotecas, documentações, Issues e Pull Requests podem fazer
-parte do seu portfólio.
+A Hurtip não se limita ao interpretador da linguagem.
 
-Não precisa desenvolver algo complexo para começar.
+Existem outras possibilidades para explorar.
 
-Um pequeno programa acompanhado de uma explicação sobre o problema, suas
-decisões e os testes realizados também pode demonstrar seu aprendizado.
+| Projeto         | Conheça                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| Hurtip          | [Código-fonte da linguagem](https://github.com/Hurtip/Hurtip)           |
+| Hurtip Learning | [Material de aprendizado](https://hurtip.github.io/learning/)           |
+| Vector          | [Biblioteca experimental de vetores](https://github.com/Hurtip/vector)  |
+| Path            | [Biblioteca de manipulação de caminhos](https://github.com/Hurtip/path) |
 
-Registre suas experiências e compartilhe suas descobertas.
-
-## Explore a Hurtip
-
-Conheça nossos projetos:
+Você também pode explorar:
 
 - [Organização Hurtip](https://github.com/Hurtip).
-- [Código-fonte da linguagem](https://github.com/Hurtip/Hurtip).
-- [Hurtip Learning](https://hurtip.github.io/learning/).
-- [Vector](https://github.com/Hurtip/vector).
-- [Path](https://github.com/Hurtip/path).
 - [Issues](https://github.com/Hurtip/Hurtip/issues).
 - [Pull Requests](https://github.com/Hurtip/Hurtip/pulls).
 
-Antes de contribuir, conheça nossas orientações:
+Talvez sua próxima ideia dê origem a outro projeto.
+
+## Conheça nossas orientações
+
+Construir coletivamente também exige organização, respeito e responsabilidade.
+
+Antes de contribuir, conheça:
 
 - [Guia de contribuição](../../CONTRIBUTING.md).
 - [Código de conduta](../../CODE_OF_CONDUCT.md).
@@ -287,37 +466,56 @@ Antes de contribuir, conheça nossas orientações:
 - [Progressão de responsabilidades](../governance/ROLE-PROGRESSION.md).
 - [Política de revisão](../governance/REVIEW-POLICY.md).
 
+Essas orientações ajudam a manter o projeto organizado, seguro e independente.
+
+## Qual será seu próximo passo?
+
+Agora você pode escolher o que gostaria de explorar.
+
+- [ ] Desenvolver um projeto próprio.
+- [ ] Criar uma biblioteca.
+- [ ] Compartilhar uma ideia.
+- [ ] Investigar um possível problema.
+- [ ] Melhorar uma documentação.
+- [ ] Realizar minha primeira contribuição.
+- [ ] Ajudar outra pessoa a aprender.
+
+Não existe uma escolha obrigatória.
+
+Continue seguindo sua curiosidade.
+
 ## Uma etapa termina aqui. A experiência não.
 
-Continue explorando, desenvolvendo projetos e descobrindo novas possibilidades.
+Começamos tentando compreender como resolver pequenos problemas.
 
-- [Lógica de programação](logic/README.md).
-- [Desafios de raciocínio lógico](logic/09-challenges.md).
-- [Do raciocínio ao código](logic/10-from-logic-to-code.md).
+Aprendemos a organizar instruções, desenvolver programas, investigar erros,
+criar bibliotecas e compartilhar conhecimento.
 
-Não queremos que todas as pessoas sigam o mesmo caminho. Queremos que tenham
-liberdade para descobrir seus próprios caminhos.
+Agora você possui ferramentas para continuar descobrindo seus próprios caminhos.
 
-Entregamos o conhecimento, o material, a comunidade e a liberdade para criar.
+Não queremos que todas as pessoas desenvolvam os mesmos projetos.
+
+Queremos que tenham liberdade para criar aquilo que desejam.
+
+Oferecemos o conhecimento, o material, a comunidade e a liberdade para criar.
 
 Não cobramos por isso.
 
-Nossa recompensa é o comprometimento de quem decide aprender, compartilhar
-conhecimento e ajudar a manter a Hurtip viva, segura e em constante evolução.
+Contribuir também é uma escolha.
 
-Queremos que seu código também conte a história das pessoas que aprenderam a
-programar enquanto ajudavam a construí-la.
+Queremos construir uma comunidade de pessoas que aprendem, compartilham
+conhecimento e ajudam a manter a Hurtip viva, segura e independente.
+
+Que seu código também possa contar parte dessa história.
 
 O conhecimento é livre. O caminho é seu. A construção é coletiva.
 
 **A Hurtip é do povo. De pessoas, para pessoas.**
 
+[Explore a Hurtip no GitHub](https://github.com/Hurtip){ .md-button
+.md-button--primary }
+
 ---
 
-**Explore. Questione. Experimente. Construa. Compartilhe.**
-
-**Etapa anterior:** [Compartilhando o que você criou](06-publishing.md).
-
-[Voltar ao guia de aprendizado](README.md).
-
-[Explore a Hurtip no GitHub](https://github.com/Hurtip).
+[Anterior: Compartilhando o que você criou](06-publishing.md) |
+[Voltar ao início](WELCOME.md)

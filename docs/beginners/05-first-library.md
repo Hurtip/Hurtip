@@ -1,20 +1,19 @@
 # 05 — Criando código reutilizável
 
-Imagine que você desenvolveu uma função para resolver um problema.
+Lembra das funções que criamos nos capítulos anteriores?
 
-Algum tempo depois, começou outro projeto e percebeu que precisava resolver
-exatamente o mesmo problema.
+Imagine que você começou outro projeto e percebeu que precisava de uma função
+que já havia criado.
 
 Precisamos escrever tudo novamente?
 
-E se pudéssemos reutilizar esse código e permitir que outras pessoas também o
-utilizassem?
+E se outras pessoas também pudessem utilizar aquilo que desenvolvemos?
 
-É aqui que começamos a explorar o desenvolvimento de bibliotecas.
+Vamos criar nossa primeira biblioteca.
 
 ## Uma biblioteca pode começar com uma função
 
-Observe:
+Imagine que precisamos calcular o dobro de um número.
 
 ```hurtip
 function doubleValue(value) {
@@ -24,33 +23,27 @@ function doubleValue(value) {
 view(doubleValue(10))
 ```
 
-Resultado esperado:
+Resultado:
 
 ```text
 20
 ```
 
-Essa função possui uma responsabilidade: calcular o dobro de um número.
+Já sabemos criar e utilizar funções.
 
-Podemos separá-la em outro arquivo e utilizá-la em diferentes programas.
+Agora vamos descobrir como utilizar essa mesma função em diferentes arquivos e
+projetos.
 
-Essa ideia está relacionada à
-[decomposição de problemas](logic/07-decomposition.md).
+## Vamos organizar nossos arquivos?
 
-## Vamos organizar nosso projeto?
+Abra a pasta da Hurtip no VS Code.
 
-Crie uma pasta chamada `my-library` dentro do diretório da Hurtip.
+Crie uma pasta chamada `my-library` e, dentro dela, crie dois arquivos:
 
-Utilizando o terminal:
+- `numbers.hurtip`
+- `main.hurtip`
 
-```bash
-mkdir -p my-library
-
-touch my-library/numbers.hurtip
-touch my-library/main.hurtip
-```
-
-Nossa estrutura será:
+Nossa pasta ficará assim:
 
 ```text
 my-library/
@@ -58,12 +51,11 @@ my-library/
 └── main.hurtip
 ```
 
-| Arquivo          | Responsabilidade                 |
-| ---------------- | -------------------------------- |
-| `numbers.hurtip` | Armazenar funções reutilizáveis. |
-| `main.hurtip`    | Utilizar essas funções.          |
+O arquivo `numbers.hurtip` guardará nossas funções.
 
-## Nosso primeiro módulo
+O arquivo `main.hurtip` utilizará essas funções.
+
+## Carregando nosso primeiro módulo
 
 No arquivo `numbers.hurtip`, escreva:
 
@@ -73,7 +65,7 @@ function doubleValue(value) {
 }
 ```
 
-Agora, no arquivo `main.hurtip`:
+Agora, no arquivo `main.hurtip`, escreva:
 
 ```hurtip
 load "numbers.hurtip" as numbers
@@ -81,10 +73,20 @@ load "numbers.hurtip" as numbers
 view(numbers.doubleValue(10))
 ```
 
-Execute a partir do diretório da Hurtip:
+Salve os dois arquivos.
+
+Abra o terminal do VS Code na pasta da Hurtip.
+
+No Windows:
+
+```powershell
+.\hurtip.exe my-library/main.hurtip
+```
+
+No Linux:
 
 ```bash
-./build/hurtip my-library/main.hurtip
+./hurtip my-library/main.hurtip
 ```
 
 Resultado esperado:
@@ -93,26 +95,26 @@ Resultado esperado:
 20
 ```
 
-A função está em outro arquivo, mas conseguimos utilizá-la normalmente.
+Nossa função está em outro arquivo, mas conseguimos utilizá-la normalmente.
 
-Acabamos de carregar um módulo escrito em Hurtip.
+Acabamos de carregar nosso primeiro módulo.
 
-## Como funciona o carregamento de módulos?
+## O que acabamos de fazer?
 
-Observe a instrução:
+Observe esta instrução:
 
 ```hurtip
 load "numbers.hurtip" as numbers
 ```
 
-| Elemento           | Responsabilidade                               |
-| ------------------ | ---------------------------------------------- |
-| `load`             | Carrega um arquivo Hurtip.                     |
-| `"numbers.hurtip"` | Identifica o arquivo.                          |
-| `as`               | Permite definir um nome para acessar o módulo. |
-| `numbers`          | Nome escolhido para o módulo.                  |
+| Elemento           | O que faz?                                      |
+| ------------------ | ----------------------------------------------- |
+| `load`             | Carrega um arquivo Hurtip.                      |
+| `"numbers.hurtip"` | Indica qual arquivo queremos carregar.          |
+| `as`               | Permite escolher um nome para acessar o módulo. |
+| `numbers`          | Nome que escolhemos.                            |
 
-Esse nome também é conhecido como alias.
+Esse nome também é conhecido como _alias_.
 
 Podemos escolher outro nome:
 
@@ -122,11 +124,16 @@ load "numbers.hurtip" as n
 view(n.doubleValue(10))
 ```
 
-O arquivo continua sendo o mesmo. Apenas mudamos a maneira de acessá-lo.
+O arquivo continua sendo o mesmo. Apenas mudamos o nome utilizado para
+acessá-lo.
 
-## Vamos expandir nossa biblioteca?
+## Vamos acrescentar novas funções?
 
-Adicione outras funções ao arquivo `numbers.hurtip`:
+Nossa biblioteca possui apenas uma função.
+
+Que tal acrescentar outras?
+
+No arquivo `numbers.hurtip`:
 
 ```hurtip
 function doubleValue(value) {
@@ -142,7 +149,7 @@ function square(value) {
 }
 ```
 
-Agora podemos utilizá-las em `main.hurtip`:
+Agora podemos utilizar essas funções no arquivo `main.hurtip`:
 
 ```hurtip
 load "numbers.hurtip" as numbers
@@ -152,7 +159,7 @@ view(numbers.tripleValue(5))
 view(numbers.square(5))
 ```
 
-Resultado esperado:
+Resultado:
 
 ```text
 10
@@ -160,12 +167,11 @@ Resultado esperado:
 25
 ```
 
-Cada função possui uma responsabilidade e pode ser utilizada sem que precisemos
-escrever novamente sua implementação.
+Sempre que precisarmos dessas operações, podemos carregar nosso módulo.
 
-Que outras operações você gostaria de adicionar?
+Que outras funções poderíamos acrescentar?
 
-## Escreva código que outras pessoas possam compreender
+## Outras pessoas conseguem entender nosso código?
 
 Compare estas duas funções:
 
@@ -181,33 +187,38 @@ function square(value) {
 }
 ```
 
-Ambas realizam a mesma operação, mas a segunda apresenta sua responsabilidade
-com mais clareza.
+As duas fazem a mesma coisa.
 
-Na trilha de lógica de programação, utilizamos nomes em português para facilitar
-o aprendizado. Aqui, começamos a utilizar nomes em inglês, uma convenção comum
-no desenvolvimento de software.
+Mas qual delas ajuda você a entender o que está acontecendo?
 
-O importante é escolher nomes claros e manter a consistência do projeto.
+Utilizamos `square`, que significa quadrado em inglês, para indicar o propósito
+da função.
 
-Não escrevemos código apenas para o computador. Outras pessoas poderão ler,
-utilizar e modificar aquilo que construímos.
+Escolher nomes claros facilita a vida de quem vai utilizar, investigar ou
+modificar nosso código.
 
-## Separe responsabilidades
+Inclusive a nossa, quando voltarmos ao projeto algum tempo depois.
 
-Imagine uma função que calcula o total de uma compra:
+## Devolvendo resultados
+
+Lembra da instrução `return`?
+
+Imagine que estamos criando uma função para calcular o total de uma compra.
+
+Poderíamos escrever:
 
 ```hurtip
 function calculateTotal(price, quantity) {
-    view("Total:", price * quantity)
+    view(price * quantity)
 }
 ```
 
-Ela calcula e exibe o resultado.
+Essa função apresenta o resultado no terminal.
 
-Mas e se outro programa precisar utilizar esse valor em outro cálculo?
+Mas e se outro programa precisar utilizar esse resultado para calcular um
+desconto?
 
-Podemos retornar o resultado:
+Podemos utilizar `return`:
 
 ```hurtip
 function calculateTotal(price, quantity) {
@@ -220,25 +231,24 @@ view("Total:", total)
 view("Desconto:", total * 0.10)
 ```
 
-Resultado esperado:
+Resultado:
 
 ```text
 Total: 60
 Desconto: 6
 ```
 
-| Instrução | Responsabilidade                                |
-| --------- | ----------------------------------------------- |
-| `return`  | Devolve um resultado para quem chamou a função. |
-| `view()`  | Exibe informações no terminal.                  |
+Agora podemos guardar o resultado, utilizá-lo em outros cálculos ou apresentá-lo
+quando precisarmos.
 
-Separar o cálculo da apresentação permite reutilizar a função em diferentes
-situações.
+Ao criar uma biblioteca, pense também em como outras pessoas poderão utilizar
+suas funções.
 
-## Bibliotecas nativas da Hurtip
+## A Hurtip já possui bibliotecas?
 
-Além dos módulos escritos em Hurtip, podemos utilizar bibliotecas nativas
-disponíveis na linguagem.
+Sim!
+
+Além dos módulos que podemos criar, a Hurtip possui bibliotecas nativas.
 
 Experimente:
 
@@ -248,39 +258,68 @@ import "math" as math
 view(math.sum(10, 5))
 ```
 
-Resultado esperado:
+Resultado:
 
 ```text
 15
 ```
 
-Qual é a diferença?
+Percebeu alguma diferença?
 
-| Instrução | Utilização                                            |
-| --------- | ----------------------------------------------------- |
-| `load`    | Carrega arquivos escritos em Hurtip.                  |
-| `import`  | Importa bibliotecas nativas disponíveis na linguagem. |
+Utilizamos `import` em vez de `load`.
 
-Não precisamos modificar o interpretador para desenvolver nossa primeira
-biblioteca.
+| Instrução | Quando utilizar?                             |
+| --------- | -------------------------------------------- |
+| `load`    | Para carregar arquivos escritos em Hurtip.   |
+| `import`  | Para utilizar bibliotecas nativas da Hurtip. |
 
-Podemos começar utilizando a própria Hurtip.
+As bibliotecas nativas são implementadas no interpretador da linguagem.
+
+Mas você não precisa conhecer C++ ou modificar o interpretador para começar a
+criar suas bibliotecas.
+
+Podemos utilizar a própria Hurtip.
 
 [Conheça o sistema de módulos e bibliotecas](../modules.md).
 
-## Como sabemos se nossa biblioteca funciona?
+## Será que nossa biblioteca funciona?
 
-Nossa função `square()` calcula o quadrado de um número.
+Como já vimos, testar apenas uma situação não garante que tudo esteja
+funcionando.
 
-Mas será que funciona com números negativos, decimais e zero?
+Vamos testar nossa função `square()`.
 
-Crie um arquivo de testes:
+Crie um arquivo chamado `tests.hurtip` dentro da pasta `my-library`.
 
-```bash
-touch my-library/tests.hurtip
+```hurtip
+load "numbers.hurtip" as numbers
+
+view(numbers.square(5))
+view(numbers.square(0))
+view(numbers.square(-3))
+view(numbers.square(2.5))
 ```
 
-Dentro dele, escreva:
+Antes de executar, tente descobrir os resultados.
+
+| Valor | Resultado esperado |
+| ----- | -----------------: |
+| 5     |                 25 |
+| 0     |                  0 |
+| -3    |                  9 |
+| 2.5   |               6.25 |
+
+Compare os resultados apresentados com aqueles que esperávamos.
+
+## Podemos automatizar nossos testes?
+
+Imagine que nossa biblioteca possui várias funções.
+
+Comparar manualmente todos os resultados pode começar a dar bastante trabalho.
+
+Mas já conhecemos instruções que podem nos ajudar.
+
+Substitua o conteúdo de `tests.hurtip` por:
 
 ```hurtip
 load "numbers.hurtip" as numbers
@@ -301,10 +340,16 @@ check("Número negativo", numbers.square(-3), 9)
 check("Número decimal", numbers.square(2.5), 6.25)
 ```
 
-Execute:
+No Windows:
+
+```powershell
+.\hurtip.exe my-library/tests.hurtip
+```
+
+No Linux:
 
 ```bash
-./build/hurtip my-library/tests.hurtip
+./hurtip my-library/tests.hurtip
 ```
 
 Resultado esperado:
@@ -316,27 +361,29 @@ PASS: Número negativo
 PASS: Número decimal
 ```
 
-Estamos comparando os resultados produzidos pela função com os resultados
-esperados.
+Utilizamos uma função para comparar o resultado recebido com o esperado.
 
-Essa não é uma ferramenta completa de testes automatizados, mas já nos permite
-investigar o comportamento da biblioteca.
+- `PASS`: o teste passou.
+- `FAIL`: o teste falhou.
 
-Experimente modificar temporariamente a função `square()` e executar os testes
-novamente. Depois, restaure a implementação correta.
+Acabamos de criar uma maneira simples de automatizar nossos testes.
+
+Experimente modificar temporariamente a função `square()` e execute os testes
+novamente.
 
 O que aconteceu?
 
-[Explore como investigar erros e possibilidades](logic/08-logical-errors.md).
+Depois, restaure a função original.
 
-## Documente aquilo que você criou
+## Como outras pessoas vão utilizar nossa biblioteca?
 
-Outra pessoa precisa compreender o propósito da sua biblioteca e como
-utilizá-la.
+Imagine que alguém recebeu os arquivos que acabamos de criar.
 
-Podemos reunir essas informações em um arquivo `README.md`.
+Como essa pessoa descobrirá o que nossa biblioteca faz?
 
-Nossa estrutura ficará assim:
+Podemos criar um arquivo chamado `README.md`.
+
+Nossa pasta ficará assim:
 
 ```text
 my-library/
@@ -346,12 +393,111 @@ my-library/
 └── tests.hurtip
 ```
 
-O README pode explicar:
+O README pode apresentar:
 
-- Qual problema a biblioteca resolve.
-- Quais funções estão disponíveis.
-- Como utilizar essas funções.
+- O propósito da biblioteca.
+- As funções disponíveis.
+- Exemplos de utilização.
 - Como executar os testes.
-- Quais limitações são conhecidas.
+- Limitações conhecidas.
 
-Não precisa escrever uma documentação enorme. Comece
+Não precisa escrever uma documentação enorme.
+
+Imagine que você está explicando sua biblioteca para alguém que acabou de
+conhecê-la.
+
+## Vamos escrever nosso primeiro README?
+
+Abra o arquivo `README.md` e experimente escrever:
+
+```markdown
+# Numbers
+
+Uma pequena biblioteca de operações matemáticas desenvolvida em Hurtip.
+
+## Funções disponíveis
+
+- doubleValue(): calcula o dobro de um número.
+- tripleValue(): calcula o triplo de um número.
+- square(): calcula o quadrado de um número.
+
+## Exemplo de utilização
+
+Carregue o arquivo numbers.hurtip utilizando load.
+
+Utilize numbers.square(5) para calcular o quadrado de 5.
+
+Resultado esperado: 25.
+```
+
+A documentação pode crescer junto com a biblioteca.
+
+Sempre que acrescentar uma função ou modificar seu comportamento, lembre-se de
+atualizar as informações.
+
+## E se criarmos algo diferente?
+
+Nossa biblioteca de números é apenas um exemplo.
+
+Podemos explorar outras possibilidades:
+
+| Biblioteca           | O que poderia oferecer?                              |
+| -------------------- | ---------------------------------------------------- |
+| Conversão de medidas | Converter diferentes unidades.                       |
+| Jogos                | Calcular pontos e verificar respostas.               |
+| Geometria            | Calcular áreas e perímetros.                         |
+| Finanças             | Calcular descontos e valores.                        |
+| Eletrônica           | Realizar cálculos de tensão, corrente e resistência. |
+| Textos               | Organizar e manipular informações.                   |
+
+Você também pode recuperar alguma função que desenvolveu nos capítulos
+anteriores.
+
+Talvez ela seja útil em outros projetos.
+
+## Explore possibilidades com a IA
+
+Experimente enviar a seguinte instrução:
+
+> Estou aprendendo a desenvolver bibliotecas em Hurtip. Ajude-me a identificar
+> pequenas funções que poderiam ser úteis em diferentes projetos.
+>
+> Considere os recursos disponíveis na documentação oficial da linguagem.
+>
+> Caso identifique alguma limitação, explique o que ainda precisamos investigar
+> ou desenvolver.
+>
+> Quero implementar, compreender e testar uma função de cada vez.
+
+Talvez você descubra uma oportunidade de criar algo que ainda não existe na
+Hurtip.
+
+## Agora a biblioteca é sua
+
+Escolha o que gostaria de fazer:
+
+- [ ] Acrescentar novas funções à biblioteca.
+- [ ] Criar uma biblioteca sobre um assunto do seu interesse.
+- [ ] Reutilizar funções de um projeto anterior.
+- [ ] Criar novos testes.
+- [ ] Melhorar a documentação.
+- [ ] Investigar algum recurso que ainda não existe.
+
+Comece com uma pequena ideia.
+
+Desenvolva, teste e documente aquilo que criou.
+
+## Que tal compartilhar?
+
+Uma função que resolveu um problema para você também pode ajudar outras pessoas.
+
+Sua biblioteca não precisa estar completa para que você comece a compartilhar
+suas descobertas.
+
+Na próxima etapa, vamos descobrir como publicar nossos projetos e permitir que
+outras pessoas conheçam, utilizem e colaborem com aquilo que criamos.
+
+---
+
+[Anterior: E quando o código não funciona?](04-debugging.md) |
+[Próximo: Mostre ao mundo o que você criou](06-publishing.md)
