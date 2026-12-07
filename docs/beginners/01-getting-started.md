@@ -2,20 +2,15 @@
 
 Já teve curiosidade de entender como um programa funciona?
 
-Vamos preparar nosso computador, conhecer algumas ferramentas e executar nosso
-primeiro programa em Hurtip.
-
-Não precisa entender tudo de primeira. Vamos aprender enquanto experimentamos.
+Antes de conhecer ferramentas e conceitos técnicos, vamos experimentar algumas
+coisas.
 
 ## Afinal, o que é programar?
 
 Programar é escrever instruções para que um computador realize tarefas.
 
-Podemos criar jogos, organizar arquivos, automatizar atividades ou desenvolver
-ferramentas para resolver problemas.
-
-Uma linguagem de programação permite escrever essas instruções. A Hurtip é uma
-dessas linguagens.
+Podemos criar jogos, organizar informações, automatizar atividades ou
+desenvolver nossas próprias ideias.
 
 Observe:
 
@@ -23,7 +18,7 @@ Observe:
 view("Olá, mundo!")
 ```
 
-Resultado esperado:
+Essa instrução faz o computador apresentar uma mensagem:
 
 ```text
 Olá, mundo!
@@ -31,281 +26,154 @@ Olá, mundo!
 
 Uma única instrução já é suficiente para criar um pequeno programa.
 
-## Como o computador entende nosso código?
+Você não precisa compreender todos os detalhes agora.
 
-A Hurtip utiliza um interpretador, responsável por analisar e executar as
-instruções que escrevemos.
+## Preparando nosso computador
 
-De forma simplificada:
+Para começar, precisamos de duas ferramentas: o Visual Studio Code e a Hurtip.
 
-```text
-Código Hurtip
-     |
-     v
-Interpretador
-     |
-     v
-Resultado
-```
+### Baixando o Visual Studio Code
 
-Para começar, precisamos preparar esse interpretador em nosso computador.
+O Visual Studio Code, também conhecido como VS Code, é um editor de código
+gratuito. Utilizaremos essa ferramenta para escrever, salvar e modificar nossos
+programas.
 
-## O que precisamos?
+[Baixar o VS Code pelo site oficial](https://code.visualstudio.com/download){
+.md-button .md-button--primary }
 
-Neste guia, vamos utilizar Linux. Se você utiliza Windows ou macOS, alguns
-passos poderão ser diferentes.
+1. Acesse o site oficial.
+2. Escolha a versão correspondente ao seu sistema operacional.
+3. Abra o arquivo baixado e siga as instruções de instalação.
+4. Após finalizar, abra o Visual Studio Code.
 
-| Ferramenta      | Responsabilidade               |
-| --------------- | ------------------------------ |
-| Git             | Obter os arquivos da Hurtip.   |
-| GCC/G++         | Compilar o interpretador.      |
-| CMake           | Organizar a compilação.        |
-| Editor de texto | Escrever e modificar código.   |
-| Terminal        | Executar comandos e programas. |
+Se você utiliza Linux, escolha o formato `.deb` para Debian, Ubuntu ou Linux
+Mint, ou `.rpm` para Fedora.
 
-Vamos conhecer essas ferramentas conforme precisarmos delas.
+Ao abrir o VS Code, você encontrará diversas ferramentas e opções.
 
-## Já utilizou um terminal?
+Não precisa conhecer todas elas agora. Vamos descobrir como utilizá-las conforme
+criamos nossos programas.
 
-O terminal permite interagir com o computador utilizando comandos.
+#### Não conseguiu instalar o VS Code?
 
-Abra o terminal e experimente:
+Não tem problema. Dependendo do seu sistema operacional, o processo de
+instalação pode ser um pouco diferente.
 
-| Comando            | O que faz?                        |
-| ------------------ | --------------------------------- |
-| `pwd`              | Mostra o caminho da pasta atual.  |
-| `ls`               | Lista arquivos e pastas.          |
-| `cd nome-da-pasta` | Entra em uma pasta.               |
-| `cd ..`            | Retorna ao diretório superior.    |
-| `cd ~`             | Retorna ao seu diretório pessoal. |
+Você pode utilizar a inteligência artificial como ferramenta de apoio.
 
-Experimente executar esses comandos e observe o que acontece.
+Experimente enviar a seguinte instrução para uma IA:
 
-## Preparando o ambiente
+> Estou começando a aprender programação e preciso instalar o Visual Studio
+> Code. Ainda não tenho experiência com ferramentas de desenvolvimento. Ajude-me
+> a identificar meu sistema operacional, baixar o VS Code pelo site oficial e
+> instalá-lo. Oriente-me uma etapa de cada vez, utilizando uma linguagem
+> simples. Explique cada ação antes de pedir que eu a execute.
 
-Se estiver utilizando Debian, Ubuntu ou uma distribuição compatível com APT,
-execute:
+Se encontrar algum erro durante a instalação, experimente:
 
-```bash
-sudo apt update
-sudo apt install git build-essential cmake
-```
+> Estou tentando instalar o Visual Studio Code e encontrei um problema. Ajude-me
+> a compreender o que aconteceu e oriente-me na resolução, uma etapa de cada
+> vez. Faça perguntas caso precise de mais informações sobre meu computador.
 
-O primeiro comando atualiza as informações sobre os pacotes disponíveis. O
-segundo instala as ferramentas necessárias.
+Você também pode compartilhar uma captura de tela do erro com a IA, desde que
+ela não contenha informações pessoais ou senhas.
 
-O `sudo` permite executar comandos com privilégios administrativos.
+Caso ainda tenha dificuldades, compartilhe sua dúvida com a comunidade Hurtip.
 
-Caso o terminal solicite sua senha, é normal que nenhum caractere apareça
-durante a digitação.
+Aprender a buscar soluções também faz parte de aprender a programar.
 
-### Verificando a instalação
+### Baixando a Hurtip
 
-Execute:
+Agora que temos um lugar para escrever nossos códigos, precisamos da Hurtip para
+executar os programas que vamos criar.
 
-```bash
-git --version
-g++ --version
-cmake --version
-```
+A Hurtip está disponível gratuitamente para computadores Windows e Linux com
+arquitetura x64.
 
-Esses comandos mostram as versões das ferramentas instaladas.
+[Baixar a Hurtip](https://github.com/Hurtip/Hurtip/releases/tag/v0.1.0-alpha.3){
+.md-button .md-button--primary }
 
-A Hurtip precisa de um compilador com suporte a C++17 e do CMake 3.16 ou
-superior.
+#### Windows
 
-## Vamos buscar a Hurtip?
+1. Baixe o arquivo `hurtip-windows-x64.zip`.
+2. Extraia os arquivos em uma pasta de sua preferência.
+3. Abra a pasta extraída.
+4. Abra o arquivo `executar.bat`.
 
-O código-fonte da Hurtip está disponível publicamente no GitHub.
+#### Linux
 
-Escolha uma pasta onde deseja armazenar o projeto e execute:
+1. Baixe o arquivo `hurtip-linux-x64.tar.gz`.
+2. Extraia os arquivos em uma pasta de sua preferência.
+3. Abra a pasta extraída.
+4. Execute o arquivo `executar.sh`.
 
-```bash
-git clone https://github.com/Hurtip/Hurtip.git
+Caso tenha dificuldades, consulte o arquivo `LEIA-ME.txt` disponível na pasta.
 
-cd Hurtip
-```
+Mantenha os arquivos juntos. Utilizaremos essa pasta durante nossos primeiros
+experimentos.
 
-O comando `git clone` baixa uma cópia do repositório e seu histórico de
-alterações.
+### Instalando a extensão da Hurtip
 
-Agora execute:
+A Hurtip possui uma extensão oficial para o VS Code que facilita a leitura dos
+nossos códigos, utilizando cores para identificar diferentes elementos da
+linguagem.
 
-```bash
-ls
-```
+Para instalar:
 
-Você encontrará os arquivos e diretórios que fazem parte da linguagem.
+1. Abra o Visual Studio Code.
+2. Clique no ícone de extensões no menu lateral ou utilize o atalho
+   `Ctrl + Shift + X`.
+3. Pesquise por `Hurtip`.
+4. Localize a extensão oficial, publicada pela Hurtip.
+5. Clique em `Install` (Instalar).
 
-Pode explorar. O código está aberto.
+Você também pode acessar diretamente a página oficial da extensão:
 
-[Conheça o repositório da Hurtip](https://github.com/Hurtip/Hurtip).
+[Instalar a extensão da Hurtip](https://marketplace.visualstudio.com/items?itemName=Hurtip.hurtip-language){
+.md-button .md-button--primary }
 
-## Compilando a Hurtip
+A extensão é gratuita e opcional. Ela facilita a leitura dos nossos códigos, mas
+não substitui a Hurtip que baixamos anteriormente.
 
-O interpretador da Hurtip foi desenvolvido em C++.
+Não precisa realizar nenhuma configuração adicional para começar a escrever seus
+códigos.
 
-Precisamos gerar um programa executável a partir do seu código-fonte. Esse
-processo é chamado de compilação.
+## Seu primeiro contato com a Hurtip
 
-Dentro da pasta `Hurtip`, execute:
-
-```bash
-cmake -S . -B build
-
-cmake --build build
-```
-
-| Comando               | Responsabilidade                    |
-| --------------------- | ----------------------------------- |
-| `cmake -S . -B build` | Configura o ambiente de compilação. |
-| `cmake --build build` | Compila o projeto.                  |
-
-Dependendo do computador, esse processo poderá levar algum tempo.
-
-Se a compilação terminar sem erros, o interpretador estará disponível na pasta
-`build`.
-
-## Hora de experimentar
-
-Utilizando um editor de texto, crie um arquivo chamado `hello.hurtip` dentro da
-pasta `Hurtip`.
-
-Escreva:
-
-```hurtip
-view("Olá, mundo!")
-```
-
-Salve o arquivo e execute no terminal:
-
-```bash
-./build/hurtip hello.hurtip
-```
-
-Resultado esperado:
+Ao executar o programa que baixamos, você encontrará uma pergunta:
 
 ```text
-Olá, mundo!
+Qual é o seu nome?
 ```
 
-Se essa mensagem apareceu, você acabou de executar seu primeiro programa escrito
-em Hurtip.
+Digite seu nome e observe o resultado.
 
-## E se mudarmos alguma coisa?
+Por exemplo:
 
-Abra novamente o arquivo `hello.hurtip` e modifique seu conteúdo:
-
-```hurtip
-view("Primeiro experimento")
-view("Explorando a Hurtip")
-view("O que acontece agora?")
+```text
+Qual é o seu nome? Maria
+Olá, Maria
+Bem-vindo à Hurtip!
 ```
 
-Salve e execute novamente:
+Você acabou de interagir com um programa escrito em Hurtip.
 
-```bash
-./build/hurtip hello.hurtip
-```
+## Pense um pouco sobre isso
 
-Antes de executar, tente imaginar o resultado.
+Como o programa conseguiu utilizar o nome que você digitou?
 
-Agora experimente:
+O que aconteceria se outra pessoa utilizasse esse mesmo programa?
 
-- Modificar as mensagens.
-- Alterar a ordem das instruções.
-- Adicionar ou remover uma linha.
+Não precisa saber as respostas agora.
 
-Compare suas expectativas com o resultado.
+Na próxima etapa, vamos descobrir como escrever nossas próprias instruções e
+criar nossos primeiros programas.
 
-Observar, experimentar e investigar também fazem parte da lógica de programação.
-
-[Explore como pensar sobre um problema](logic/01-problem-solving.md).
-
-## Por que o arquivo termina com .hurtip?
-
-Assim como `.txt` identifica arquivos de texto e `.png` identifica imagens, a
-extensão `.hurtip` identifica arquivos de código da linguagem.
-
-Você pode utilizar um editor de texto simples ou um editor desenvolvido para
-programação.
-
-A Hurtip também possui uma extensão para o Visual Studio Code que facilita a
-identificação visual dos elementos da linguagem.
-
-[Conheça a extensão para VS Code](../vscode-extension.md).
-
-## Alguma coisa não funcionou?
-
-Antes de tentar novamente, confira:
-
-- As ferramentas foram instaladas?
-- Você está dentro da pasta `Hurtip`?
-- A compilação terminou sem erros?
-- O arquivo foi salvo como `hello.hurtip`?
-- O comando foi escrito corretamente?
-
-Leia as mensagens apresentadas no terminal. Elas podem ajudar a identificar o
-problema.
-
-Se ainda tiver dificuldades, consulte a documentação, utilize a IA ou converse
-com a comunidade.
-
-## A IA também pode ajudar
-
-Encontrou um comando que não compreende?
-
-Experimente perguntar:
-
-> Estou começando a aprender programação. Explique o que fazem os comandos git
-> clone, cmake -S . -B build e cmake --build build.
-
-Se encontrar um erro:
-
-> Estou tentando compilar a Hurtip. Ajude-me a compreender esta mensagem de erro
-> antes de sugerir uma solução.
-
-Informe seu sistema operacional, compartilhe a mensagem de erro e forneça a
-documentação da linguagem.
-
-A IA pode cometer erros. Evite executar comandos que não compreende,
-principalmente aqueles que utilizam `sudo`, removem arquivos ou modificam
-configurações do sistema.
-
-[Explore outras maneiras de utilizar a IA](using-ai.md).
-
-## O que aprendemos?
-
-| Conceito           | O que descobrimos?                              |
-| ------------------ | ----------------------------------------------- |
-| Programação        | Escrever instruções para realizar tarefas.      |
-| Interpretador      | Analisar e executar código.                     |
-| Terminal           | Interagir com o computador utilizando comandos. |
-| Git                | Obter e acompanhar projetos.                    |
-| Compilação         | Gerar um executável a partir do código-fonte.   |
-| Arquivos `.hurtip` | Armazenar instruções da linguagem.              |
-
-Não precisa memorizar esses conceitos. Eles começarão a fazer mais sentido
-conforme você desenvolver seus projetos.
-
-## Quer explorar mais?
-
-- [Lógica de programação](logic/README.md).
-- [Primeiros passos](../getting-started.md).
-- [Referência da linguagem](../language-reference.md).
-- [Arquitetura da Hurtip](../architecture.md).
-- [Extensão para VS Code](../vscode-extension.md).
-
-Agora que temos a Hurtip funcionando, podemos começar a construir algumas
-coisas.
+Vamos aprender enquanto criamos.
 
 ---
 
 **Explore. Questione. Experimente. Construa. Compartilhe.**
 
-**Etapa anterior:**
-[Antes de começar, conheça algumas coisas](00-before-starting.md).
-
-**Próxima etapa:** [Vamos criar algo?](02-first-program.md).
-
-[Voltar ao guia de aprendizado](README.md).
+[Anterior: Tudo começa com curiosidade](00-before-starting.md) |
+[Próximo: Vamos criar algo?](02-first-program.md)

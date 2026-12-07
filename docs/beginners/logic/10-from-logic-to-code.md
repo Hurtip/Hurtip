@@ -6,12 +6,12 @@ Começamos com uma instrução aparentemente simples. Conforme investigamos o
 problema, descobrimos que precisávamos considerar preços, marcas,
 disponibilidade, validade e outras possibilidades.
 
-Agora temos conhecimentos suficientes para representar parte desse raciocínio em
-um programa.
+Ao longo dos capítulos anteriores, aprendemos diferentes maneiras de organizar
+nossas ideias e desenvolver soluções.
 
-Vamos reunir o que aprendemos até aqui.
+Agora vamos descobrir como representar esse raciocínio através do código.
 
-## Compreendendo nosso problema
+## Relembrando nosso problema
 
 Precisamos encontrar um suco de laranja que atenda às seguintes condições:
 
@@ -28,7 +28,7 @@ quando não existem mais mercados para visitar.
 
 ## Organizando nossas ideias
 
-Antes de escrever código, podemos dividir o problema em pequenas
+Antes de escrever código, podemos dividir nosso problema em pequenas
 responsabilidades:
 
 ```text
@@ -41,281 +41,227 @@ Sistema de compras
     +-- Apresentar o resultado
 ```
 
-Perceba que já estamos utilizando a decomposição de problemas.
+Perceba que estamos utilizando conhecimentos que desenvolvemos ao longo dos
+capítulos anteriores.
 
-Também conseguimos identificar outros conceitos:
+| Conceito     | Aplicação                             |
+| ------------ | ------------------------------------- |
+| Algoritmos   | Organizar as instruções da compra.    |
+| Informações  | Conhecer os dados do produto.         |
+| Condições    | Decidir se podemos comprar.           |
+| Operadores   | Combinar as regras da compra.         |
+| Repetições   | Procurar em diferentes mercados.      |
+| Decomposição | Dividir o problema em partes menores. |
 
-| Conceito           | Aplicação                            |
-| ------------------ | ------------------------------------ |
-| Variáveis          | Armazenar informações dos produtos.  |
-| Condições          | Decidir se podemos comprar.          |
-| Operadores lógicos | Combinar as regras da compra.        |
-| Repetições         | Procurar em diferentes mercados.     |
-| Funções            | Organizar e reutilizar verificações. |
+Cada conceito nos ajuda a resolver uma parte do problema.
 
-## Representando nossas informações
+## Como podemos representar isso em código?
 
-Vamos simular um produto encontrado no mercado.
+Até agora, utilizamos palavras, exemplos e sequências de instruções para
+representar nossas ideias.
+
+Uma linguagem de programação permite escrever essas instruções de uma maneira
+que o computador possa executar.
+
+Imagine que encontramos um suco que custa R$ 8,00.
+
+Podemos organizar nossa decisão:
+
+```text
+Preço do suco: R$ 8,00
+
+Se o preço for menor ou igual a R$ 10,00:
+    Informar que o preço está dentro do orçamento.
+Caso contrário:
+    Informar que o preço está acima do orçamento.
+```
+
+Na Hurtip, podemos representar esse mesmo raciocínio:
 
 ```hurtip
 create preco = 8
-create marca = "Marca B"
-create dentroDaValidade = true
-create disponivel = true
-```
 
-Essas variáveis representam as informações necessárias para tomar nossa decisão.
-
-Em um programa real, essas informações poderiam vir de um arquivo, de um banco
-de dados ou de outro sistema.
-
-Por enquanto, vamos utilizar valores definidos diretamente no código.
-
-## Criando uma função
-
-Podemos criar uma função responsável por verificar se um produto atende às
-nossas condições.
-
-```hurtip
-// Verificar se o produto atende às regras da compra
-function produtoAceito(preco, marca, dentroDaValidade, disponivel) {
-    create marcaAceita = (marca == "Marca A" or marca == "Marca B")
-
-    return preco <= 10 and marcaAceita and dentroDaValidade and disponivel
+if (preco <= 10) {
+    view("Dentro do orçamento")
+} else {
+    view("Acima do orçamento")
 }
-```
-
-Essa função recebe as informações do produto e devolve `true` ou `false`.
-
-Podemos testar seu comportamento:
-
-```hurtip
-view(produtoAceito(8, "Marca B", true, true))
-view(produtoAceito(12, "Marca A", true, true))
 ```
 
 Resultado esperado:
 
 ```text
-true
-false
+Dentro do orçamento
 ```
 
-Antes de desenvolver o restante do programa, já podemos verificar se uma parte
-da nossa solução funciona.
+Você ainda não precisa compreender cada palavra ou símbolo desse código.
 
-## Procurando em diferentes mercados
+Observe apenas a relação entre as instruções que organizamos anteriormente e o
+código que acabamos de apresentar.
 
-Agora precisamos representar os produtos encontrados em diferentes mercados.
+O raciocínio continua sendo o mesmo.
 
-Podemos utilizar arrays, estruturas que permitem armazenar vários valores em uma
-mesma variável.
+## E se alguma informação mudar?
+
+Imagine que o preço do suco passe de R$ 8,00 para R$ 12,00.
 
 ```hurtip
-create precos = [12, 8, 9]
-create marcas = ["Marca A", "Marca C", "Marca B"]
+create preco = 12
+
+if (preco <= 10) {
+    view("Dentro do orçamento")
+} else {
+    view("Acima do orçamento")
+}
 ```
 
-Cada posição representa um mercado.
+Qual mensagem você acredita que será apresentada?
 
-Na Hurtip, assim como em diversas outras linguagens, a primeira posição de um
-array possui o índice `0`.
+Tente responder antes de continuar.
 
-| Mercado | Índice | Preço    | Marca   |
-| ------- | ------ | -------- | ------- |
-| 1       | 0      | R$ 12,00 | Marca A |
-| 2       | 1      | R$ 8,00  | Marca C |
-| 3       | 2      | R$ 9,00  | Marca B |
-
-Podemos acessar uma informação utilizando seu índice:
-
-```hurtip
-view(precos[0])
-view(marcas[2])
-```
-
-Resultado esperado:
+O resultado esperado é:
 
 ```text
-12
-Marca B
+Acima do orçamento
 ```
 
-Não precisamos memorizar esse novo recurso agora. Basta compreender que podemos
-organizar várias informações e acessá-las quando necessário.
+Alteramos uma informação, mas mantivemos as mesmas instruções.
 
-## Reunindo nossas instruções
+Nosso programa passou a apresentar um resultado diferente porque a condição
+deixou de ser verdadeira.
 
-Agora podemos desenvolver uma primeira versão completa do nosso programa.
+Essa é uma pequena demonstração de como podemos utilizar a lógica de programação
+para desenvolver nossos próprios programas.
 
-Crie um arquivo chamado `mercado.hurtip`:
+## Podemos utilizar outras condições?
 
-```hurtip
-// Verificar as condições da compra
-function produtoAceito(preco, marca, dentroDaValidade, disponivel) {
-    create marcaAceita = (marca == "Marca A" or marca == "Marca B")
+O preço não é a única informação importante para realizar nossa compra.
 
-    return preco <= 10 and marcaAceita and dentroDaValidade and disponivel
-}
+Também precisamos considerar a marca, a validade e a disponibilidade do produto.
 
-// Informações dos produtos encontrados nos mercados
-create precos = [12, 8, 9]
-create marcas = ["Marca A", "Marca C", "Marca B"]
-create validades = [true, true, true]
-create disponibilidades = [true, true, true]
-
-create encontrado = false
-
-// Procurar um produto adequado
-for (create i = 0; i < precos.length; ++i) {
-    view("Visitando mercado", i + 1)
-
-    if (produtoAceito(precos[i], marcas[i], validades[i], disponibilidades[i])) {
-        view("Produto encontrado:", marcas[i])
-        view("Preco: R$", precos[i])
-
-        encontrado = true
-        break
-    }
-}
-
-// Informar quando nenhum produto for encontrado
-if (not encontrado) {
-    view("Nenhum produto atende as condicoes")
-}
-```
-
-A propriedade `length` informa a quantidade de elementos do array.
-
-Utilizamos `break` para encerrar a busca assim que encontramos um produto
-adequado.
-
-Execute o programa:
-
-```bash
-./build/hurtip mercado.hurtip
-```
-
-Resultado esperado:
+Podemos representar esse raciocínio:
 
 ```text
-Visitando mercado 1
-Visitando mercado 2
-Visitando mercado 3
-Produto encontrado: Marca B
-Preco: R$ 9
+Se o preço estiver dentro do orçamento
+E a marca for aceita
+E o produto estiver dentro da validade
+E estiver disponível:
+    Comprar o produto.
+Caso contrário:
+    Continuar procurando.
 ```
 
-Perceba que reunimos diferentes conceitos para resolver um único problema.
+Lembra dos operadores lógicos?
 
-Não precisamos compreender todas as instruções imediatamente. Retorne aos
-capítulos anteriores sempre que necessário.
+Estamos utilizando o operador E para combinar diferentes condições.
 
-## Será que nosso programa funciona em outras situações?
+Mais adiante, vamos descobrir como representar essas condições em código e como
+reunir diferentes instruções em um único programa.
 
-Vamos investigar algumas possibilidades:
+Não precisamos construir tudo de uma vez.
 
-| Situação                             | Comportamento esperado                     |
-| ------------------------------------ | ------------------------------------------ |
-| Produto adequado no primeiro mercado | Encerrar a busca imediatamente.            |
-| Produto acima do orçamento           | Continuar procurando.                      |
-| Produto vencido                      | Continuar procurando.                      |
-| Produto indisponível                 | Continuar procurando.                      |
-| Nenhum produto adequado              | Informar que a busca terminou sem sucesso. |
+## Vamos experimentar?
 
-Experimente modificar os valores dos arrays e comparar os resultados.
+Você ainda não precisa instalar nenhuma ferramenta ou executar os códigos
+apresentados neste capítulo.
 
-Ao adicionar novos mercados, mantenha todos os arrays com a mesma quantidade de
-elementos e na mesma ordem.
+Utilize o que aprendeu até aqui para investigar algumas situações:
 
-Essa é uma limitação da maneira como organizamos nossas informações nesta
-primeira versão.
+| Situação                  | O que deveria acontecer? |
+| ------------------------- | ------------------------ |
+| O suco custa R$ 7,00.     |                          |
+| O suco custa R$ 10,00.    |                          |
+| O suco custa R$ 15,00.    |                          |
+| O suco está vencido.      |                          |
+| O suco está indisponível. |                          |
 
-## Podemos melhorar nossa solução?
+Imagine que as demais condições estejam corretas em cada situação.
 
-Lembra das instruções originais da nossa história?
+Experimente preencher mentalmente a tabela ou anotar suas respostas.
 
-Ainda existem possibilidades que não implementamos:
+Depois, pense em outras possibilidades que ainda não consideramos.
 
-- Procurar outra marca quando a preferida estiver indisponível.
-- Comprar laranjas caso nenhum suco seja encontrado.
-- Comparar preços entre diferentes mercados.
-- Considerar o custo do deslocamento.
-- Permitir que o usuário defina seu próprio orçamento.
+E se o mercado estiver fechado?
 
-Não precisamos implementar tudo de uma vez.
+E se existirem dois produtos adequados com preços diferentes?
 
-Escolha uma possibilidade, organize suas ideias e experimente acrescentá-la ao
-programa.
+E se nenhum mercado possuir o produto solicitado?
+
+Organize suas ideias antes de pensar em como escrever o código.
 
 ## Explore com a inteligência artificial
 
-Apresente seu programa para uma inteligência artificial:
+Você pode utilizar uma inteligência artificial para investigar como seu
+raciocínio pode ser representado através do código.
 
-> Estou aprendendo lógica de programação utilizando a Hurtip. Analise meu
-> programa, identifique suas limitações e me ajude a desenvolver uma nova
-> funcionalidade por vez. Utilize a documentação oficial da linguagem e preserve
-> os comportamentos que já funcionam.
+Experimente enviar a seguinte instrução:
 
-Você também pode investigar outras soluções:
+> Estou aprendendo lógica de programação e ainda não comecei a escrever meus
+> próprios códigos. Apresente uma situação simples do cotidiano e ajude-me a
+> organizar uma sequência de instruções para resolvê-la. Depois que eu
+> apresentar minha solução, mostre como esse raciocínio poderia ser representado
+> em código, utilizando a documentação oficial da linguagem Hurtip. Explique
+> apenas o necessário para que eu consiga relacionar o código com minhas
+> próprias instruções.
 
-> Apresente diferentes maneiras de resolver esse problema. Explique as vantagens
-> e desvantagens de cada abordagem e me ajude a compreender como podemos reduzir
-> verificações desnecessárias sem comprometer o resultado.
+Você pode fornecer o endereço do repositório oficial da Hurtip para ajudar a IA
+a conhecer a linguagem:
 
-Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
-que precisar.
+https://github.com/Hurtip/Hurtip
+
+A inteligência artificial pode apresentar instruções incorretas ou utilizar
+recursos que ainda não existem na linguagem.
+
+Questione as respostas e procure compreender a relação entre o problema, o
+raciocínio e o código apresentado.
+
+O objetivo agora não é desenvolver um programa completo, mas compreender como
+nossas ideias podem ser representadas através da programação.
 
 ## O que aprendemos até aqui?
 
-Ao longo deste módulo, exploramos como:
+Ao longo desta etapa, aprendemos a:
 
 - Compreender problemas.
-- Desenvolver algoritmos.
-- Organizar informações.
+- Organizar sequências de instruções.
+- Identificar entradas, processamento e saídas.
 - Tomar decisões.
 - Combinar condições.
-- Reutilizar instruções.
-- Dividir problemas complexos.
-- Investigar erros.
-- Desenvolver e testar soluções.
+- Identificar padrões e repetições.
+- Dividir problemas em partes menores.
+- Investigar erros e possibilidades.
+- Desenvolver e questionar nossas próprias soluções.
 
-Utilizamos a Hurtip para colocar esses conhecimentos em prática, mas eles não
-pertencem exclusivamente a uma linguagem de programação.
+Esses conhecimentos não pertencem exclusivamente à Hurtip.
 
-Você poderá encontrar esses mesmos conceitos em Python, JavaScript, C++, Java e
-diversas outras linguagens.
+Você poderá utilizá-los ao aprender Python, JavaScript, C++, Java ou outras
+linguagens de programação.
 
-A sintaxe pode mudar. Sua capacidade de compreender problemas e desenvolver
-soluções continuará sendo útil.
+A maneira de escrever o código pode mudar, mas sua capacidade de compreender
+problemas e desenvolver soluções continuará sendo útil.
 
-## E agora?
+## Vamos colocar nossas ideias em prática?
 
-Este módulo não representa o fim do seu aprendizado.
+Até aqui, desenvolvemos nossa lógica de programação sem precisar instalar
+ferramentas ou escrever programas completos.
 
-Experimente criar seus próprios programas, investigar novas possibilidades e
-compartilhar suas descobertas com a comunidade.
+Agora vamos começar uma nova etapa.
 
-Você também pode continuar explorando:
+Vamos preparar nosso computador, conhecer a Hurtip e utilizar o que aprendemos
+para desenvolver nossos primeiros programas.
 
-- [Introdução à programação](../README.md).
-- [Criando código reutilizável](../05-first-library.md).
-- [Compartilhando o que você criou](../06-publishing.md).
-- [Contribuindo com a Hurtip](../07-contributing.md).
-- [Explorando com inteligência artificial](../using-ai.md).
+Não precisa memorizar tudo o que estudamos.
 
-Talvez você ainda tenha dúvidas. Talvez algumas instruções ainda pareçam
-complicadas.
+Você poderá retornar aos capítulos anteriores sempre que precisar.
 
-Continue experimentando.
+O importante é continuar experimentando, questionando e aprendendo enquanto
+cria.
 
-Você não precisa conhecer todas as respostas para começar a construir algo.
+---
 
 **Explore. Questione. Experimente. Construa. Compartilhe.**
 
 **A Hurtip é do povo. De pessoas, para pessoas.**
 
----
-
 [Anterior: Desafios de raciocínio lógico](09-challenges.md) |
-[Voltar ao módulo](README.md)
+[Próximo: Tudo começa com curiosidade](../00-before-starting.md)

@@ -32,6 +32,12 @@ create total = preco + quantidade
 view(total)
 ```
 
+## Vamos entender o código?
+
+Primeiro, criamos as variáveis preco e quantidade para guardar os valores.
+Depois, criamos a variável total para guardar o resultado da multiplicação
+desses valores. Por último, utilizamos view() para mostrar o resultado.
+
 O programa apresenta o resultado `11`.
 
 Mas esperávamos `24`.
@@ -187,37 +193,101 @@ Não precisamos modificar todo o código para investigar um erro.
 
 ## Experimente
 
-### Desafio 01 — Organizando arquivos com segurança
+## Vamos testar o que aprendemos?
 
-Imagine que seu organizador encontrou as seguintes situações:
+Leia cada situação e escolha a alternativa que você acredita estar correta.
 
-- Dois arquivos possuem o mesmo nome.
-- Um arquivo não possui extensão.
-- Não existe uma pasta adequada para determinado arquivo.
-- Um arquivo não pode ser movimentado.
+### 01 — O código funciona, mas o resultado está errado
 
-Como seu programa deveria lidar com cada situação?
+Criamos um programa para calcular o preço total de uma compra.
 
-Organize suas decisões antes de escrever o código.
+Esperávamos o resultado 24, mas recebemos 11.
 
-### Desafio 02 — Investigando uma repetição
+O programa executou sem apresentar mensagens de erro.
 
-Observe o programa:
+Que tipo de erro podemos ter cometido?
 
-```hurtip
-create contador = 1
+- [ ] Erro de sintaxe.
+- [ ] Erro de lógica.
+- [ ] Erro de execução.
 
-while (contador < 5) {
-    view(contador)
-    ++contador
-}
-```
+### 02 — O computador entende nossa intenção?
 
-Imagine que nosso objetivo é apresentar os números de 1 até 5.
+Queríamos multiplicar dois valores, mas utilizamos o símbolo de adição (`+`).
 
-O programa atende ao nosso objetivo?
+Por que o computador realizou uma soma?
 
-Identifique o problema, modifique a condição e compare os resultados.
+- [ ] Porque executou a instrução que escrevemos.
+- [ ] Porque escolheu sozinho qual cálculo realizar.
+
+### 03 — Investigando os limites
+
+Uma compra não pode ultrapassar R$ 50,00.
+
+Qual condição permite uma compra de exatamente R$ 50,00?
+
+- [ ] `total < 50`
+- [ ] `total <= 50`
+
+### 04 — Uma pequena alteração
+
+Em nosso sistema de acesso, precisamos verificar se o cartão está autorizado e
+se a senha está correta.
+
+Qual operador devemos utilizar para garantir que as duas condições sejam
+atendidas?
+
+- [ ] `or`
+- [ ] `and`
+
+### 05 — Prevendo possíveis problemas
+
+Nosso organizador encontrou dois arquivos com o mesmo nome.
+
+Ainda não definimos o que fazer nessa situação.
+
+Qual seria a decisão mais segura para evitar a perda de informações?
+
+- [ ] Substituir o arquivo existente automaticamente.
+- [ ] Interromper a operação e investigar a situação.
+
+### 06 — Investigando um erro
+
+Encontramos um resultado diferente do esperado.
+
+Qual seria uma boa maneira de começar a investigar o problema?
+
+- [ ] Alterar várias instruções ao mesmo tempo.
+- [ ] Observar os valores e investigar uma instrução de cada vez.
+
+### 07 — Entendendo a depuração
+
+Utilizamos `view()` para observar os valores das variáveis e descobrir onde está
+um erro.
+
+Como chamamos o processo de investigar e corrigir problemas em um programa?
+
+- [ ] Decomposição (_decomposition_).
+- [ ] Depuração (_debugging_).
+- [ ] Incremento (_increment_).
+
+### 08 — Um teste é suficiente?
+
+Nosso programa funcionou corretamente com o primeiro valor que utilizamos.
+
+Por que devemos testar outros valores?
+
+- [ ] Porque outras situações podem revelar erros que ainda não encontramos.
+- [ ] Porque precisamos obter sempre o mesmo resultado.
+
+### 09 — Aprendendo com os erros
+
+Encontramos um bug durante um teste.
+
+O que essa descoberta nos permite fazer?
+
+- [ ] Entender melhor o comportamento do programa e melhorar nossa solução.
+- [ ] Concluir que precisamos abandonar todo o código que desenvolvemos.
 
 ## Explore com a inteligência artificial
 

@@ -1,100 +1,171 @@
 # Dividindo problemas em partes menores
 
-Imagine que sua pasta de Downloads possui centenas de arquivos desorganizados.
+Imagine que você precisa arrumar seu quarto.
 
-Existem imagens, documentos, vídeos e músicas misturados.
+Existem roupas, brinquedos, livros e sapatos espalhados por todos os lados.
 
-Você decide desenvolver um programa para organizar esses arquivos
-automaticamente.
+Por onde começar?
 
-Por onde começaria?
+Você pode começar guardando as roupas, depois os livros e, por último, os
+brinquedos.
 
-Quando observamos um problema inteiro, ele pode parecer complicado. Mas podemos
-facilitar nossa tarefa dividindo o problema em partes menores.
+Percebeu o que fizemos?
 
-Chamamos esse processo de decomposição (_decomposition_).
+Em vez de tentar resolver tudo de uma vez, dividimos o problema em pequenas
+tarefas.
 
-## Dividindo nosso problema
+Na programação, podemos fazer a mesma coisa.
 
-Antes de escrever código, podemos identificar as principais tarefas do nosso
-organizador:
+Chamamos isso de decomposição (_decomposition_).
 
-1. Identificar os arquivos existentes.
+## Vamos organizar nosso computador?
+
+Imagine que sua pasta de Downloads está cheia de arquivos misturados.
+
+Existem fotos, músicas, vídeos e documentos.
+
+Queremos criar um programa que organize tudo isso automaticamente.
+
+Podemos dividir nosso problema em pequenas tarefas:
+
+1. Encontrar os arquivos.
 2. Descobrir o tipo de cada arquivo.
-3. Verificar se existe uma pasta adequada.
-4. Mover os arquivos.
-5. Informar o resultado da organização.
+3. Verificar se existe uma pasta para guardá-lo.
+4. Colocar cada arquivo na pasta correta.
+5. Informar que a organização terminou.
 
-Agora podemos investigar cada tarefa separadamente.
+Agora temos pequenas tarefas para resolver.
 
-Não precisamos resolver todos os problemas ao mesmo tempo.
+Não precisamos fazer tudo de uma vez.
 
-Podemos começar identificando os tipos de arquivos e, quando essa parte estiver
-funcionando, avançar para a próxima.
+Podemos resolver uma tarefa, verificar se ela funciona e depois partir para a
+próxima.
 
-## Reutilizando instruções — FUNCTION
+## E se precisarmos fazer a mesma coisa várias vezes?
 
 Lembra da nossa história do mercado?
 
-Imagine que precisamos calcular o preço total de diferentes produtos.
+Imagine que precisamos calcular quanto vamos gastar comprando alguns produtos.
 
-Em vez de escrever o mesmo cálculo diversas vezes, podemos criar uma função
-(_function_).
+- Dois sucos de R$ 8,00.
+- Três chocolates de R$ 6,00.
+- Um pacote de arroz de R$ 12,00.
 
-Na Hurtip, utilizamos `function`:
+Em todas essas situações, precisamos fazer o mesmo cálculo:
+
+Preço × Quantidade.
+
+Em vez de escrever o mesmo cálculo várias vezes, podemos guardar essas
+instruções e utilizá-las sempre que precisarmos.
+
+É para isso que podemos utilizar uma função (_function_).
+
+## Criando nossa primeira função
+
+Na Hurtip, utilizamos a palavra `function` para criar uma função.
 
 ```hurtip
-// Calcular o preço total de um produto
 function calcularTotal(preco, quantidade) {
     return preco * quantidade
 }
+```
 
+Imagine essa função como uma pequena máquina.
+
+Colocamos duas informações nela, a máquina faz o cálculo e nos entrega o
+resultado.
+
+```text
+Preço: 8       Quantidade: 2
+     |              |
+     +------+-------+
+            |
+      calcularTotal
+            |
+            v
+            16
+```
+
+Vamos entender cada parte?
+
+| Instrução            | O que estamos dizendo ao computador?                   |
+| -------------------- | ------------------------------------------------------ |
+| `function`           | Vamos criar uma função.                                |
+| `calcularTotal`      | Este será o nome da nossa função.                      |
+| `preco, quantidade`  | Estas são as informações que a função precisa receber. |
+| `return`             | Entregue o resultado.                                  |
+| `preco * quantidade` | Multiplique o preço pela quantidade.                   |
+
+As informações que uma função espera receber são chamadas de parâmetros
+(_parameters_).
+
+## Como podemos utilizar nossa função?
+
+Agora que criamos nossa função, podemos utilizá-la sempre que precisarmos.
+
+```hurtip
 view(calcularTotal(8, 2))
 view(calcularTotal(6, 3))
 view(calcularTotal(12, 1))
 ```
 
-Nossa função recebe duas informações, realiza um cálculo e devolve o resultado.
+O resultado será:
 
-| Elemento              | Significado                         |
-| --------------------- | ----------------------------------- |
-| `function`            | Declara uma função.                 |
-| `calcularTotal`       | Nome da função.                     |
-| `preco`, `quantidade` | Parâmetros que recebem informações. |
-| `return`              | Devolve o resultado.                |
+```text
+16
+18
+12
+```
 
-Podemos utilizar essa mesma função quantas vezes precisarmos, fornecendo valores
-diferentes.
+Observe que não precisamos escrever o cálculo novamente.
 
-Experimente calcular o preço total de outros produtos.
+Apenas entregamos informações diferentes para a mesma função.
 
-## Como outras linguagens representam funções?
+Chamamos isso de reutilização de código.
 
-Cada linguagem possui sua própria sintaxe para declarar funções.
+## Como outras linguagens criam funções?
 
-| Linguagem  | Início da declaração                                    |
+Cada linguagem possui sua própria maneira de escrever instruções.
+
+Observe como podemos começar a criar essa mesma função em diferentes linguagens:
+
+| Linguagem  | Início da função                                        |
 | ---------- | ------------------------------------------------------- |
 | Python     | `def calcularTotal(preco, quantidade):`                 |
 | JavaScript | `function calcularTotal(preco, quantidade)`             |
 | C++        | `double calcularTotal(double preco, double quantidade)` |
 | Hurtip     | `function calcularTotal(preco, quantidade)`             |
 
-Esses exemplos representam apenas o início da declaração.
+Não precisa decorar essas diferenças.
 
-A maneira de escrever muda, mas a ideia de organizar e reutilizar instruções
-permanece.
+O mais importante é entender que, mesmo utilizando palavras diferentes, a ideia
+continua sendo a mesma.
 
-Continuaremos utilizando nomes em português para facilitar o aprendizado, embora
-utilizar nomes de funções e variáveis em inglês seja uma convenção amplamente
-adotada na programação.
+Durante nosso aprendizado, utilizaremos nomes em português para facilitar a
+compreensão.
+
+Você também encontrará muitos programas que utilizam nomes em inglês.
 
 ## Voltando ao nosso organizador de arquivos
 
-Podemos começar desenvolvendo uma função responsável por identificar o tipo de
-um arquivo pela sua extensão.
+Lembra que uma das nossas tarefas era descobrir o tipo de cada arquivo?
+
+Imagine os seguintes arquivos:
+
+| Arquivo        | Tipo      |
+| -------------- | --------- |
+| `foto.png`     | Imagem    |
+| `trabalho.pdf` | Documento |
+| `musica.mp3`   | Música    |
+
+A parte que aparece depois do ponto é chamada de extensão do arquivo.
+
+Podemos utilizar essa informação para ajudar nosso programa a identificar o tipo
+de arquivo.
+
+Vamos criar uma função para cuidar dessa tarefa?
 
 ```hurtip
-// Identificar o tipo pela extensão do arquivo
 function identificarTipo(extensao) {
     if (extensao == "png" or extensao == "jpg") {
         return "Imagens"
@@ -106,118 +177,190 @@ function identificarTipo(extensao) {
 
     return "Outros"
 }
+```
 
+Nossa função recebe uma extensão, verifica as possibilidades e devolve uma
+resposta.
+
+Agora podemos experimentar:
+
+```hurtip
 view(identificarTipo("png"))
 view(identificarTipo("pdf"))
 view(identificarTipo("mp3"))
 ```
 
-Perceba que estamos utilizando conhecimentos dos capítulos anteriores:
-variáveis, condições e operadores lógicos.
+O resultado será:
 
-Ainda não estamos movimentando arquivos reais. Estamos desenvolvendo apenas uma
-parte da lógica do nosso organizador.
+```text
+Imagens
+Documentos
+Outros
+```
 
-Experimente acrescentar uma condição para identificar arquivos de áudio.
+Por que `mp3` aparece como "Outros"?
 
-## Cada parte possui uma responsabilidade
+Porque ainda não ensinamos nossa função a identificar arquivos de música.
 
-Imagine que nosso organizador cresceu.
+Perceba que estamos utilizando conhecimentos que aprendemos nos capítulos
+anteriores.
 
-Podemos representar sua estrutura da seguinte maneira:
+Estamos juntando pequenas coisas que aprendemos para criar algo novo.
+
+Por enquanto, nosso programa apenas identifica tipos de arquivos pelas extensões
+informadas. Ele ainda não organiza arquivos reais.
+
+## Cada parte cuida de uma tarefa
+
+Imagine uma equipe trabalhando em nosso organizador de arquivos.
+
+Cada pessoa pode cuidar de uma tarefa diferente.
+
+Podemos organizar nosso programa da mesma maneira:
 
 ```text
 Organizador de arquivos
     |
-    +-- Identificar arquivos
+    +-- Encontrar arquivos
     +-- Identificar tipos
     +-- Verificar pastas
     +-- Mover arquivos
-    +-- Apresentar resultados
+    +-- Mostrar resultados
 ```
 
-Separar responsabilidades pode facilitar a compreensão, os testes e a manutenção
-do programa.
+Se nosso programa estiver identificando uma imagem como documento, já sabemos
+por onde começar a procurar o erro.
 
-Se a identificação dos tipos apresentar um erro, podemos começar investigando
-essa parte, em vez de revisar todas as instruções.
+Podemos investigar a parte responsável por identificar os tipos de arquivos.
 
-Mas isso não significa que precisamos dividir absolutamente tudo.
+Não precisamos investigar o programa inteiro de uma vez.
 
-Criar partes desnecessárias também pode dificultar a compreensão.
+## Precisamos dividir tudo?
 
-O objetivo é organizar o problema de maneira que faça sentido.
+Não.
 
-## Experimente
+Imagine que você precisa guardar apenas um livro.
 
-### Desafio 01 — Organizando arquivos
+Não faz sentido criar dez pequenas tarefas para fazer algo tão simples.
 
-Amplie nossa função `identificarTipo` para reconhecer:
+Na programação, também precisamos pensar assim.
 
-- Imagens.
-- Documentos.
-- Músicas.
-- Vídeos.
-- Arquivos desconhecidos.
+Dividimos um problema quando isso nos ajuda a entender, organizar ou reutilizar
+nossas instruções.
 
-Depois, teste diferentes extensões e observe os resultados.
+O objetivo é facilitar, não complicar.
 
-### Desafio 02 — Criando um sistema de compras
+## Vamos testar o que aprendemos?
 
-Imagine que você deseja desenvolver um programa para controlar as despesas de
-uma compra.
+Escolha a alternativa que você acredita estar correta.
 
-O programa precisa receber os preços, calcular o total, verificar o orçamento e
-informar quanto dinheiro restou.
+### 01 — Por onde começar?
 
-Como você dividiria esse problema?
+Queremos criar um programa para organizar centenas de arquivos.
 
-Identifique quais tarefas poderiam ser representadas por funções e quais
-informações cada função precisaria receber.
+Qual seria uma boa maneira de começar?
 
-Não se preocupe em desenvolver o programa inteiro imediatamente. Comece
-organizando suas ideias.
+- [ ] Dividir o problema em pequenas tarefas.
+- [ ] Tentar resolver todas as tarefas ao mesmo tempo.
+
+### 02 — Reutilizando instruções
+
+Precisamos fazer o mesmo cálculo para dez produtos diferentes.
+
+Como podemos evitar escrever o mesmo cálculo várias vezes?
+
+- [ ] Criando uma função que podemos reutilizar.
+- [ ] Criando uma cópia do cálculo para cada produto.
+
+### 03 — Recebendo informações
+
+Nossa função calcula o preço total de uma compra.
+
+Quais informações ela precisa receber?
+
+- [ ] O nome e a cor do produto.
+- [ ] O preço e a quantidade do produto.
+
+### 04 — Entregando um resultado
+
+Uma função recebe dois números, realiza um cálculo e precisa devolver o
+resultado.
+
+Qual instrução podemos utilizar na Hurtip?
+
+- [ ] `create`
+- [ ] `return`
+- [ ] `if`
+
+### 05 — Investigando um problema
+
+Nosso organizador está colocando imagens na pasta de documentos.
+
+Qual parte devemos investigar primeiro?
+
+- [ ] A parte que identifica os tipos de arquivos.
+- [ ] A parte que informa que a organização terminou.
+
+### 06 — Reutilizando uma função
+
+Criamos uma função para calcular o preço total de dois sucos.
+
+Podemos utilizar essa mesma função para calcular o preço total de três
+chocolates?
+
+- [ ] Sim, basta fornecer informações diferentes.
+- [ ] Não, precisamos criar outra função para cada produto.
+
+### 07 — Organizando nossas ideias
+
+Precisamos dividir absolutamente todas as instruções de um programa em funções?
+
+- [ ] Sim, quanto mais funções, melhor.
+- [ ] Não, devemos dividir quando isso ajuda a organizar nossa solução.
 
 ## Explore com a inteligência artificial
 
-Apresente sua ideia para uma inteligência artificial:
+Você também pode utilizar a inteligência artificial para praticar o que
+aprendemos.
 
-> Estou aprendendo sobre decomposição de problemas. Analise minha proposta e me
-> ajude a identificar responsabilidades, instruções reutilizáveis e divisões
-> desnecessárias. Não desenvolva o programa inteiro. Quero compreender como
-> organizar minha própria solução.
+**Aprendendo a dividir problemas**
 
-Se quiser continuar praticando:
+> Apresente uma tarefa simples do cotidiano e me ajude a dividi-la em pequenas
+> partes. Faça perguntas e deixe que eu tente encontrar minhas próprias
+> respostas.
 
-> Apresente desafios em que eu precise dividir problemas em partes menores e
-> desenvolver funções. Apresente um desafio por vez, aguarde minha resposta e
-> aumente a dificuldade conforme eu evoluir. Utilize a documentação da Hurtip
-> como referência para os exemplos em código.
+**Entendendo funções**
 
-Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
-que precisar.
+> Explique como funcionam as funções na programação utilizando exemplos simples
+> do cotidiano. Considere que estou começando a aprender.
+
+**Aprendendo a reutilizar código**
+
+> Apresente situações em que utilizar uma função pode evitar que eu escreva as
+> mesmas instruções várias vezes. Deixe que eu tente identificar essas
+> situações.
 
 ## Antes de continuar
 
-Aprendemos que podemos dividir problemas complexos em partes menores, organizar
-responsabilidades e reutilizar instruções.
+Neste capítulo, aprendemos que podemos:
 
-Uma função pode receber informações, executar instruções e devolver um
-resultado.
+- Dividir um problema em pequenas tarefas.
+- Criar funções para guardar instruções.
+- Reutilizar uma função com informações diferentes.
+- Investigar erros em partes específicas do programa.
 
 Mas imagine que nosso organizador encontra dois arquivos com o mesmo nome.
 
-O que deveria acontecer?
+O que ele deveria fazer?
 
-Deveríamos substituir um deles? Alterar seu nome? Ignorar o arquivo?
+Substituir um deles? Alterar o nome? Manter os dois?
 
-Nem sempre nossa primeira solução considera todas as possibilidades.
+Nem sempre conseguimos imaginar todas as situações na primeira tentativa.
 
-No próximo capítulo, vamos investigar erros, comportamentos inesperados e
-maneiras de melhorar nossas soluções.
+No próximo capítulo, vamos aprender a investigar erros e melhorar nossas
+soluções.
 
 ---
 
 [Anterior: Identificando padrões e repetições](06-repetition.md) |
-[Voltar ao módulo](README.md) |
 [Próximo: Investigando erros e possibilidades](08-logical-errors.md)

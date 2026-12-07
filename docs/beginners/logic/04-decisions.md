@@ -148,6 +148,38 @@ if (temperatura < 20) {
 }
 ```
 
+### Vamos entender o código?
+
+- `create temperatura = 30` — Crie uma variável chamada temperatura com o
+  valor 30.
+- `if (temperatura < 20)` — Se a temperatura for menor que 20, mostre "Desligar
+  ventilador" e "Ligar aquecedor".
+- `else if (temperatura > 28)` — Senão, se a temperatura for maior que 28,
+  mostre "Desligar aquecedor" e "Ligar ventilador".
+- `else` — Caso nenhuma das condições anteriores seja verdadeira, mostre
+  "Desligar aquecedor" e "Desligar ventilador".
+
+### Como lembrar desses símbolos?
+
+Imagine dois amigos da turma: um baixinho e um jogador de basquete.
+
+- `<` — Menor que. A ponta aponta para a esquerda. Lembre-se do baixinho da
+  turma.
+- `>` — Maior que. A ponta aponta para a direita. Lembre-se do jogador de
+  basquete.
+
+Para lembrar o significado: esquerda é o baixinho, direita é o jogador alto.
+
+```text
+5 < 10  →  5 é menor que 10.
+10 > 5  →  10 é maior que 5.
+```
+
+Outra dica: o lado aberto do símbolo sempre fica virado para o número maior.
+Como a temperatura é 30, o programa mostra:
+
+## E se esquecermos uma instrução?
+
 Imagine que o aquecedor estava ligado e a temperatura aumentou.
 
 Se apenas ligássemos o ventilador, sem desligar o aquecedor, poderíamos manter
@@ -182,38 +214,104 @@ Acrescentamos apenas um símbolo, mas alteramos o comportamento da nossa soluç�
 Ao desenvolver condições, experimente testar valores próximos aos limites
 estabelecidos.
 
-## Experimente
+## Vamos testar o que aprendemos?
 
-### Desafio 01 — Controlando um elevador
+Escolha a alternativa que você acredita estar correta.
 
-Uma pessoa está no terceiro andar e solicita o elevador.
+### 01 — Tomando decisões
 
-O que deveria acontecer se o elevador estivesse no primeiro, no quinto ou no
-próprio terceiro andar?
+Na programação, podemos escolher diferentes caminhos dependendo de uma condição?
 
-Você pode começar utilizando:
+- [ ] Sim, podemos decidir quais instruções executar.
+- [ ] Não, precisamos executar sempre as mesmas instruções.
 
-```hurtip
-create andarAtual = 1
-create andarSolicitado = 3
-```
+### 02 — Verdadeiro ou falso?
 
-Desenvolva as condições necessárias para decidir se o elevador deve subir,
-descer ou permanecer no mesmo andar.
+Qual valor representa verdadeiro na programação?
 
-### Desafio 02 — Quanto posso gastar?
+- [ ] `false`
+- [ ] `true`
 
-Imagine que você possui R$ 50,00 para realizar uma compra.
+### 03 — Entendendo o `if`
 
-Desenvolva um programa que apresente uma mensagem diferente quando:
+Utilizamos `if` para executar instruções quando uma condição é verdadeira.
 
-- O valor da compra for menor que o orçamento.
-- O valor for exatamente igual ao orçamento.
-- O valor ultrapassar o orçamento.
+Qual palavra em português representa `if`?
 
-Experimente utilizar `if`, `else if` e `else`.
+- [ ] Senão.
+- [ ] Se.
+- [ ] Repetir.
 
-Teste diferentes valores e compare os resultados com suas expectativas.
+### 04 — Entendendo o `else`
+
+Se a condição do `if` for falsa, qual estrutura podemos utilizar para seguir
+outro caminho?
+
+- [ ] `create`
+- [ ] `view()`
+- [ ] `else`
+
+### 05 — Comparando valores
+
+Qual símbolo representa "menor que"?
+
+- [ ] `>`
+- [ ] `<`
+- [ ] `==`
+
+### 06 — Comparando preços
+
+Um suco custa R$ 8,00.
+
+A comparação `8 < 10` é verdadeira ou falsa?
+
+- [ ] Verdadeira (`true`).
+- [ ] Falsa (`false`).
+
+### 07 — Guardar ou comparar?
+
+Na Hurtip, utilizamos `=` para guardar um valor.
+
+Qual operador utilizamos para verificar se dois valores são iguais?
+
+- [ ] `==`
+- [ ] `=`
+- [ ] `!=`
+
+### 08 — Mais de dois caminhos
+
+Quando precisamos verificar outra condição porque a anterior foi falsa, podemos
+utilizar:
+
+- [ ] `create`
+- [ ] `else if`
+- [ ] `view()`
+
+### 09 — Prestando atenção aos limites
+
+Queremos comprar um suco que custa até R$ 10,00, incluindo o valor de R$ 10,00.
+
+Qual comparação representa essa condição?
+
+- [ ] `preco < 10`
+- [ ] `preco <= 10`
+
+### 10 — Pensando como um programador
+
+Esquecemos de desligar o aquecedor antes de ligar o ventilador.
+
+Uma instrução esquecida pode gerar um bug, mesmo quando o código está escrito
+corretamente?
+
+- [ ] Sim, também podemos cometer erros de lógica.
+- [ ] Não, basta escrever o código corretamente.
+
+Conseguiu responder? Perceba quantos conceitos de programação você já conhece!
+
+Se alguma pergunta trouxe dúvidas, experimente revisitar o conteúdo. Aprenda no
+seu ritmo.
+
+> Envie para a IA e pergunte se você acertou
 
 ## Explore com a inteligência artificial
 

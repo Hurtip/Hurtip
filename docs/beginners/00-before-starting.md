@@ -1,275 +1,164 @@
-# 00 — Antes de começar, conheça algumas coisas
+# 00 — Tudo começa com curiosidade
 
-Você não precisa dominar todos esses assuntos antes de começar a programar.
+Já parou para pensar em como os programas que utilizamos todos os dias foram
+criados?
 
-Mas conhecer algumas ferramentas e conceitos vai ajudar você a entender como
-desenvolvemos, organizamos e compartilhamos nossos projetos.
+Um jogo, uma calculadora, um aplicativo de mensagens ou até mesmo um programa
+que organiza arquivos no computador.
 
-Explore cada assunto no seu ritmo. Volte a este material sempre que precisar.
+Antes de existirem, alguém teve uma ideia, investigou um problema e começou a
+experimentar possíveis soluções.
 
-## O que é open source?
+Agora é a sua vez de experimentar.
 
-Um projeto open source disponibiliza seu código-fonte sob uma licença que
-permite estudar, utilizar, modificar e compartilhar o código conforme suas
-condições.
+## Você já deu os primeiros passos
 
-A Hurtip faz parte desse universo.
+Ao longo dos capítulos de lógica de programação, aprendemos a compreender
+problemas, organizar instruções, tomar decisões e investigar diferentes
+possibilidades.
 
-Você pode explorar nosso código, propor mudanças e participar do seu
-desenvolvimento.
+Esses conhecimentos serão utilizados daqui em diante.
 
-## O que são Git e GitHub?
+A diferença é que agora vamos representar nossas ideias através do código e
+observar o computador executando nossas instruções.
 
-Imagine que você modificou um programa e percebeu que alguma coisa deixou de
-funcionar.
+Não precisa memorizar tudo o que estudamos.
 
-Como recuperar uma versão anterior? Como descobrir o que mudou?
+Você poderá retornar aos capítulos anteriores sempre que precisar.
 
-O Git permite registrar o histórico de alterações de um projeto e acompanhar sua
-evolução.
+## O que podemos criar?
 
-O GitHub é uma plataforma onde podemos hospedar repositórios, compartilhar
-projetos e colaborar com outras pessoas.
+Programar não significa apenas desenvolver aplicativos ou grandes sistemas.
 
-| Ferramenta | Responsabilidade                             |
-| ---------- | -------------------------------------------- |
-| Git        | Controlar o histórico de alterações.         |
-| GitHub     | Hospedar projetos e facilitar a colaboração. |
+Podemos começar com pequenas ideias:
 
-São ferramentas diferentes que podem trabalhar juntas.
+- Uma calculadora.
+- Um jogo de perguntas e respostas.
+- Um programa que ajuda a organizar nossas tarefas.
+- Um gerador de senhas.
+- Uma ferramenta que resolve algum problema do nosso cotidiano.
 
-[Crie sua conta no GitHub](https://github.com/).
+Uma ideia simples pode ser o começo de algo muito maior.
 
-## O que é um repositório?
+Também não precisa escolher agora o que deseja desenvolver.
 
-Um repositório reúne os arquivos de um projeto e, quando utiliza Git, seu
-histórico de alterações.
+Muitas ideias aparecem enquanto estamos aprendendo e experimentando.
 
-Ele pode conter código, documentação, testes, imagens e outros recursos.
+## Por que vamos utilizar a Hurtip?
 
-Seus repositórios também podem fazer parte do seu portfólio, mostrando o que
-você está aprendendo e construindo.
+A Hurtip é uma linguagem de programação independente, experimental e de código
+aberto.
 
-## Quais arquivos um projeto pode ter?
+Vamos utilizá-la para colocar em prática os conhecimentos que desenvolvemos até
+aqui.
 
-Um projeto não é feito apenas de código.
+Observe uma pequena instrução:
 
-| Arquivo              | Para que serve?                                        |
-| -------------------- | ------------------------------------------------------ |
-| `README.md`          | Apresenta o projeto e explica como utilizá-lo.         |
-| `LICENSE`            | Define as condições de utilização do código.           |
-| `CONTRIBUTING.md`    | Orienta quem deseja colaborar.                         |
-| `CHANGELOG.md`       | Registra mudanças importantes entre versões.           |
-| `CODE_OF_CONDUCT.md` | Estabelece princípios de convivência.                  |
-| `.gitignore`         | Define arquivos não rastreados que o Git deve ignorar. |
-| `SECURITY.md`        | Orienta como comunicar problemas de segurança.         |
-
-Nem todo projeto precisa começar com todos esses arquivos.
-
-Um README e uma licença adequada já são um bom começo para seu primeiro projeto
-open source.
-
-## O que é um commit?
-
-Um commit registra um conjunto de alterações no histórico de um projeto.
-
-Sua mensagem ajuda outras pessoas a compreender o que foi modificado.
-
-Alguns exemplos seguindo o padrão Conventional Commits:
-
-| Mensagem                      | Significado                  |
-| ----------------------------- | ---------------------------- |
-| `feat: add calculator`        | Adiciona uma funcionalidade. |
-| `fix: correct calculation`    | Corrige um problema.         |
-| `docs: update README`         | Atualiza a documentação.     |
-| `test: add calculation tests` | Adiciona testes.             |
-
-Não precisa memorizar esse padrão agora.
-
-O importante é registrar alterações de maneira organizada e compreensível.
-
-## Algumas palavras que você encontrará
-
-| Termo        | Quando utilizar?                             |
-| ------------ | -------------------------------------------- |
-| Clone        | Criar uma cópia local de um repositório.     |
-| Branch       | Trabalhar em alterações separadamente.       |
-| Fork         | Criar uma cópia de um repositório no GitHub. |
-| Issue        | Registrar um problema, ideia ou proposta.    |
-| Commit       | Registrar alterações no histórico.           |
-| Push         | Enviar commits para um repositório remoto.   |
-| Pull         | Buscar e integrar alterações remotas.        |
-| Pull Request | Propor alterações para revisão e integração. |
-| Release      | Disponibilizar uma versão do projeto.        |
-
-Vamos conhecer alguns desses recursos na prática.
-
-## Vamos criar nosso primeiro Fork?
-
-Um Fork permite experimentar mudanças sem modificar diretamente o projeto
-original.
-
-Você pode utilizá-lo para estudar, desenvolver funcionalidades, corrigir
-problemas ou preparar uma contribuição.
-
-1. Entre na sua conta do GitHub.
-2. Acesse o [repositório da Hurtip](https://github.com/Hurtip/Hurtip).
-3. Localize o botão `Fork`.
-4. Clique em `Create fork`.
-
-Agora você possui uma cópia da Hurtip em sua conta.
-
-As alterações realizadas no seu Fork não modificam automaticamente o projeto
-original.
-
-Não precisa modificar nenhum código neste momento. Explore os arquivos e conheça
-o projeto.
-
-## Quando criar uma Issue?
-
-Uma Issue permite registrar algo que precisa ser discutido, investigado ou
-desenvolvido.
-
-Você pode utilizá-la para:
-
-- Comunicar um problema.
-- Identificar um erro na documentação.
-- Compartilhar uma ideia.
-- Propor uma funcionalidade.
-
-Antes de criar uma Issue, verifique se alguém já registrou algo semelhante.
-
-Não precisa saber resolver um problema para ajudar a identificá-lo.
-
-[Conheça as Issues da Hurtip](https://github.com/Hurtip/Hurtip/issues).
-
-## Quando criar um Pull Request?
-
-Um Pull Request permite propor alterações para que outras pessoas possam
-analisar, discutir e revisar.
-
-Você pode utilizá-lo para compartilhar uma correção, funcionalidade, melhoria na
-documentação ou novos testes.
-
-Uma contribuição não é aceita automaticamente. A revisão ajuda a manter a
-qualidade e a segurança do projeto.
-
-[Conheça os Pull Requests da Hurtip](https://github.com/Hurtip/Hurtip/pulls).
-
-### Pull e Pull Request são a mesma coisa?
-
-Não.
-
-| Recurso      | Finalidade                                                      |
-| ------------ | --------------------------------------------------------------- |
-| Pull         | Buscar e integrar alterações remotas utilizando Git.            |
-| Pull Request | Propor alterações para revisão em uma plataforma como o GitHub. |
-
-Apesar dos nomes semelhantes, possuem responsabilidades diferentes.
-
-## Como esses recursos trabalham juntos?
-
-Imagine que você encontrou uma informação incorreta na documentação da Hurtip.
-
-Pode comunicar o problema através de uma Issue. Se quiser participar da solução,
-poderá seguir um caminho como este:
-
-```text
-Identificar um problema
-        |
-Criar uma Issue
-        |
-Criar um Fork
-        |
-Clonar o repositório
-        |
-Criar uma Branch
-        |
-Realizar a alteração
-        |
-Registrar um Commit
-        |
-Enviar com Push
-        |
-Abrir um Pull Request
-        |
-Revisão da contribuição
+```hurtip
+view("Olá, mundo!")
 ```
 
-Caso sua contribuição seja aceita, ela poderá fazer parte do histórico da
-Hurtip.
+Essa instrução apresenta uma mensagem:
 
-Essa sequência é apenas um exemplo. Nem toda contribuição exige uma Issue ou um
-Fork.
+```text
+Olá, mundo!
+```
 
-Uma pequena correção também é uma contribuição.
+Parece simples, certo?
 
-Vamos explorar esse processo com mais detalhes em
-[Você também pode fazer parte disso](07-contributing.md).
+É assim que podemos começar: com pequenas instruções, descobrindo novas
+possibilidades conforme avançamos.
 
-## Explore com a IA
+Não precisa compreender todos os elementos desse código agora.
 
-Você pode utilizar a inteligência artificial para compreender esses conceitos
-antes de aprender seus comandos.
+Vamos conhecê-los na prática.
 
-| Quero entender... | Posso perguntar...                               |
-| ----------------- | ------------------------------------------------ |
-| Open source       | O que é open source e como posso participar?     |
-| Git e GitHub      | Qual é a diferença entre essas ferramentas?      |
-| Repositórios      | Como posso organizar meu primeiro projeto?       |
-| Documentação      | Quais arquivos meu projeto realmente precisa?    |
-| Commits           | Como registrar alterações de maneira organizada? |
-| Fork e Branch     | Como experimentar sem afetar o projeto original? |
-| Issues            | Como descrever um problema ou uma ideia?         |
-| Pull Requests     | Como compartilhar uma contribuição?              |
+## Aprendendo enquanto criamos
 
-Experimente também:
+Não esperamos que você conheça todas as instruções de uma linguagem antes de
+desenvolver seu primeiro programa.
 
-> Explique como Git, GitHub, Fork, Branch, Commit, Issue e Pull Request
-> trabalham juntos. Utilize um exemplo de duas pessoas desenvolvendo um pequeno
-> projeto open source.
+Vamos seguir um processo:
 
-Questione as respostas e procure compreender os comandos antes de executá-los.
+```text
+Ter uma ideia
+      |
+Organizar nossas instruções
+      |
+Escrever o código
+      |
+Observar o resultado
+      |
+Questionar e experimentar
+      |
+Melhorar nossa solução
+```
 
-[Explore outras maneiras de utilizar a IA](using-ai.md).
+Esse processo poderá se repetir diversas vezes durante o desenvolvimento de um
+programa.
 
-## Conheça o projeto do qual você faz parte
+Nem sempre nossas ideias funcionarão na primeira tentativa.
 
-Explore o [repositório da Hurtip](https://github.com/Hurtip/Hurtip).
+Investigar por que algo não funcionou também faz parte do aprendizado.
 
-Observe os arquivos, os commits, as Issues, os Pull Requests e a documentação.
+## E a inteligência artificial?
 
-Tente identificar os conceitos que acabamos de conhecer.
+Você poderá utilizar a inteligência artificial durante seus experimentos.
 
-Encontrou algo que não entende? Pergunte.
+Ela pode ajudar a compreender uma instrução, investigar um erro, explorar uma
+ideia ou descobrir diferentes maneiras de resolver um problema.
 
-Percebeu algo que poderia melhorar? Compartilhe.
+Mas procure participar das decisões.
 
-Você também pode colaborar enquanto aprende.
+Quando receber um código, tente compreender o que ele faz.
 
-## Precisamos aprender tudo isso agora?
+Questione as instruções, modifique pequenos detalhes e observe o que acontece.
 
-Não.
+Não precisa evitar a inteligência artificial para aprender a programar.
 
-Este documento apresenta ferramentas e conceitos que você encontrará durante seu
-aprendizado.
+O importante é utilizá-la de uma maneira que também desenvolva seus
+conhecimentos e sua autonomia.
 
-Você pode começar a programar, explorar a lógica de programação e conhecer essas
-ferramentas conforme precisar delas.
+Vamos explorar isso com mais detalhes durante nossa jornada.
 
-Escolha seu próximo passo:
+## Uma linguagem construída coletivamente
 
-- [Introdução à programação](01-getting-started.md).
-- [Lógica de programação](logic/README.md).
+A Hurtip é um projeto open source.
 
-O conhecimento é livre. O caminho é seu. A construção é coletiva.
+Isso significa que seu código-fonte está disponível sob uma licença que permite
+estudar, utilizar, modificar e compartilhar o código conforme suas condições.
 
-**A Hurtip é do povo. De pessoas, para pessoas.**
+Além de aprender programação, você poderá participar da construção da própria
+linguagem.
+
+Não precisa ser um programador experiente para fazer parte disso.
+
+Compartilhar uma dúvida, identificar um problema, sugerir uma ideia ou melhorar
+uma explicação também são formas de colaborar.
+
+Mais adiante, vamos aprender como compartilhar nossos projetos e participar de
+iniciativas de código aberto.
+
+Por enquanto, vamos concentrar nossa atenção em aprender e criar.
+
+## Antes de continuar
+
+Você não precisa conhecer ferramentas complexas, dominar comandos ou entender
+como uma linguagem de programação funciona internamente.
+
+Vamos conhecer cada recurso conforme surgir a necessidade de utilizá-lo.
+
+Na próxima etapa, vamos preparar nosso computador para escrever e executar
+programas em Hurtip.
+
+[Vamos preparar nosso computador](01-getting-started.md){ .md-button
+.md-button--primary }
 
 ---
 
 **Explore. Questione. Experimente. Construa. Compartilhe.**
 
-**Próxima etapa:** [Por onde começar?](01-getting-started.md).
+**A Hurtip é do povo. De pessoas, para pessoas.**
 
-[Voltar ao guia de aprendizado](README.md).
+[Anterior: Do raciocínio ao código](logic/10-from-logic-to-code.md) |
+[Próximo: Por onde começar?](01-getting-started.md)

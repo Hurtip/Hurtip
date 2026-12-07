@@ -124,6 +124,51 @@ view("Bem-vindo,", nome)
 | `view()`  | Apresentar informações com quebra de linha.            |
 | `write()` | Apresentar informações sem quebra de linha automática. |
 
+A quebra de linha funciona como apertar Enter ao escrever um texto. Com
+`view()`, o próximo texto aparece em uma nova linha. Com `write()`, ele aparece
+na mesma linha.
+
+Exemplo com `view()`:
+
+```hurtip
+view("Olá")
+view("Mundo")
+```
+
+Resultado:
+
+```text
+Olá
+Mundo
+```
+
+Exemplo com `write()`:
+
+```hurtip
+write("Olá")
+write("Mundo")
+```
+
+Resultado:
+
+```text
+OláMundo
+```
+
+Se quiser separar as palavras na mesma linha, basta adicionar um espaço depois
+de `Olá`, dentro das aspas:
+
+```hurtip
+write("Olá ")
+write("Mundo")
+```
+
+Resultado:
+
+```text
+Olá Mundo
+```
+
 ## Todas as informações são iguais?
 
 Observe estas duas variáveis:
