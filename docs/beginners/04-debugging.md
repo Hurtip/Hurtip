@@ -107,6 +107,8 @@ Em qual momento perdemos um ponto?
 Investigar o comportamento de um programa para encontrar e corrigir problemas
 faz parte de uma prática conhecida como depuração (_debugging_).
 
+<!-- discovery:intro-debugging-01 -->
+
 ## Investigue uma parte de cada vez
 
 Lembra das funções que criamos?

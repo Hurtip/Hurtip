@@ -48,6 +48,8 @@ Experimente alterar o número de cartas para dez.
 
 Você precisou escrever novas instruções para cada carta?
 
+<!-- discovery:logic-repetition-01 -->
+
 ## Repetindo enquanto uma condição for verdadeira — WHILE
 
 Agora imagine que você precisa lavar todos os pratos que estão na pia.

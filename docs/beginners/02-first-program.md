@@ -98,6 +98,8 @@ Os resultados foram iguais?
 
 Investigue o que aconteceu.
 
+<!-- discovery:intro-first-program-01 -->
+
 ## Vamos fazer alguns cálculos?
 
 Lembra da nossa calculadora de compras?

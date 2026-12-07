@@ -41,6 +41,8 @@ Não precisamos fazer tudo de uma vez.
 Podemos resolver uma tarefa, verificar se ela funciona e depois partir para a
 próxima.
 
+<!-- discovery:logic-decomposition-01 -->
+
 ## E se precisarmos fazer a mesma coisa várias vezes?
 
 Lembra da nossa história do mercado?
