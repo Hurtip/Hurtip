@@ -66,6 +66,8 @@ e utilizamos `view()` para apresentar o resultado.
 Experimente alterar os preços e a quantidade de sucos. Antes de executar, tente
 calcular mentalmente o resultado.
 
+<!-- discovery:logic-input-process-output-01 -->
+
 ## Realizando operações matemáticas
 
 Na Hurtip, podemos utilizar diferentes operadores para realizar cálculos:

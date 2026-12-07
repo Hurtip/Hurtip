@@ -202,6 +202,8 @@ Você também pode pedir um desafio:
 
 Questione quantas vezes precisar.
 
+<!-- discovery:intro-learning-with-ai-01 -->
+
 ## A IA também pode errar
 
 Imagine que adicionamos três níveis ao nosso jogo:

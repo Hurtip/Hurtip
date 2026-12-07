@@ -214,6 +214,8 @@ Acrescentamos apenas um símbolo, mas alteramos o comportamento da nossa soluç�
 Ao desenvolver condições, experimente testar valores próximos aos limites
 estabelecidos.
 
+<!-- discovery:logic-decisions-01 -->
+
 ## Vamos testar o que aprendemos?
 
 Escolha a alternativa que você acredita estar correta.

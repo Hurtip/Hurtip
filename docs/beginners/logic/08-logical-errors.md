@@ -49,6 +49,8 @@ Deveríamos utilizar multiplicação em vez de adição.
 
 Chamamos isso de erro de lógica (_logic error_).
 
+<!-- discovery:logic-errors-01 -->
+
 ## Nem todos os erros são iguais
 
 Durante o desenvolvimento, podemos encontrar diferentes tipos de erros.

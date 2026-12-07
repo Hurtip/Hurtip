@@ -171,6 +171,8 @@ Sempre que precisarmos dessas operações, podemos carregar nosso módulo.
 
 Que outras funções poderíamos acrescentar?
 
+<!-- discovery:intro-first-library-01 -->
+
 ## Outras pessoas conseguem entender nosso código?
 
 Compare estas duas funções:

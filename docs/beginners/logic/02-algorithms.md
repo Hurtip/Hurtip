@@ -46,6 +46,8 @@ prepara um bolo de verdade.
 
 Experimente alterar a ordem das linhas e observe o resultado.
 
+<!-- discovery:logic-algorithms-01 -->
+
 ## O computador sabe o que estamos pensando?
 
 Imagine que você precisa ensinar um robô a preparar um sanduíche.

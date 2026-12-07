@@ -172,6 +172,8 @@ if (not cartaoBloqueado) {
 O cartão não estar bloqueado não significa que o acesso está autorizado. Ainda
 precisamos verificar as demais condições.
 
+<!-- discovery:logic-operators-01 -->
+
 ## Podemos combinar operadores?
 
 Vamos melhorar nosso sistema de segurança.

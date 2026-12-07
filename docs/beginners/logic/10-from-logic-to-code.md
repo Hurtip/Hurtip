@@ -102,6 +102,8 @@ Observe a relação entre aquilo que pensamos e as instruções que escrevemos.
 
 O raciocínio continua sendo o mesmo.
 
+<!-- discovery:logic-to-code-01 -->
+
 ## E se utilizarmos outra linguagem?
 
 Podemos representar essa mesma decisão de diferentes maneiras.
