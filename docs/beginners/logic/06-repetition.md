@@ -31,11 +31,15 @@ for (create carta = 1; carta <= 5; ++carta) {
 
 Observe as três partes da instrução:
 
-| Expressão          | Significado                        |
-| ------------------ | ---------------------------------- |
-| `create carta = 1` | Define o valor inicial.            |
-| `carta <= 5`       | Define a condição de continuidade. |
-| `++carta`          | Aumenta o valor em uma unidade.    |
+| Expressão          | Significado                                         |
+| ------------------ | --------------------------------------------------- |
+| `create carta = 1` | Comece pela carta número 1.                         |
+| `carta <= 5`       | Continue enquanto o número da carta for 5 ou menor. |
+| `++carta`          | Passe para a próxima carta, somando 1 ao número.    |
+
+Utilizamos ++carta quando precisamos aumentar um valor de 1 em 1. Isso é útil
+para contar objetos, avançar para o próximo item de uma lista ou controlar
+quantas vezes uma instrução será repetida.
 
 A cada repetição, o valor de `carta` aumenta até que a condição deixe de ser
 verdadeira.

@@ -59,6 +59,27 @@ verdadeiras.
 Essa representação é conhecida como tabela-verdade. Ela nos permite investigar
 as possíveis combinações de condições.
 
+### E se esquecermos alguma condição?
+
+Imagine que definimos apenas duas situações:
+
+- Cartão autorizado e senha correta: permitir entrada.
+- Cartão autorizado e senha incorreta: negar entrada.
+
+Mas e se o cartão não estiver autorizado e a senha estiver correta? O que o
+programa deveria fazer?
+
+Ao esquecer detalhes importantes, podemos deixar situações sem uma resposta
+definida.
+
+É assim que muitos bugs surgem: esquecemos de considerar alguma situação e o
+programa acaba se comportando de uma maneira que não esperávamos.
+
+Por isso, antes de escrever código, é importante pensar nas diferentes situações
+que podem acontecer.
+
+## Colocando a lógica em prática
+
 Na Hurtip:
 
 ```hurtip
@@ -184,6 +205,160 @@ Experimente modificar as condições e investigar os resultados.
 Lembre-se de que estamos simulando regras de acesso. Um sistema real precisaria
 de outros mecanismos de proteção.
 
+## Começando a pensar como um programador
+
+Imagine que precisamos comprar alguns sucos no supermercado.
+
+Antes de comprar, precisamos verificar algumas informações:
+
+- Qual marca estamos procurando?
+- O suco está dentro da validade?
+- Está disponível?
+- Quanto custa?
+- Quantos sucos precisamos levar?
+
+Antes de escrever qualquer código, precisamos pensar:
+
+**Quais dessas informações precisamos guardar para utilizar depois?**
+
+## Imagine algumas caixas
+
+Imagine que temos várias caixas vazias e que podemos guardar uma informação em
+cada uma delas.
+
+Para não esquecermos o que guardamos, vamos dar um nome para cada caixa.
+
+| Nome da caixa      | Informação guardada |
+| ------------------ | ------------------- |
+| `marca`            | "Marca A"           |
+| `dentroDaValidade` | Verdadeiro          |
+| `disponivel`       | Verdadeiro          |
+| `preco`            | 8                   |
+| `quantidade`       | 3                   |
+
+Agora temos informações que podemos consultar e utilizar para tomar decisões.
+
+Na programação, podemos imaginar essas caixas como **variáveis**.
+
+## Vamos criar nossas variáveis?
+
+Na Hurtip:
+
+```hurtip
+create marca = "Marca A"
+create dentroDaValidade = true
+create disponivel = true
+create preco = 8
+create quantidade = 3
+```
+
+Observe que cada variável possui um nome e guarda uma informação.
+
+Mas por que guardamos essas informações?
+
+- A marca será utilizada para verificar se encontramos o suco que procuramos.
+- A validade será utilizada para verificar se podemos consumir o suco.
+- A disponibilidade será utilizada para saber se podemos comprá-lo.
+- O preço e a quantidade serão utilizados para calcular quanto vamos gastar.
+
+## Antes de escrever código, faça perguntas
+
+Sempre que encontrar um problema, tente responder:
+
+1. O que preciso resolver?
+2. Quais informações preciso conhecer?
+3. Quais informações preciso guardar?
+4. Como vou utilizar essas informações?
+5. Quais decisões preciso tomar?
+
+## Vamos colocar esse pensamento em prática?
+
+Utilizando nosso exemplo do supermercado, vamos responder às seguintes
+perguntas:
+
+**1. O que preciso resolver?**
+
+Comprar a quantidade de sucos solicitada, respeitando as condições da compra.
+
+**2. Quais informações preciso conhecer?**
+
+A marca, a validade, a disponibilidade, o preço e a quantidade de sucos que
+precisamos levar.
+
+**3. Quais informações preciso guardar?**
+
+Precisamos criar variáveis para guardar:
+
+- `marca`: a marca do suco encontrado.
+- `dentroDaValidade`: se o suco está dentro da validade.
+- `disponivel`: se há sucos suficientes para a compra.
+- `preco`: quanto custa cada suco.
+- `quantidade`: quantos sucos precisamos levar.
+
+**4. Como vou utilizar essas informações?**
+
+Vamos verificar se a marca é aceita, se o suco está dentro da validade e se está
+disponível.
+
+Também podemos utilizar o preço e a quantidade para calcular quanto vamos
+gastar.
+
+**5. Quais decisões preciso tomar?**
+
+- Se todas as condições forem atendidas, comprar os sucos.
+- Se alguma condição não for atendida, procurar outra opção.
+
+Perceba que, antes mesmo de escrever o código, já conseguimos organizar boa
+parte da nossa solução.
+
+Programar começa com o pensamento, não com o código.
+
+## Guarde apenas o que for necessário
+
+Não precisamos criar variáveis para tudo. Precisamos identificar quais
+informações serão úteis para resolver nosso problema.
+
+Esse é um dos primeiros passos para começar a pensar como um programador.
+
+### Explore com a inteligência artificial
+
+Escolha uma das sugestões abaixo para continuar aprendendo.
+
+**Praticando operadores lógicos**
+
+> Estou aprendendo operadores lógicos. Apresente situações do cotidiano em que
+> eu precise utilizar `and`, `or` e `not`. Aguarde minhas respostas antes de
+> explicar a solução.
+
+**Aprendendo a identificar informações**
+
+> Apresente um problema simples do cotidiano e me ajude a identificar quais
+> informações preciso guardar em variáveis e por que elas são necessárias.
+
+**Investigando possíveis erros**
+
+> Apresente pequenos códigos com erros de lógica. Deixe que eu tente identificar
+> os erros antes de apresentar a solução.
+
+**Explorando a segurança**
+
+> Crie exemplos simples de sistemas de acesso fictícios e me desafie a
+> identificar condições esquecidas que poderiam causar falhas de segurança.
+
+**Desenvolvendo meu raciocínio**
+
+> Apresente um problema e me ajude a organizar meu raciocínio antes de escrever
+> código. Faça perguntas, uma de cada vez, sem entregar a solução pronta.
+
+**Criando algo novo**
+
+> Sugira pequenos programas que eu possa desenvolver utilizando variáveis,
+> decisões e operadores lógicos. Considere que ainda estou aprendendo
+> programação. Ajude-me a construir minha própria solução.
+
+Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
+que precisar.
+
 ## Agrupando condições
 
 Vamos voltar ao mercado.
@@ -220,48 +395,69 @@ Separar parte do raciocínio pode facilitar a compreensão do código.
 Não precisamos escrever tudo em uma única linha para desenvolver uma boa
 solução.
 
-## Experimente
+## Vamos revisar o que aprendemos?
 
-### Desafio 01 — Escolhendo um produto
+Leia cada situação e escolha a resposta que você acredita estar correta.
 
-Acrescente uma nova regra ao programa do mercado: o suco não pode possuir açúcar
-adicionado.
+### 01 — Comprando um suco
 
-Depois, investigue o comportamento do programa utilizando diferentes preços,
-marcas e condições.
+O suco precisa estar dentro da validade e custar até R$ 10,00.
 
-### Desafio 02 — Protegendo uma conta
+Qual operador devemos utilizar?
 
-Desenvolva instruções para permitir o acesso a uma conta somente quando:
+- [ ] `and` (E)
+- [ ] `or` (OU)
+- [ ] `not` (NÃO)
 
-- O nome de usuário estiver correto.
-- A senha estiver correta.
-- A conta não estiver bloqueada.
+### 02 — Escolhendo uma fruta
 
-Experimente criar uma tabela-verdade e representar sua solução em pseudocódigo
-ou utilizando a Hurtip.
+Você pode comer uma maçã ou uma banana. Não precisa encontrar as duas.
 
-O que aconteceria se você utilizasse `or` no lugar de `and`?
+Qual operador devemos utilizar?
 
-## Explore com a inteligência artificial
+- [ ] `and` (E)
+- [ ] `or` (OU)
+- [ ] `not` (NÃO)
 
-Apresente sua solução para uma inteligência artificial:
+### 03 — Entrando em uma conta
 
-> Estou aprendendo operadores lógicos. Analise minhas condições, apresente
-> combinações que possam revelar falhas e me ajude a investigar os resultados
-> sem entregar a solução pronta.
+Para entrar, a conta não pode estar bloqueada.
 
-Se quiser continuar praticando:
+Qual operador representa a palavra NÃO?
 
-> Apresente desafios envolvendo os operadores E, OU e NÃO. Apresente um desafio
-> por vez, aguarde minha resposta e aumente a dificuldade conforme eu evoluir.
-> Utilize a documentação da Hurtip como referência para os exemplos em código.
+- [ ] `and` (E)
+- [ ] `or` (OU)
+- [ ] `not` (NÃO)
 
-Experimente também pedir que a inteligência artificial apresente uma mesma
-solução em diferentes linguagens de programação.
+### 04 — Guardando informações
 
-Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
-que precisar.
+Precisamos guardar o preço de um suco. Qual nome seria mais adequado para essa
+variável?
+
+- [ ] `preco`
+- [ ] `marca`
+- [ ] `quantidade`
+
+### 05 — Identificando problemas
+
+Esquecemos de verificar a validade antes de comprar um suco.
+
+Isso poderia causar um comportamento indesejado no nosso programa?
+
+- [ ] Sim
+- [ ] Não
+
+Não precisa acertar tudo de primeira. Errar também faz parte do aprendizado!
+
+### 06 — E se esquecermos alguma situação?
+
+Ao criar um programa, esquecemos de prever uma situação que poderia acontecer.
+
+Isso pode fazer com que o programa apresente um comportamento inesperado?
+
+- [ ] Sim, isso pode gerar um bug.
+- [ ] Não, o programa sempre saberá o que fazer.
+- [ ] Não, bugs acontecem apenas quando escrevemos uma palavra incorretamente.
 
 ## Antes de continuar
 

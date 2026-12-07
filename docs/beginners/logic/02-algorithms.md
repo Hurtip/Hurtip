@@ -23,8 +23,8 @@ Na programação, a ordem das instruções também influencia o resultado.
 
 ## Afinal, o que é um algoritmo?
 
-Um algoritmo (_algorithm_) é uma sequência organizada e finita de instruções
-para resolver um problema ou realizar uma tarefa.
+Um algoritmo (_algorithm_) é uma sequência organizada de instruções para
+resolver um problema ou realizar uma tarefa.
 
 Não precisamos de um computador para desenvolver um algoritmo. Podemos utilizar
 palavras, desenhos, diagramas ou outras formas de representar nossas ideias.
@@ -134,46 +134,6 @@ na programação.
 
 O mais importante agora é compreender o raciocínio por trás das instruções.
 
-## Existe apenas um algoritmo para cada problema?
-
-Imagine cinco cartões sobre uma mesa:
-
-```text
-12     7     25     3     18
-```
-
-Seu objetivo é encontrar o maior número.
-
-Você provavelmente identificou a resposta apenas observando os cartões. Mas como
-explicaria esse processo ao computador?
-
-Uma possibilidade seria:
-
-1. Considerar o primeiro número como o maior encontrado.
-2. Compará-lo com o próximo número.
-3. Se encontrar um número maior, atualizar o valor guardado.
-4. Repetir até verificar todos os cartões.
-5. Apresentar o maior número encontrado.
-
-Podemos acompanhar esse raciocínio:
-
-| Número observado | Maior encontrado |
-| ---------------- | ---------------- |
-| 12               | 12               |
-| 7                | 12               |
-| 25               | 25               |
-| 3                | 25               |
-| 18               | 25               |
-
-Agora imagine que existissem cem cartões.
-
-Não precisaríamos criar um algoritmo completamente diferente. Poderíamos
-reutilizar as mesmas instruções.
-
-Também poderíamos investigar outras estratégias para resolver o problema.
-
-O importante é compreender por que nossa solução funciona.
-
 ## Experimente
 
 ### Desafio 01 — Ensinando um robô
@@ -186,21 +146,6 @@ Crie uma sequência de instruções e investigue:
 - Alguma instrução depende de outra?
 - Existe algum detalhe importante que você esqueceu?
 - Está claro quando a tarefa termina?
-
-### Desafio 02 — Encontrando o menor número
-
-Utilize os mesmos cartões:
-
-```text
-12     7     25     3     18
-```
-
-Dessa vez, seu objetivo é encontrar o menor número.
-
-Você precisaria desenvolver um algoritmo completamente novo ou poderia
-aproveitar parte da solução anterior?
-
-Experimente representar suas instruções em português ou pseudocódigo.
 
 ## Explore com a inteligência artificial
 

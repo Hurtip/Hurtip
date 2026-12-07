@@ -1,248 +1,146 @@
-# Desafios de raciocínio lógico
+## Agora é sua vez de criar!
 
-Até aqui, aprendemos a compreender problemas, organizar instruções, combinar
-condições, identificar repetições, criar funções e investigar erros.
+Vamos utilizar o que aprendemos para criar algo nosso?
 
-Agora vamos utilizar esses conhecimentos para explorar novos desafios.
+Escolha um dos três desafios abaixo. Você pode começar com poucas instruções e
+acrescentar novas ideias aos poucos.
 
-Não existe a obrigação de resolver todos imediatamente. Escolha um que desperte
-sua curiosidade e comece experimentando.
+## Projeto 01 — Minha calculadora de compras
 
-## Como abordar um desafio?
+Imagine que você deseja criar um programa para calcular quanto vai gastar no
+mercado.
 
-Antes de escrever código, experimente responder:
+### Quais informações precisamos guardar?
 
-1. Qual problema precisamos resolver?
-2. Quais informações temos disponíveis?
-3. Quais decisões precisamos tomar?
-4. Existem instruções que precisam ser repetidas?
-5. Podemos dividir o problema em partes menores?
-6. Quais situações poderiam produzir resultados inesperados?
+- [ ] O preço e a quantidade dos produtos.
+- [ ] Apenas o nome dos produtos.
+- [ ] Apenas o nome do mercado.
 
-Você pode começar escrevendo suas ideias em português, utilizando pseudocódigo
-ou desenhando um diagrama.
-
-Depois, experimente representar sua solução utilizando a Hurtip.
-
-## Desafio 01 — Encontrando um livro
-
-**Conceitos:** condições, repetições e eficiência.
-
-Imagine uma estante com cem livros.
-
-Você precisa encontrar um livro específico, mas não sabe onde ele está.
-
-Organize uma sequência de instruções para realizar essa busca.
-
-Considere algumas possibilidades:
-
-- O livro está na primeira posição.
-- O livro está na última posição.
-- O livro não está na estante.
-- Existem dois exemplares do mesmo livro.
-
-Precisamos continuar procurando depois de encontrar o livro?
-
-E se os livros estiverem organizados em ordem alfabética? Poderíamos desenvolver
-uma estratégia diferente?
-
-## Desafio 02 — Controlando um orçamento
-
-**Conceitos:** variáveis, operações matemáticas e decisões.
-
-Você recebeu R$ 100,00 para realizar uma compra.
-
-Os produtos disponíveis são:
-
-| Produto | Preço    |
-| ------- | -------- |
-| Arroz   | R$ 25,00 |
-| Feijão  | R$ 9,00  |
-| Leite   | R$ 6,00  |
-| Suco    | R$ 8,00  |
-| Queijo  | R$ 15,00 |
-
-Desenvolva um programa que calcule o valor total da compra, verifique se o
-orçamento é suficiente e informe quanto dinheiro restou.
-
-Para começar, podemos representar algumas informações:
+### Vamos começar?
 
 ```hurtip
-create orcamento = 100
-create precoArroz = 25
-create precoFeijao = 9
-create precoLeite = 6
+create preco = 8
+create quantidade = 3
+
+create total = preco * quantidade
+
+view(total)
 ```
 
-Agora organize o restante das instruções.
+Você já tem uma pequena calculadora de compras!
 
-O que deveria acontecer se a compra ultrapassasse o orçamento? E se o valor
-total fosse exatamente R$ 100,00?
+### O que podemos acrescentar?
 
-## Desafio 03 — Ensinando um robô a preparar um suco
+- [ ] Calcular o preço de outros produtos.
+- [ ] Guardar o valor disponível para a compra.
+- [ ] Informar quanto dinheiro vai sobrar.
+- [ ] Avisar quando o valor ultrapassar o orçamento.
 
-**Conceitos:** algoritmos, decomposição e condições.
+Escolha uma dessas ideias e tente acrescentá-la ao seu programa.
 
-Imagine que você precisa ensinar um robô a preparar um suco de laranja.
+Você também pode inventar suas próprias funcionalidades.
 
-O robô não conhece receitas e executa apenas as instruções que recebe.
+## Projeto 02 — Meu contador de pontos
 
-Descreva as etapas necessárias para realizar essa tarefa.
+Imagine que você está criando um jogo.
 
-Depois, considere:
+Cada vez que o jogador acerta, ganha um ponto.
 
-- Não existem laranjas suficientes.
-- Uma das laranjas está estragada.
-- O recipiente está cheio.
-- O equipamento não está funcionando.
+### Como podemos guardar a pontuação?
 
-Quais instruções poderiam ser reutilizadas? Quais decisões o robô precisaria
-tomar?
+- [ ] Utilizando uma variável.
+- [ ] Utilizando apenas uma mensagem na tela.
 
-Experimente dividir o problema em pequenas responsabilidades.
+### Como podemos acrescentar um ponto?
 
-## Desafio 04 — Protegendo uma conta
+- [ ] `pontos = pontos + 1`
+- [ ] `pontos = pontos - 1`
 
-**Conceitos:** operadores lógicos, repetições e segurança.
-
-Imagine um sistema que permite acessar uma conta utilizando um nome de usuário e
-uma senha.
-
-O acesso deve ser permitido somente quando as informações estiverem corretas e a
-conta não estiver bloqueada.
-
-Além disso, após três tentativas consecutivas incorretas, a conta deverá ser
-bloqueada.
-
-Podemos começar simulando algumas informações:
+### Vamos começar?
 
 ```hurtip
-create usuarioCorreto = true
-create senhaCorreta = false
-create contaBloqueada = false
-create tentativas = 0
-create limiteTentativas = 3
+create pontos = 0
+
+pontos = pontos + 1
+
+view(pontos)
 ```
 
-Como você organizaria as condições e controlaria as tentativas?
+Nosso jogador acabou de ganhar seu primeiro ponto!
 
-Investigue o que deveria acontecer quando uma pessoa acertasse a senha na
-terceira tentativa ou tentasse acessar uma conta já bloqueada.
+### O que podemos acrescentar?
 
-Estamos simulando regras de acesso com informações fictícias. Um sistema real
-exigiria outros mecanismos de segurança.
+- [ ] Aumentar a pontuação.
+- [ ] Retirar pontos quando o jogador errar.
+- [ ] Definir uma quantidade de pontos para vencer.
+- [ ] Mostrar uma mensagem de vitória.
 
-## Desafio 05 — Organizando arquivos
+Como você gostaria que seu jogo funcionasse?
 
-**Conceitos:** funções, decomposição, condições e tratamento de situações
-inesperadas.
+Experimente criar suas próprias regras.
 
-Vamos recuperar nosso organizador de arquivos.
+## Projeto 03 — Meu sistema de acesso
 
-Imagine que precisamos classificar os seguintes arquivos:
+Imagine que você deseja criar um pequeno programa que verifica se uma senha está
+correta.
 
-| Arquivo         | Categoria esperada |
-| --------------- | ------------------ |
-| `foto.png`      | Imagens            |
-| `relatorio.pdf` | Documentos         |
-| `musica.mp3`    | Áudios             |
-| `gravacao.mp4`  | Vídeos             |
-| `arquivo.xyz`   | Outros             |
+### Qual estrutura podemos utilizar para decidir
 
-Desenvolva uma função responsável por identificar a categoria de cada arquivo a
-partir de sua extensão.
+se o acesso será permitido?
 
-Depois, investigue como seu programa poderia lidar com arquivos sem extensão,
-extensões desconhecidas e nomes duplicados.
+- [ ] Uma estrutura condicional (`if`).
+- [ ] Uma estrutura de repetição (`for`).
 
-Não precisamos movimentar arquivos reais neste momento. Nosso objetivo é
-desenvolver e testar a lógica da organização.
+### Vamos começar?
 
-## Desafio 06 — Crie seu próprio problema
+```hurtip
+create senha = "1234"
 
-Existe alguma tarefa que você realiza frequentemente e gostaria de automatizar?
+if (senha == "1234") {
+    view("Acesso permitido")
+} else {
+    view("Acesso negado")
+}
+```
 
-Pode ser algo relacionado a jogos, eletrônica, estudos, organização pessoal ou
-qualquer outra área que desperte sua curiosidade.
+Experimente alterar o valor da variável `senha` e imaginar o que acontecerá.
 
-Experimente definir:
+### O que podemos acrescentar?
 
-- O problema que deseja resolver.
-- As informações necessárias.
-- As decisões que o programa deverá tomar.
-- As instruções que poderão ser reutilizadas.
-- As situações que poderão produzir erros.
+- [ ] Verificar o nome do usuário.
+- [ ] Verificar se a conta está bloqueada.
+- [ ] Criar um limite de tentativas.
+- [ ] Personalizar as mensagens apresentadas.
 
-Comece com uma versão simples.
+Você pode utilizar os operadores lógicos que aprendemos para combinar novas
+condições.
 
-Conforme sua compreensão evoluir, experimente acrescentar novas funcionalidades.
+Este programa é apenas uma simulação para praticar lógica de programação.
 
-## Como saber se minha solução funciona?
+## E se eu tiver outra ideia?
 
-Executar um programa uma única vez não garante que ele esteja correto.
+Você não precisa seguir exatamente nossos exemplos.
 
-Experimente registrar seus testes:
+Pode acrescentar informações, criar novas regras, alterar mensagens ou até mesmo
+utilizar o que aprendeu para desenvolver outro programa.
 
-| Situação            | Resultado esperado | Resultado obtido |
-| ------------------- | ------------------ | ---------------- |
-| Situação comum      |                    |                  |
-| Valor no limite     |                    |                  |
-| Informação inválida |                    |                  |
-| Situação inesperada |                    |                  |
+Comece com algo pequeno.
 
-Preencha essa tabela de acordo com o desafio escolhido.
+Depois, experimente melhorar uma coisa de cada vez.
 
-Se encontrar uma diferença entre o resultado esperado e o obtido, investigue
-suas instruções.
+## Precisa de ajuda?
 
-Você também pode comparar sua solução com a de outras pessoas. Diferentes
-maneiras de resolver um problema podem revelar novas possibilidades.
+Você também pode utilizar a inteligência artificial durante a criação do seu
+programa.
 
-## Explore com a inteligência artificial
+Experimente enviar a seguinte instrução:
 
-Apresente sua solução para uma inteligência artificial:
+> Estou aprendendo lógica de programação e escolhi um pequeno projeto para
+> desenvolver utilizando a Hurtip. Ajude-me a acrescentar uma funcionalidade de
+> cada vez. Explique o motivo de cada instrução e permita que eu participe da
+> criação do código. Utilize a documentação oficial da Hurtip como referência.
 
-> Estou aprendendo lógica de programação. Analise minha solução, identifique
-> situações que não considerei e proponha testes. Não entregue uma solução
-> pronta. Quero investigar meus próprios erros e melhorar meu raciocínio.
+Não precisa terminar seu programa agora.
 
-Se quiser continuar praticando:
-
-> Apresente desafios progressivos de lógica de programação relacionados aos meus
-> interesses. Apresente um desafio por vez, aguarde minha resposta e avalie meu
-> raciocínio. Utilize a documentação da Hurtip como referência quando apresentar
-> exemplos em código.
-
-Você também pode pedir que a inteligência artificial compare diferentes
-estratégias para resolver um mesmo problema.
-
-Consulte a [referência da linguagem Hurtip](../../language-reference.md) sempre
-que precisar.
-
-## Compartilhe o que você descobriu
-
-Você não precisa guardar suas experiências apenas para si.
-
-Compartilhe suas soluções, dúvidas, descobertas e dificuldades com a comunidade.
-
-Talvez outra pessoa tenha encontrado uma maneira diferente de resolver o mesmo
-problema. Talvez sua solução ajude alguém que está começando.
-
-Aprender também é construir conhecimento coletivamente.
-
-## Antes de continuar
-
-Não precisamos memorizar todas as instruções de uma linguagem para desenvolver
-nosso raciocínio.
-
-O importante é compreender os problemas, investigar possibilidades, organizar
-nossas ideias e experimentar soluções.
-
-No próximo capítulo, vamos reunir esses conhecimentos para desenvolver um
-programa completo utilizando a Hurtip.
-
----
-
-[Anterior: Investigando erros e possibilidades](08-logical-errors.md) |
-[Voltar ao módulo](README.md) |
-[Próximo: Do raciocínio ao código](10-from-logic-to-code.md)
+No próximo capítulo, vamos continuar explorando como nossas ideias podem se
+tornar código.
