@@ -92,8 +92,7 @@ Você também pode ajudar a construir o que estamos criando.
 Na próxima etapa, vamos preparar nosso computador para escrever e executar
 nossos próprios programas.
 
-[Vamos preparar nosso computador](01-getting-started.md){ .md-button
-.md-button--primary }
+[Vamos preparar nosso computador](01-getting-started.md){ .md-button .md-button--primary }
 
 ---
 
