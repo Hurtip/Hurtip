@@ -1,0 +1,5 @@
+# Preserve exact input fixture contents.
+*.txt -text
+
+# Trailing spaces are intentional in this fixture.
+whitespace.txt -whitespace

@@ -1,0 +1,41 @@
+import "math"
+
+create infinity = 1 / 0
+create negativeInfinity = -1 / 0
+create nan = 0 / 0
+create negativeZero = -1 * 0
+
+view(math.hypot(3, 4))
+view(math.hypot(-3, 4))
+view(math.hypot(3, -4))
+view(math.hypot(-3, -4))
+view(math.hypot(5, 12))
+
+view(math.hypot(0, 0))
+view(math.hypot(negativeZero, 0))
+view(math.hypot(0, negativeZero))
+view(math.hypot(negativeZero, negativeZero))
+view(math.hypot(0, 5))
+view(math.hypot(-5, 0))
+
+view(math.hypot(infinity, 1))
+view(math.hypot(1, infinity))
+view(math.hypot(negativeInfinity, 1))
+view(math.hypot(1, negativeInfinity))
+view(math.hypot(infinity, infinity))
+view(math.hypot(infinity, negativeInfinity))
+
+view(math.hypot(nan, 1))
+view(math.hypot(1, nan))
+view(math.hypot(nan, nan))
+view(math.hypot(infinity, nan))
+view(math.hypot(nan, infinity))
+view(math.hypot(negativeInfinity, nan))
+view(math.hypot(nan, negativeInfinity))
+
+view(math.hypot(1e308, 1e308))
+view(math.hypot(1.7e308, 1.7e308))
+view(math.hypot(1e-308, 1e-308))
+view(math.hypot(3e-200, 4e-200))
+view(math.hypot(3e200, 4e200))
+view(math.hypot(1e308, 1e-308))

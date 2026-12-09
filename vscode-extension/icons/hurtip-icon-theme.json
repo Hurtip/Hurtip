@@ -2,7 +2,7 @@
 {
     "iconDefinitions": {
         "_hurtip": {
-            "iconPath": "./hurtip-file.svg"
+            "iconPath": "./hurtip-file.png"
         }
     },
     "fileExtensions": {

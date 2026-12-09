@@ -30,6 +30,23 @@ Para consultar os recursos já disponíveis, veja [Arrays](../arrays.md).
 
 A evolução das estruturas de controle poderá incluir novos recursos conforme as necessidades da linguagem forem definidas e implementadas.
 
+## Entrada e saída de dados
+
+A implementação atual utiliza diretamente os fluxos padrão
+e possui leitura síncrona e bloqueante.
+
+Possibilidades de evolução:
+
+- Abstração dos fluxos de entrada e saída.
+- Centralização das funções internas.
+- Integração com outros ambientes de execução.
+- Acesso explícito a funções internas sobrepostas.
+
+Essas possibilidades ainda dependem de avaliação arquitetural.
+
+Consulte [Entrada e saída de dados](console-io.md)
+para conhecer os recursos atualmente disponíveis.
+
 ## Objetivos de evolução
 
 A Hurtip também possui objetivos de pesquisa e desenvolvimento relacionados a:

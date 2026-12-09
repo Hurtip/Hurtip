@@ -1,6 +1,7 @@
 
 # Build directories
 build/
+build-*/
 cmake-build-*/
 
 # CMake generated files
@@ -23,3 +24,15 @@ hurtip.exe
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated release packages
+/releases/
+/vscode-extension/*.vsix
+
+
+# Documentation (Provisorio)
+HLS.md
+
+# Python cache
+__pycache__/
+*.pyc

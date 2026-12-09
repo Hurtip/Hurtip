@@ -28,19 +28,232 @@ view(result)
 
 ## Biblioteca math
 
-A primeira biblioteca nativa implementada é `math`.
+A biblioteca nativa `math` fornece funções matemáticas que utilizam
+valores numéricos de dupla precisão (`double`).
 
-| Função | Descrição | Exemplo |
-|---|---|---|
-| `math.sum(a, b)` | Soma dois valores numéricos | `math.sum(10, 20)` |
+### Operações aritméticas
 
-Resultado do exemplo:
+| Função | Descrição |
+|---|---|
+| `math.sum(a, b)` | Soma dois valores |
+| `math.sub(a, b)` | Subtrai dois valores |
+| `math.mul(a, b)` | Multiplica dois valores |
+| `math.div(a, b)` | Divide dois valores |
+| `math.inv(x)` | Calcula o inverso multiplicativo |
+| `math.mod(a, b)` | Calcula o resto da divisão |
+| `math.abs(x)` | Retorna o valor absoluto |
+| `math.sign(x)` | Retorna o sinal do valor |
+
+### Potências, raízes e exponenciais
+
+| Função | Descrição |
+|---|---|
+| `math.pow(a, b)` | Calcula uma potência |
+| `math.sqrt(x)` | Calcula a raiz quadrada |
+| `math.cbrt(x)` | Calcula a raiz cúbica |
+| `math.exp(x)` | Calcula a exponencial de base e |
+| `math.hypot(a, b)` | Calcula a hipotenusa |
+
+### Funções logarítmicas
+
+| Função | Descrição |
+|---|---|
+| `math.log(x)` | Calcula o logaritmo natural |
+| `math.log2(x)` | Calcula o logaritmo de base 2 |
+| `math.log10(x)` | Calcula o logaritmo de base 10 |
+| `math.logHypot(a, b)` | Calcula o logaritmo natural da hipotenusa |
+
+### Funções trigonométricas
+
+| Função | Descrição |
+|---|---|
+| `math.sin(x)` | Calcula o seno |
+| `math.cos(x)` | Calcula o cosseno |
+| `math.tan(x)` | Calcula a tangente |
+| `math.asin(x)` | Calcula o arco seno |
+| `math.acos(x)` | Calcula o arco cosseno |
+| `math.atan(x)` | Calcula o arco tangente |
+| `math.atan2(y, x)` | Calcula o ângulo considerando os quadrantes |
+
+As funções trigonométricas utilizam radianos.
+
+### Funções hiperbólicas
+
+| Função | Descrição |
+|---|---|
+| `math.sinh(x)` | Calcula o seno hiperbólico |
+| `math.cosh(x)` | Calcula o cosseno hiperbólico |
+| `math.tanh(x)` | Calcula a tangente hiperbólica |
+| `math.asinh(x)` | Calcula o arco seno hiperbólico |
+| `math.acosh(x)` | Calcula o arco cosseno hiperbólico |
+| `math.atanh(x)` | Calcula o arco tangente hiperbólico |
+
+### Funções de arredondamento
+
+| Função | Descrição |
+|---|---|
+| `math.floor(x)` | Arredonda em direção ao infinito negativo |
+| `math.ceil(x)` | Arredonda em direção ao infinito positivo |
+| `math.round(x)` | Arredonda para o inteiro mais próximo, com empates afastados de zero |
+| `math.trunc(x)` | Arredonda em direção a zero |
+
+### Constantes matemáticas
+
+| Função | Descrição |
+|---|---|
+| `math.PI()` | Retorna o valor de pi |
+| `math.E()` | Retorna o número de Euler |
+| `math.PHI()` | Retorna a proporção áurea |
+
+### Comportamento numérico
+
+As operações matemáticas seguem a semântica de ponto flutuante IEEE 754
+e os comportamentos aplicáveis das funções matemáticas padrão do C++.
+
+A divisão por zero e operações fora do domínio matemático podem produzir
+NaN ou infinito, sem interromper a execução do programa.
+
+| Operação | Resultado |
+|---|---|
+| `math.div(1, 0)` | Infinito positivo |
+| `math.div(-1, 0)` | Infinito negativo |
+| `math.div(0, 0)` | NaN |
+| `math.inv(0)` | Infinito positivo |
+| `math.log(0)` | Infinito negativo |
+| `math.logHypot(0, 0)` | Infinito negativo |
+| `math.sqrt(-1)` | NaN |
+| `math.asin(2)` | NaN |
+| `math.acos(4)` | NaN |
+| `math.acosh(-1)` | NaN |
+| `math.atanh(3)` | NaN |
+| `math.mod(1, 0)` | NaN |
+| `math.pow(0, 0)` | `1` |
+
+### Valores numéricos especiais
+
+As operações matemáticas podem receber e produzir:
+
+- NaN (Not a Number).
+- Infinito positivo e negativo.
+- Zero positivo e negativo.
+- Valores subnormais.
+
+Resultados de overflow podem produzir infinito, enquanto resultados de
+underflow podem produzir valores subnormais ou zero.
+
+NaN e infinito são valores numéricos obtidos durante a execução,
+não palavras reservadas ou literais específicos da linguagem.
+
+A Hurtip padroniza a representação textual de NaN,
+infinitos e zeros com sinal.
+
+### Estabilidade numérica de logHypot
+
+A função `math.logHypot(a, b)` utiliza uma formulação
+escalonada para calcular o logaritmo natural da hipotenusa.
+
+Essa implementação evita o overflow intermediário da
+hipotenusa e melhora a precisão com valores subnormais.
+
+| Operação | Resultado aproximado |
+|---|---:|
+| `math.logHypot(3, 4)` | 1.6094379124341003 |
+| `math.logHypot(1.7e308, 1.7e308)` | 710.07341048350816 |
+| `math.logHypot(1e-320, 1e-320)` | -736.48066730069399 |
+| `math.logHypot(5e-324, 5e-324)` | -744.09349833110127 |
+| `math.logHypot(1, 1e-10)` | 5e-21 |
+
+Os comportamentos especiais de NaN, infinito e zero
+são preservados.
+
+Possíveis cancelamentos numéricos próximos da hipotenusa
+unitária permanecem como uma limitação de precisão.
+
+### Casos especiais de propagação
+
+NaN normalmente se propaga pelas operações matemáticas. Entretanto,
+algumas funções possuem comportamentos específicos.
+
+| Operação | Resultado |
+|---|---|
+| `math.pow(nan, 0)` | `1` |
+| `math.pow(1, nan)` | `1` |
+| `math.pow(infinity, 0)` | `1` |
+| `math.pow(1, infinity)` | `1` |
+| `math.pow(0, infinity)` | `0` |
+| `math.hypot(infinity, nan)` | Infinito positivo |
+| `math.logHypot(infinity, nan)` | Infinito positivo |
+| `math.sign(nan)` | NaN |
+| `math.sign(negativeZero)` | Zero negativo |
+| `math.sign(infinity)` | `1` |
+| `math.sign(negativeInfinity)` | `-1` |
+
+Os identificadores `nan`, `infinity`, `negativeInfinity` e
+`negativeZero` representam variáveis contendo valores numéricos especiais.
+
+### Validações e limitações
+
+- As funções validam a quantidade e os tipos dos argumentos recebidos.
+- Argumentos de tipos incompatíveis geram erros de execução.
+- Não são realizadas conversões implícitas de strings ou booleanos para números.
+- NaN e infinito são aceitos como argumentos numéricos.
+- Resultados matemáticos não finitos não geram automaticamente erros de execução.
+- As operações estão sujeitas aos limites de representação e precisão
+  dos números de dupla precisão.
+
+### Exemplos de utilização
+
+#### Operações convencionais
+
+```hurtip
+import "math"
+
+view(math.sum(10, 20))
+view(math.sqrt(81))
+view(math.pow(2, 3))
+view(math.hypot(3, 4))
+```
+
+Resultado:
 
 ```text
 30
+9
+8
+5
 ```
 
-A função valida a quantidade e os tipos dos argumentos recebidos. Quando a chamada é inválida, o interpretador apresenta uma mensagem de erro.
+#### Operações com valores especiais
+
+```hurtip
+import "math"
+
+create infinity = math.div(1, 0)
+create nan = math.div(0, 0)
+create negativeZero = -1 * 0
+
+view(infinity)
+view(nan)
+view(negativeZero)
+
+view(math.pow(nan, 0))
+view(math.hypot(infinity, nan))
+view(math.sign(negativeZero))
+```
+
+Exemplo de saída:
+
+```text
+inf
+nan
+-0
+1
+inf
+-0
+```
+
+A saída utiliza `nan`, `inf`, `-inf`, `0` e `-0`
+para representar os respectivos valores especiais.
 
 ## Biblioteca string
 
@@ -111,7 +324,7 @@ A Hurtip possui um módulo numérico compartilhado responsável pela validação
 Os arquivos que compõem esse módulo são:
 
 - `include/hurtip/numeric.hpp`
-- `src/numeric.cpp`
+- `src/numeric/numeric.cpp`
 
 Esse parser é utilizado tanto pela biblioteca `string` quanto pelo interpretador para converter literais numéricos, evitando a duplicação da lógica de validação e conversão.
 
@@ -130,7 +343,13 @@ O registro centralizado é realizado por `registerStandardLibraries()`, mantendo
 | Registro de funções nativas | Implementado |
 | Registro centralizado de bibliotecas | Implementado |
 | Biblioteca nativa `math` | Implementada |
-| Função `math.sum()` | Implementada |
+| Funções aritméticas | Implementadas |
+| Funções trigonométricas e hiperbólicas | Implementadas |
+| Funções exponenciais e logarítmicas | Implementadas |
+| Potências e raízes | Implementadas |
+| Funções de arredondamento | Implementadas |
+| Constantes matemáticas | Implementadas |
+| Tratamento de valores numéricos especiais | Implementado |
 | Biblioteca nativa `string` | Implementada |
 | Funções de manipulação de strings | Implementadas |
 | Conversão e validação numérica de strings | Implementadas |

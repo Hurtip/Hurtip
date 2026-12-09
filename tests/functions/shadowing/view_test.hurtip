@@ -1,0 +1,6 @@
+function view(message)
+{
+    write("Custom: " + message)
+}
+
+view("Hurtip")

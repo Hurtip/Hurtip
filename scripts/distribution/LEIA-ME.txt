@@ -1,0 +1,36 @@
+HURTIP — COMECE A CRIAR
+
+Você não precisa saber programar para começar.
+
+WINDOWS
+
+1. Extraia todos os arquivos do pacote.
+2. Abra o arquivo executar.bat.
+3. Digite seu nome e veja o resultado.
+
+LINUX
+
+1. Extraia todos os arquivos do pacote.
+2. Abra o terminal dentro da pasta extraída.
+3. Execute: ./executar.sh
+
+EXPERIMENTE
+
+Abra o arquivo hello.hurtip em um editor de código.
+Altere alguma coisa, salve e execute novamente.
+
+Você também pode instalar gratuitamente a extensão Hurtip
+pelo Marketplace do Visual Studio Code.
+
+APRENDA COM A GENTE
+
+Material de aprendizado:
+https://hurtip.github.io/learning/
+
+Código-fonte:
+https://github.com/Hurtip/Hurtip
+
+A Hurtip é uma linguagem experimental de código aberto,
+distribuída sob a licença MIT.
+
+Explore. Questione. Experimente. Construa. Compartilhe.

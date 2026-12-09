@@ -11,12 +11,30 @@ if(NOT EXISTS "${SOURCE}")
     message(FATAL_ERROR "Test source not found: ${SOURCE}")
 endif()
 
+set(TEST_INPUT_ARGS)
+
+if(DEFINED INPUT_FILE AND NOT INPUT_FILE STREQUAL "")
+    if(NOT EXISTS "${INPUT_FILE}")
+        message(FATAL_ERROR "Test input file not found: ${INPUT_FILE}")
+    endif()
+
+    list(APPEND TEST_INPUT_ARGS INPUT_FILE "${INPUT_FILE}")
+endif()
+
 execute_process(
     COMMAND "${PROGRAM}" "${SOURCE}"
+    ${TEST_INPUT_ARGS}
+    TIMEOUT 10
     RESULT_VARIABLE TEST_RESULT
     OUTPUT_VARIABLE TEST_OUTPUT
     ERROR_VARIABLE TEST_ERROR
 )
+
+if(NOT "${TEST_RESULT}" MATCHES "^[0-9]+$")
+    message(FATAL_ERROR
+        "Test process failed: ${TEST_RESULT}"
+    )
+endif()
 
 set(TEST_COMBINED_OUTPUT "${TEST_OUTPUT}${TEST_ERROR}")
 
@@ -55,10 +73,38 @@ else()
         )
     endif()
 
-    string(STRIP "${TEST_OUTPUT}" ACTUAL_OUTPUT)
-    string(STRIP "${EXPECTED_OUTPUT}" EXPECTED_OUTPUT_STRIPPED)
+    if(EXACT_OUTPUT)
+        string(HEX "${TEST_OUTPUT}" ACTUAL_OUTPUT)
+        set(EXPECTED_OUTPUT_STRIPPED "${EXPECTED_OUTPUT}")
+    else()
+        string(STRIP "${TEST_OUTPUT}" ACTUAL_OUTPUT)
+        string(STRIP "${EXPECTED_OUTPUT}" EXPECTED_OUTPUT_STRIPPED)
+    endif()
 
-    if(NOT ACTUAL_OUTPUT STREQUAL EXPECTED_OUTPUT_STRIPPED)
+    if(NUMERIC_COMPARISON)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+        execute_process(
+            COMMAND
+                "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_LIST_DIR}/compare_numeric.py"
+                "${ACTUAL_OUTPUT}"
+                "${EXPECTED_OUTPUT_STRIPPED}"
+            RESULT_VARIABLE COMPARE_RESULT
+            OUTPUT_VARIABLE COMPARE_OUTPUT
+            ERROR_VARIABLE COMPARE_ERROR
+        )
+
+        if(NOT "${COMPARE_RESULT}" STREQUAL "0")
+            message(FATAL_ERROR
+                "Numeric output does not match expected result.\n"
+                "Source: ${SOURCE}\n"
+                "${COMPARE_OUTPUT}\n"
+                "${COMPARE_ERROR}"
+            )
+        endif()
+
+    elseif(NOT ACTUAL_OUTPUT STREQUAL EXPECTED_OUTPUT_STRIPPED)
         message(FATAL_ERROR
             "Output does not match expected result.\n"
             "Source: ${SOURCE}\n"

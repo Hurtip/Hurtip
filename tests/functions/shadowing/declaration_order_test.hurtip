@@ -1,0 +1,9 @@
+write("Built-in")
+view()
+
+function write(message)
+{
+    view("Custom: " + message)
+}
+
+write("Hurtip")

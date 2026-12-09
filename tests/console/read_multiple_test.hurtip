@@ -1,0 +1,3 @@
+create name = read("Name: ")
+create age = read("Age: ")
+view(name, age)
