@@ -636,7 +636,7 @@ A centralização dos registros de funções inclui:
 A implementação foi validada em Linux. A revisão documental foi
 concluída e a correção semântica foi aprovada em 9 de dezembro de 2026.
 
-O commit permanece pendente.
+Implementação registrada no commit `55dcff1`.
 
 A validação no Windows deverá ser realizada antes da integração
 definitiva com a main.
@@ -760,7 +760,7 @@ auditoria do código existente, evitando abstrações prematuras.
 - [x] Executar a suíte com sanitizadores em Linux (237/237).
 - [x] Concluir a atualização da documentação.
 - [x] Aprovar a correção semântica identificada.
-- [ ] Registrar as alterações em commit.
+- [x] Registrar as alterações em commit.
 - [ ] Validar a implementação no Windows.
 
 A conclusão desta atividade não representa a conclusão integral da
@@ -1247,8 +1247,9 @@ e preservação dos cenários de recuperação já testados.
 - Branch: `feature/library-system`
 - Padrão C++: C++17
 - Etapa atual: 4.3 — Gerenciamento do ciclo de vida dos módulos
-- Atividade atual: 4.3.3 — Centralização dos registros de funções
-- Situação: implementação validada em Linux, semântica aprovada e commit pendente
+- Atividade atual: 4.3.4 — Estrutura unificada dos módulos
+- Último commit de implementação validado: `55dcff1`
+- Situação: etapa 4.3.3 registrada; etapa 4.3.4 em preparação
 - Última suíte convencional: 237/237 testes aprovados
 - Última suíte com sanitizadores: 237/237 testes aprovados
 - Auditoria do log: nenhum diagnóstico pesquisado encontrado
