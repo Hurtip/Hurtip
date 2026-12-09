@@ -54,6 +54,26 @@ Tem alguma ideia de biblioteca, ferramenta ou funcionalidade? A Hurtip está
 aberta a novas ideias, experimentações e contribuições. Você também pode fazer
 parte desse desenvolvimento.
 
+## Reconhecimento da comunidade
+
+A Hurtip reconhece as pessoas que dedicam seu tempo, conhecimento e criatividade
+à construção coletiva do projeto.
+
+O Hurtip Recognition é nosso sistema oficial de reconhecimento.
+
+| Reconhecimento | Distinções             | Propósito                                 |
+| -------------- | ---------------------- | ----------------------------------------- |
+| Learning       | Prata                  | Aplicação prática do conhecimento.        |
+| Legado         | Prata, Ouro e Diamante | Impacto das contribuições para o projeto. |
+| Gênese         | Edição única           | Primeira contribuição externa da Hurtip.  |
+
+Todos os reconhecimentos são gratuitos, possuem registro público e mecanismos de
+verificação de integridade.
+
+- [Hurtip Recognition](https://github.com/Hurtip/recognition)
+- [Política de reconhecimento](https://github.com/Hurtip/recognition/blob/main/POLICY.md)
+- [Plataforma oficial de verificação](https://hurtip.github.io/recognition/)
+
 ## Ecossistema
 
 Projetos experimentais que exploram novas possibilidades para a Hurtip:
