@@ -117,9 +117,9 @@ bool ModuleManager::registerModuleNamespace(
     }
 
     const auto [registry, inserted] =
-        moduleFunctions.try_emplace(
+        modules.try_emplace(
             moduleKey,
-            std::move(functions));
+            ModuleRecord{std::move(functions)});
 
     try
     {
@@ -131,7 +131,7 @@ bool ModuleManager::registerModuleNamespace(
     {
         if (inserted)
         {
-            moduleFunctions.erase(registry);
+            modules.erase(registry);
         }
 
         throw;
@@ -157,14 +157,14 @@ FunctionRegistry* ModuleManager::findModuleNamespace(
     }
 
     const auto registry =
-        moduleFunctions.find(existing->second.moduleKey);
+        modules.find(existing->second.moduleKey);
 
-    if (registry == moduleFunctions.end())
+    if (registry == modules.end())
     {
         return nullptr;
     }
 
-    return &registry->second;
+    return &registry->second.functions;
 }
 
 const FunctionRegistry* ModuleManager::findModuleNamespace(
@@ -178,14 +178,14 @@ const FunctionRegistry* ModuleManager::findModuleNamespace(
     }
 
     const auto registry =
-        moduleFunctions.find(existing->second.moduleKey);
+        modules.find(existing->second.moduleKey);
 
-    if (registry == moduleFunctions.end())
+    if (registry == modules.end())
     {
         return nullptr;
     }
 
-    return &registry->second;
+    return &registry->second.functions;
 }
 
 const std::string* ModuleManager::findModuleKey(
@@ -212,7 +212,7 @@ bool ModuleManager::removeModuleNamespace(
     }
 
     const auto registry =
-        moduleFunctions.find(existing->second.moduleKey);
+        modules.find(existing->second.moduleKey);
 
     for (const auto& entry : moduleNamespaces)
     {
@@ -224,9 +224,9 @@ bool ModuleManager::removeModuleNamespace(
         }
     }
 
-    if (registry != moduleFunctions.end())
+    if (registry != modules.end())
     {
-        moduleFunctions.erase(registry);
+        modules.erase(registry);
     }
 
     moduleNamespaces.erase(existing);

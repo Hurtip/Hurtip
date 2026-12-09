@@ -3,6 +3,7 @@
 #include "hurtip/modules/native_registry.hpp"
 #include "hurtip/modules/function_registry.hpp"
 #include "hurtip/modules/module_namespace.hpp"
+#include "hurtip/modules/module_record.hpp"
 
 #include <string>
 #include <unordered_map>
@@ -65,7 +66,7 @@ private:
 
     std::unordered_map<std::string, ModuleNamespace> moduleNamespaces;
 
-    std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
+    std::unordered_map<std::string, ModuleRecord> modules;
 };
 
 } // namespace hurtip
