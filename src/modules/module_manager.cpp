@@ -119,7 +119,7 @@ bool ModuleManager::registerModuleNamespace(
     const auto [registry, inserted] =
         modules.try_emplace(
             moduleKey,
-            ModuleRecord{std::move(functions)});
+            ModuleRecord{nullptr, std::move(functions)});
 
     try
     {
@@ -199,6 +199,40 @@ const std::string* ModuleManager::findModuleKey(
     }
 
     return &existing->second.moduleKey;
+}
+
+bool ModuleManager::setModuleEnvironment(
+    const std::string& moduleKey,
+    std::shared_ptr<Environment> environment)
+{
+    auto module = modules.find(moduleKey);
+
+    if (module == modules.end() || !environment)
+    {
+        return false;
+    }
+
+    if (module->second.environment)
+    {
+        return false;
+    }
+
+    module->second.environment = std::move(environment);
+
+    return true;
+}
+
+std::shared_ptr<Environment> ModuleManager::findModuleEnvironment(
+    const std::string& moduleKey) const
+{
+    const auto module = modules.find(moduleKey);
+
+    if (module == modules.end())
+    {
+        return nullptr;
+    }
+
+    return module->second.environment;
 }
 
 bool ModuleManager::removeModuleNamespace(

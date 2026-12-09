@@ -2091,6 +2091,7 @@ add_executable(module_manager_tests
     modules/module_manager_test.cpp
     ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
     ${PROJECT_SOURCE_DIR}/src/modules/module_manager.cpp
+    ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
 )
 
 target_include_directories(module_manager_tests

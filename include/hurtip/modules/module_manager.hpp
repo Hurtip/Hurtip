@@ -56,6 +56,13 @@ public:
     const std::string* findModuleKey(
         const std::string& alias) const;
 
+    bool setModuleEnvironment(
+        const std::string& moduleKey,
+        std::shared_ptr<Environment> environment);
+
+    std::shared_ptr<Environment> findModuleEnvironment(
+        const std::string& moduleKey) const;
+
     bool removeModuleNamespace(
         const std::string& alias);
 

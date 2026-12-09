@@ -1,7 +1,9 @@
 #include "hurtip/modules/module_manager.hpp"
+#include "hurtip/environment/environment.hpp"
 
 #include <exception>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -956,6 +958,308 @@ namespace
             "Conflicting empty module replaced the original module");
     }
 
+    void testModuleEnvironmentRegistration()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.findModuleEnvironment(key) == nullptr,
+            "New module should not have an environment");
+
+        auto environment = std::make_shared<Environment>();
+
+        require(
+            manager.setModuleEnvironment(key, environment),
+            "Module environment registration failed");
+
+        const ModuleManager& constantManager = manager;
+
+        require(
+            constantManager.findModuleEnvironment(key) == environment,
+            "Module environment identity was not preserved");
+    }
+
+    void testUnknownModuleEnvironment()
+    {
+        ModuleManager manager;
+        auto environment = std::make_shared<Environment>();
+
+        require(
+            !manager.setModuleEnvironment(
+                "/modules/unknown.hurtip", environment),
+            "Unknown module accepted an environment");
+
+        require(
+            manager.findModuleEnvironment(
+                "/modules/unknown.hurtip") == nullptr,
+            "Unknown module returned an environment");
+    }
+
+    void testNullModuleEnvironment()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            !manager.setModuleEnvironment(key, nullptr),
+            "Module accepted a null environment");
+
+        require(
+            manager.findModuleEnvironment(key) == nullptr,
+            "Null environment registration changed module state");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Valid environment was rejected after null registration");
+    }
+
+    void testModuleEnvironmentPreservation()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        auto original = std::make_shared<Environment>();
+        auto replacement = std::make_shared<Environment>();
+
+        require(
+            original->define("value", 42.0),
+            "Initial variable definition failed");
+
+        require(
+            manager.setModuleEnvironment(key, original),
+            "Initial environment registration failed");
+
+        require(
+            !manager.setModuleEnvironment(key, replacement),
+            "Existing module environment was replaced");
+
+        require(
+            !manager.setModuleEnvironment(key, nullptr),
+            "Existing module environment accepted null");
+
+        require(
+            manager.findModuleEnvironment(key) == original,
+            "Original environment was not preserved");
+
+        RuntimeValue value = 0.0;
+
+        require(
+            original->get("value", value) &&
+            value == RuntimeValue{42.0},
+            "Persistent variable was not preserved");
+    }
+
+    void testSharedModuleEnvironment()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        auto environment = std::make_shared<Environment>();
+
+        require(
+            manager.setModuleEnvironment(key, environment),
+            "Environment registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        const auto* firstKey = manager.findModuleKey("first");
+        const auto* secondKey = manager.findModuleKey("second");
+
+        require(
+            firstKey != nullptr && secondKey != nullptr,
+            "Module key lookup failed");
+
+        auto first = manager.findModuleEnvironment(*firstKey);
+        auto second = manager.findModuleEnvironment(*secondKey);
+
+        require(
+            first != nullptr && first == second &&
+            first == environment,
+            "Aliases do not share the original environment");
+
+        require(
+            first->define("shared", 42.0),
+            "Shared variable definition failed");
+
+        RuntimeValue value = 0.0;
+
+        require(
+            second->get("shared", value) &&
+            value == RuntimeValue{42.0},
+            "Shared variable was not visible through second alias");
+
+        require(
+            second->assign("shared", 100.0),
+            "Shared variable assignment failed");
+
+        require(
+            first->get("shared", value) &&
+            value == RuntimeValue{100.0},
+            "Shared variable update was not preserved");
+    }
+
+    void testModuleEnvironmentIsolation()
+    {
+        ModuleManager manager;
+
+        const std::string firstKey = "/modules/first.hurtip";
+        const std::string secondKey = "/modules/second.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", firstKey),
+            "First module registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", secondKey),
+            "Second module registration failed");
+
+        auto first = std::make_shared<Environment>();
+        auto second = std::make_shared<Environment>();
+
+        require(
+            manager.setModuleEnvironment(firstKey, first),
+            "First environment registration failed");
+
+        require(
+            manager.setModuleEnvironment(secondKey, second),
+            "Second environment registration failed");
+
+        auto firstEnvironment =
+            manager.findModuleEnvironment(firstKey);
+
+        auto secondEnvironment =
+            manager.findModuleEnvironment(secondKey);
+
+        require(
+            firstEnvironment == first &&
+            secondEnvironment == second &&
+            firstEnvironment != secondEnvironment,
+            "Distinct modules share the same environment");
+
+        require(
+            firstEnvironment->define("value", 42.0),
+            "First variable definition failed");
+
+        require(
+            !secondEnvironment->contains("value"),
+            "Variable leaked into another module");
+
+        require(
+            secondEnvironment->define("value", 100.0),
+            "Second variable definition failed");
+
+        RuntimeValue value = 0.0;
+
+        require(
+            firstEnvironment->get("value", value) &&
+            value == RuntimeValue{42.0},
+            "First module variable was affected");
+
+        require(
+            secondEnvironment->get("value", value) &&
+            value == RuntimeValue{100.0},
+            "Second module variable was affected");
+    }
+
+    void testSharedEnvironmentAliasRemoval()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        auto environment = std::make_shared<Environment>();
+
+        require(
+            manager.setModuleEnvironment(key, environment),
+            "Environment registration failed");
+
+        require(
+            manager.removeModuleNamespace("first"),
+            "First alias removal failed");
+
+        require(
+            !manager.hasModuleNamespace("first") &&
+            manager.hasModuleNamespace("second"),
+            "Alias removal affected another alias");
+
+        const auto* remainingKey = manager.findModuleKey("second");
+
+        require(
+            remainingKey != nullptr &&
+            manager.findModuleEnvironment(*remainingKey) == environment,
+            "Environment was removed while another alias existed");
+    }
+
+    void testLastAliasEnvironmentCleanup()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        auto environment = std::make_shared<Environment>();
+        std::weak_ptr<Environment> observer = environment;
+
+        require(
+            manager.setModuleEnvironment(key, environment),
+            "Environment registration failed");
+
+        environment.reset();
+
+        require(
+            !observer.expired(),
+            "Manager did not retain environment ownership");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Last alias removal failed");
+
+        require(
+            manager.findModuleEnvironment(key) == nullptr,
+            "Removed module retained its environment");
+
+        require(
+            observer.expired(),
+            "Environment was not released after last alias removal");
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration after cleanup failed");
+
+        require(
+            manager.findModuleEnvironment(key) == nullptr,
+            "Recreated module retained an old environment");
+    }
+
 } // namespace
 
 int main()
@@ -1003,6 +1307,14 @@ int main()
         testModuleFunctionRegistryPreservation();
         testConstModuleNamespaceLookup();
         testDistinctModulesWithEmptyRegistries();
+        testModuleEnvironmentRegistration();
+        testUnknownModuleEnvironment();
+        testNullModuleEnvironment();
+        testModuleEnvironmentPreservation();
+        testSharedModuleEnvironment();
+        testModuleEnvironmentIsolation();
+        testSharedEnvironmentAliasRemoval();
+        testLastAliasEnvironmentCleanup();
 
         std::cout << "All module manager tests passed.\n";
 

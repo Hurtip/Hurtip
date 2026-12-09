@@ -47,9 +47,6 @@ private:
     // Module manager
     ModuleManager moduleManager;
 
-    // Module path -> persistent variable environment
-    std::unordered_map<std::string, std::shared_ptr<Environment>> moduleEnvironments;
-
     // Keeps module ASTs alive at stable addresses.
     std::vector<std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>>> moduleStatements;
 

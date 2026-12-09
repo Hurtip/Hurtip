@@ -610,7 +610,16 @@ void Interpreter::executeLoad(const LoadStatement& statement)
                                      ": Namespace already declared: " + alias);
         }
 
-        moduleEnvironments[moduleKey] = std::make_shared<Environment>(globalEnvironment);
+        auto moduleEnvironment =
+            std::make_shared<Environment>(globalEnvironment);
+
+        if (!moduleManager.setModuleEnvironment(
+                moduleKey, moduleEnvironment))
+        {
+            throw std::runtime_error(
+                "Line " + std::to_string(statement.line) +
+                ": Could not initialize module environment: " + alias);
+        }
 
         Lexer lexer(source);
 
@@ -631,7 +640,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         currentFilePath = modulePath;
         currentNamespace = alias;
-        currentEnvironment = moduleEnvironments.at(moduleKey);
+        currentEnvironment = moduleEnvironment;
 
         executeStatements(*modulePointer);
 
@@ -667,7 +676,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
         loadedModules.erase(moduleKey);
 
         moduleManager.removeModuleNamespace(alias);
-        moduleEnvironments.erase(moduleKey);
 
         throw;
     }

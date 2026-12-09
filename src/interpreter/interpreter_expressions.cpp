@@ -694,11 +694,12 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
 
             if (moduleKey != nullptr)
             {
-                auto moduleEnvironment = moduleEnvironments.find(*moduleKey);
+                auto moduleEnvironment =
+                    moduleManager.findModuleEnvironment(*moduleKey);
 
-                if (moduleEnvironment != moduleEnvironments.end())
+                if (moduleEnvironment)
                 {
-                    functionEnvironment = moduleEnvironment->second;
+                    functionEnvironment = moduleEnvironment;
                 }
             }
         }
