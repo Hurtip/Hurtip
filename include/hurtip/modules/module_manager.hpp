@@ -64,6 +64,8 @@ private:
     std::unordered_map<std::string, std::string> nativeAliases;
 
     std::unordered_map<std::string, ModuleNamespace> moduleNamespaces;
+
+    std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
 };
 
 } // namespace hurtip

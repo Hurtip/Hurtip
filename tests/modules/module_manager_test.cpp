@@ -603,6 +603,118 @@ namespace
             "Invalid module namespace was partially registered");
     }
 
+    void testSharedModuleFunctionRegistry()
+    {
+        ModuleManager manager;
+
+        FunctionRegistry functions;
+        functions.emplace("original", nullptr);
+
+        require(
+            manager.registerModuleNamespace(
+                "first", "/modules/test.hurtip", std::move(functions)),
+            "First alias registration failed");
+
+        require(
+            manager.registerModuleNamespace(
+                "second", "/modules/test.hurtip"),
+            "Second alias registration failed");
+
+        auto* first = manager.findModuleNamespace("first");
+        auto* second = manager.findModuleNamespace("second");
+
+        require(
+            first != nullptr && first == second,
+            "Aliases do not share the same function registry");
+
+        first->emplace("additional", nullptr);
+
+        require(
+            second->count("original") == 1 &&
+            second->count("additional") == 1,
+            "Registry changes were not shared between aliases");
+
+        const ModuleManager& constantManager = manager;
+
+        require(
+            constantManager.findModuleNamespace("second") == first,
+            "Const lookup returned a different registry");
+    }
+
+    void testSharedRegistryAliasRemoval()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace(
+            "first", "/modules/test.hurtip");
+
+        manager.registerModuleNamespace(
+            "second", "/modules/test.hurtip");
+
+        auto* registry = manager.findModuleNamespace("first");
+
+        require(
+            registry != nullptr,
+            "Shared registry was not initialized");
+
+        registry->emplace("preserved", nullptr);
+
+        require(
+            manager.removeModuleNamespace("first"),
+            "First alias removal failed");
+
+        require(
+            manager.findModuleNamespace("first") == nullptr,
+            "Removed alias remains accessible");
+
+        const auto* remaining =
+            manager.findModuleNamespace("second");
+
+        require(
+            remaining != nullptr &&
+            remaining->count("preserved") == 1,
+            "Remaining alias lost its function registry");
+    }
+
+    void testLastAliasRegistryCleanup()
+    {
+        ModuleManager manager;
+
+        manager.registerModuleNamespace(
+            "first", "/modules/test.hurtip");
+
+        manager.registerModuleNamespace(
+            "second", "/modules/test.hurtip");
+
+        auto* registry = manager.findModuleNamespace("first");
+
+        require(
+            registry != nullptr,
+            "Initial registry was not found");
+
+        registry->emplace("obsolete", nullptr);
+
+        require(
+            manager.removeModuleNamespace("first"),
+            "First alias removal failed");
+
+        require(
+            manager.removeModuleNamespace("second"),
+            "Last alias removal failed");
+
+        require(
+            manager.registerModuleNamespace(
+                "reloaded", "/modules/test.hurtip"),
+            "Module registration after cleanup failed");
+
+        const auto* reloaded =
+            manager.findModuleNamespace("reloaded");
+
+        require(
+            reloaded != nullptr && reloaded->empty(),
+            "Removed registry retained obsolete functions");
+    }
+
     void testMultipleModuleAliases()
     {
         ModuleManager manager;
@@ -879,6 +991,9 @@ int main()
         testEmptyModuleNamespaceAlias();
         testEmptyModuleKey();
         testMultipleModuleAliases();
+        testSharedModuleFunctionRegistry();
+        testSharedRegistryAliasRemoval();
+        testLastAliasRegistryCleanup();
         testModuleNamespaceRemoval();
         testUnknownModuleNamespaceRemoval();
         testModuleNamespaceReuse();

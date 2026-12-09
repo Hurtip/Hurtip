@@ -116,12 +116,26 @@ bool ModuleManager::registerModuleNamespace(
         return existing->second.moduleKey == moduleKey;
     }
 
-    moduleNamespaces.emplace(
-        alias,
-        ModuleNamespace{
+    const auto [registry, inserted] =
+        moduleFunctions.try_emplace(
             moduleKey,
-            std::move(functions)
-        });
+            std::move(functions));
+
+    try
+    {
+        moduleNamespaces.emplace(
+            alias,
+            ModuleNamespace{moduleKey});
+    }
+    catch (...)
+    {
+        if (inserted)
+        {
+            moduleFunctions.erase(registry);
+        }
+
+        throw;
+    }
 
     return true;
 }
@@ -142,7 +156,15 @@ FunctionRegistry* ModuleManager::findModuleNamespace(
         return nullptr;
     }
 
-    return &existing->second.functions;
+    const auto registry =
+        moduleFunctions.find(existing->second.moduleKey);
+
+    if (registry == moduleFunctions.end())
+    {
+        return nullptr;
+    }
+
+    return &registry->second;
 }
 
 const FunctionRegistry* ModuleManager::findModuleNamespace(
@@ -155,7 +177,15 @@ const FunctionRegistry* ModuleManager::findModuleNamespace(
         return nullptr;
     }
 
-    return &existing->second.functions;
+    const auto registry =
+        moduleFunctions.find(existing->second.moduleKey);
+
+    if (registry == moduleFunctions.end())
+    {
+        return nullptr;
+    }
+
+    return &registry->second;
 }
 
 const std::string* ModuleManager::findModuleKey(
@@ -174,7 +204,34 @@ const std::string* ModuleManager::findModuleKey(
 bool ModuleManager::removeModuleNamespace(
     const std::string& alias)
 {
-    return moduleNamespaces.erase(alias) != 0;
+    const auto existing = moduleNamespaces.find(alias);
+
+    if (existing == moduleNamespaces.end())
+    {
+        return false;
+    }
+
+    const auto registry =
+        moduleFunctions.find(existing->second.moduleKey);
+
+    for (const auto& entry : moduleNamespaces)
+    {
+        if (entry.first != alias &&
+            entry.second.moduleKey == existing->second.moduleKey)
+        {
+            moduleNamespaces.erase(existing);
+            return true;
+        }
+    }
+
+    if (registry != moduleFunctions.end())
+    {
+        moduleFunctions.erase(registry);
+    }
+
+    moduleNamespaces.erase(existing);
+
+    return true;
 }
 
 } // namespace hurtip

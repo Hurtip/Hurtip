@@ -1,0 +1,10 @@
+load "dynamic.hurtip" as first
+load "dynamic.hurtip" as second
+load "independent.hurtip" as third
+
+first.initialize()
+third.initialize()
+
+view(first.answer())
+view(second.answer())
+view(third.answer())

@@ -534,7 +534,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
     if (loadedModules.find(moduleKey) != loadedModules.end())
     {
         if (!moduleManager.registerModuleNamespace(
-                alias, moduleKey, moduleFunctions.at(moduleKey)))
+                alias, moduleKey))
         {
             throw std::runtime_error("Line " + std::to_string(statement.line) +
                                      ": Namespace already declared: " + alias);
@@ -635,7 +635,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         executeStatements(*modulePointer);
 
-        // Save the module's function registry.
+        // Verify that the module namespace is initialized.
 
         const auto* namespaceFunctions =
             moduleManager.findModuleNamespace(alias);
@@ -645,8 +645,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
             throw std::runtime_error("Line " + std::to_string(statement.line) +
                                      ": Namespace not initialized: " + alias);
         }
-
-        moduleFunctions[moduleKey] = *namespaceFunctions;
 
         // Restore the previous execution context.
 
@@ -668,7 +666,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
         loadingModules.erase(moduleKey);
         loadedModules.erase(moduleKey);
 
-        moduleFunctions.erase(moduleKey);
         moduleManager.removeModuleNamespace(alias);
         moduleEnvironments.erase(moduleKey);
 

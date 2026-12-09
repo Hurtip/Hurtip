@@ -1,0 +1,7 @@
+function initialize()
+{
+    function answer()
+    {
+        return 42
+    }
+}

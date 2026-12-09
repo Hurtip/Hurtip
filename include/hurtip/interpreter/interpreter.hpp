@@ -47,9 +47,6 @@ private:
     // Module manager
     ModuleManager moduleManager;
 
-    // Module path -> functions declared by that module
-    std::unordered_map<std::string, FunctionRegistry> moduleFunctions;
-
     // Module path -> persistent variable environment
     std::unordered_map<std::string, std::shared_ptr<Environment>> moduleEnvironments;
 

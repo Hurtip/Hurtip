@@ -307,6 +307,29 @@ add_hurtip_success_test(
 3]=]
 )
 
+# Dynamic module function registries
+
+add_hurtip_success_test(
+    module_dynamic_function_shared_aliases
+    tests/modules/modules/dynamic_functions/shared_aliases_test.hurtip
+    [=[42
+42]=]
+)
+
+add_hurtip_error_test(
+    module_dynamic_function_duplicate
+    tests/modules/modules/dynamic_functions/duplicate_test.hurtip
+    "Function already declared: answer"
+)
+
+add_hurtip_success_test(
+    module_dynamic_function_isolation
+    tests/modules/modules/dynamic_functions/isolation_test.hurtip
+    [=[42
+42
+100]=]
+)
+
 add_hurtip_success_test(
     module_nested_loading
     tests/modules/modules/nested/nested_test.hurtip

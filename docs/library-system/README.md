@@ -49,8 +49,9 @@ flowchart TD
     M --> R[NativeRegistry]
     M --> A[Native aliases]
     M --> N[ModuleNamespace]
+    M --> FR[FunctionRegistry por modulo]
 
-    N --> FR[FunctionRegistry]
+    N -->|ModuleKey| FR
 
     R --> F[NativeFunction]
     F --> V[RuntimeValue]
@@ -68,8 +69,8 @@ flowchart TD
 ```
 
 O diagrama representa a organização conceitual da arquitetura durante a etapa
-4.2. As relações internas deverão ser revisadas conforme a consolidação dos
-componentes.
+4.3.3. Os registros de funções dos módulos estão centralizados no ModuleManager,
+enquanto os demais recursos do ciclo de vida permanecem no Interpreter.
 
 ### 3.1. RuntimeValue
 
@@ -144,8 +145,10 @@ as operações do mapa. A propriedade das ASTs dos módulos permanece no
 Interpreter.
 
 Durante a etapa 4.2, a recuperação após falhas foi ajustada para manter a AST
-viva até a remoção dos registros que a referenciam. A centralização da
-propriedade e dos registros por módulo será avaliada na etapa 4.3.
+viva até a remoção dos registros que a referenciam.
+
+Na etapa 4.3.3, os registros de funções foram centralizados por identidade
+de módulo no ModuleManager. A propriedade das ASTs permanece no Interpreter.
 
 O FunctionRegistry é interno e não constitui uma API pública.
 
@@ -155,6 +158,9 @@ Arquivo: `include/hurtip/modules/module_namespace.hpp`.
 
 Estrutura introduzida durante a etapa 4.2 para representar namespaces associados
 aos módulos Hurtip.
+
+Na etapa 4.3.3, a estrutura passou a armazenar somente a chave do módulo
+(moduleKey), sem possuir uma cópia do registro de funções.
 
 A existência de um namespace deve ser independente da quantidade de funções
 declaradas pelo módulo.
@@ -234,9 +240,25 @@ sentidos.
 | `findModuleKey`           | Resolver a identidade do módulo associado ao alias |
 | `removeModuleNamespace`   | Remover um namespace                               |
 
-O ModuleNamespace mantém a chave do módulo e seu registro de funções.
-Atualmente, os registros podem ser replicados entre aliases e o cache do
-interpretador; a eliminação dessa duplicação será avaliada na etapa 4.3.
+Na etapa 4.3.3, o ModuleManager passou a manter um único FunctionRegistry
+por identidade de módulo.
+
+Diferentes aliases associados à mesma chave consultam o mesmo registro de
+funções, eliminando as cópias anteriormente mantidas pelos namespaces e
+pelo Interpreter.
+
+As regras atuais incluem:
+
+- Preservação do registro ao adicionar outro alias ao mesmo módulo.
+- Compartilhamento das funções declaradas durante a execução.
+- Detecção de declarações duplicadas entre aliases do mesmo módulo.
+- Isolamento dos registros entre módulos distintos.
+- Preservação do registro enquanto existir um alias associado.
+- Remoção do registro quando o último alias for removido.
+
+A identificação do último alias utiliza atualmente uma busca linear nos
+namespaces registrados. Essa implementação poderá ser revisada durante a
+consolidação do ciclo de vida dos módulos.
 
 #### Responsabilidades futuras
 
@@ -278,9 +300,13 @@ O interpretador passa a consultar o ModuleManager para operações relacionadas 
 gerenciamento e à resolução de namespaces, em vez de concentrar diretamente
 todas essas responsabilidades.
 
-O cache, os ambientes persistentes dos módulos, as ASTs e os estados de
-carregamento ainda permanecem sob responsabilidade do interpretador e serão
-tratados durante a etapa 4.3.
+Na etapa 4.3.3, o cache duplicado de registros de funções foi removido do
+Interpreter. A resolução e o armazenamento desses registros passaram a
+utilizar o ModuleManager.
+
+O cache de carregamento, os ambientes persistentes dos módulos, as ASTs e os
+estados de carregamento ainda permanecem sob responsabilidade do Interpreter
+e serão tratados nas próximas atividades da etapa 4.3.
 
 Na etapa 4.2, o carregamento foi reforçado para preservar a AST durante a
 limpeza após falhas, restaurar o contexto por operações de troca sem alocação e
@@ -405,6 +431,7 @@ Atualmente, o sistema oferece:
 - Isolamento de variáveis entre módulos.
 - Persistência de estado.
 - Compartilhamento de estado entre aliases do mesmo módulo.
+- Compartilhamento do registro de funções entre aliases do mesmo módulo.
 - Carregamento de módulos aninhados.
 - Reutilização de módulos previamente carregados.
 - Detecção de dependências circulares.
@@ -449,10 +476,34 @@ O sistema deve preservar as seguintes regras:
 - O carregamento repetido do mesmo módulo com o mesmo alias deve ser permitido.
 - Diferentes aliases podem representar o mesmo módulo.
 - Aliases associados ao mesmo módulo devem compartilhar seu estado.
+- Aliases associados ao mesmo módulo devem compartilhar seu registro de funções.
+- Declarações duplicadas no mesmo módulo devem ser rejeitadas
+  independentemente do alias utilizado.
 - A existência de um namespace não deve depender da declaração de funções.
 - Conflitos entre bibliotecas nativas e módulos Hurtip devem ser identificados.
 - Uma falha durante o carregamento não deve impedir a reutilização posterior do
   alias.
+
+#### Compartilhamento dos registros de funções
+
+Na etapa 4.3.3, foi identificada uma inconsistência entre o compartilhamento
+dos ambientes persistentes e o gerenciamento dos registros de funções.
+
+Anteriormente, diferentes aliases do mesmo módulo podiam manter cópias
+independentes dos registros de funções. Uma função declarada durante a
+execução por meio de um alias poderia não estar disponível pelos demais.
+
+Com a centralização, os aliases associados à mesma identidade de módulo
+passaram a consultar um único registro de funções.
+
+Essa alteração também faz com que uma declaração duplicada seja rejeitada
+mesmo quando realizada por meio de aliases diferentes do mesmo módulo.
+
+Módulos distintos continuam mantendo registros independentes.
+
+Trata-se de uma correção semântica observável, identificada durante a
+refatoração e validada por testes de integração. Programas que dependiam
+do comportamento anterior poderão apresentar resultados diferentes.
 
 ### 4.6. Módulos sem funções declaradas
 
@@ -518,13 +569,16 @@ recursos e as responsabilidades de recuperação.
 | `c976743` | Extração e integração de NativeRegistry |
 | `c07b250` | Desacoplamento das bibliotecas padrão   |
 | `0b2a775` | Introdução de ModuleManager             |
+| `b2533b3` | Centralização de namespaces e recuperação de módulos |
+| `97d0a82` | Integração das melhorias da biblioteca Math |
+| `844f59c` | Sincronização do sistema de bibliotecas com a main |
 
 O commit `0b2a775` inclui a correção da entrada duplicada de
 `module_manager.cpp` no CMake principal.
 
-### 5.1. Alterações em desenvolvimento — Etapa 4.2
+### 5.1. Alterações concluídas — Etapa 4.2
 
-As alterações em desenvolvimento incluem:
+As alterações implementadas incluem:
 
 - Implementação do gerenciamento de aliases nativos no ModuleManager.
 - Migração dos aliases nativos anteriormente armazenados no Interpreter.
@@ -549,7 +603,43 @@ Também foram realizadas as seguintes melhorias:
   suíte.
 
 A implementação e a validação técnica da etapa 4.2 foram concluídas nos cenários
-executados. A revisão final e o commit ainda estão pendentes.
+executados. As alterações foram registradas no commit `b2533b3`.
+
+### 5.2. Sincronização com a main
+
+O commit `97d0a82` integrou as melhorias da biblioteca Math ao sistema
+de bibliotecas.
+
+Posteriormente, o commit `844f59c` sincronizou a branch
+`feature/library-system` com a main, preservando a arquitetura modular
+e integrando as melhorias de entrada e saída, resolução de funções e
+estabilidade numérica.
+
+A suíte de referência utilizada antes da etapa 4.3.3 continha 234 testes.
+
+### 5.3. Alterações em desenvolvimento — Etapa 4.3.3
+
+A centralização dos registros de funções inclui:
+
+- Armazenamento de um FunctionRegistry por identidade de módulo.
+- Remoção dos registros duplicados em ModuleNamespace.
+- Remoção do cache duplicado de funções no Interpreter.
+- Compartilhamento dos registros entre aliases do mesmo módulo.
+- Preservação do registro enquanto existir um alias associado.
+- Remoção do registro após a remoção do último alias.
+- Correção da inconsistência semântica entre aliases.
+- Ampliação dos testes unitários do ModuleManager.
+- Introdução de três testes automatizados de integração.
+- Validação convencional e com sanitizadores: 237/237 testes
+  aprovados em cada suíte.
+
+A implementação foi validada em Linux. A revisão documental foi
+concluída e a correção semântica foi aprovada em 9 de dezembro de 2026.
+
+O commit permanece pendente.
+
+A validação no Windows deverá ser realizada antes da integração
+definitiva com a main.
 
 ## 6. Roteiro de implementação
 
@@ -575,7 +665,7 @@ executados. A revisão final e o commit ainda estão pendentes.
 
 ### 6.3. Etapa 4.2 — Gerenciamento de aliases e namespaces
 
-**Situação: implementação validada; revisão final e commit pendentes.**
+**Situação: concluída e registrada no commit `b2533b3`.**
 
 - [x] Implementação dos aliases nativos no ModuleManager.
 - [x] Testes isolados dos aliases nativos.
@@ -601,30 +691,38 @@ executados. A revisão final e o commit ainda estão pendentes.
 - [x] Executar a suíte completa de regressão (175/175).
 - [x] Executar a suíte com ASan, UBSan e detecção de vazamentos (175/175).
 - [x] Verificar a integridade do diff com `git diff --check`.
-- [ ] Revisar o diff completo, incluindo novos arquivos.
-- [ ] Confirmar a documentação atualizada no repositório.
-- [ ] Registrar as alterações em commit.
+- [x] Revisar o diff completo, incluindo novos arquivos.
+- [x] Confirmar a documentação atualizada no repositório.
+- [x] Registrar as alterações em commit.
 
 A cobertura específica de arquivos completamente vazios poderá ser ampliada na
 etapa de consolidação, sem bloquear a etapa 4.2.
 
 ### 6.4. Etapa 4.3 — Gerenciamento do ciclo de vida dos módulos
 
-**Situação: planejada.**
+**Situação: em desenvolvimento — etapa 4.3.3 validada em Linux.**
 
 As correções de recuperação e vida útil realizadas na etapa 4.2 constituem uma
 base para esta refatoração. A auditoria inicial identificou registros
-duplicados, propriedade das ASTs no Interpreter e recuperação distribuída. A
-centralização propriamente dita ainda não foi implementada.
+duplicados, propriedade das ASTs no Interpreter e recuperação distribuída.
+
+A centralização dos registros de funções foi implementada. Os demais
+recursos associados ao ciclo de vida dos módulos ainda permanecem sob
+responsabilidade do Interpreter.
 
 Objetivo: centralizar progressivamente no ModuleManager o gerenciamento dos
 recursos e estados associados aos módulos carregados.
 
-A etapa deverá preservar a semântica existente da linguagem, sem introduzir
-novas funcionalidades públicas durante a refatoração.
+A etapa deverá preservar a semântica existente da linguagem sempre que
+possível, sem introduzir novas funcionalidades públicas desnecessárias.
 
-- [ ] Auditar o gerenciamento atual do ciclo de vida dos módulos.
-- [ ] Identificar as estruturas ainda mantidas pelo Interpreter.
+Correções semânticas identificadas durante a refatoração deverão ser
+documentadas, testadas e submetidas à revisão antes da integração.
+
+- [x] Auditar o gerenciamento atual do ciclo de vida dos módulos.
+- [x] Identificar as estruturas ainda mantidas pelo Interpreter.
+- [x] Centralizar os registros de funções por identidade de módulo.
+- [x] Eliminar os registros duplicados entre aliases e Interpreter.
 - [ ] Definir a propriedade e a vida útil dos recursos associados aos módulos.
 - [ ] Avaliar a necessidade de uma estrutura interna específica para representar
       módulos carregados.
@@ -645,6 +743,29 @@ novas funcionalidades públicas durante a refatoração.
 
 A definição das estruturas e interfaces dessa etapa deverá ocorrer após a
 auditoria do código existente, evitando abstrações prematuras.
+
+#### Etapa 4.3.3 — Centralização dos registros de funções
+
+- [x] Centralizar FunctionRegistry no ModuleManager.
+- [x] Remover registros duplicados de ModuleNamespace.
+- [x] Remover o cache duplicado de funções do Interpreter.
+- [x] Validar o compartilhamento de funções entre aliases.
+- [x] Validar a rejeição de declarações duplicadas.
+- [x] Validar o isolamento entre módulos distintos.
+- [x] Validar a preservação do registro durante a remoção de aliases.
+- [x] Validar a limpeza do registro após a remoção do último alias.
+- [x] Ampliar os testes unitários do ModuleManager.
+- [x] Automatizar os três novos cenários de integração.
+- [x] Executar a suíte convencional em Linux (237/237).
+- [x] Executar a suíte com sanitizadores em Linux (237/237).
+- [x] Concluir a atualização da documentação.
+- [x] Aprovar a correção semântica identificada.
+- [ ] Registrar as alterações em commit.
+- [ ] Validar a implementação no Windows.
+
+A conclusão desta atividade não representa a conclusão integral da
+etapa 4.3. A centralização dos ambientes, das ASTs, do cache de
+carregamento e dos demais estados permanece pendente.
 
 ### 6.5. Etapa 4.4 — Consolidação, testes e documentação
 
@@ -815,6 +936,9 @@ ctest --test-dir build --output-on-failure \
 | Etapa 4.2 — validação intermediária           | 173/175 aprovados | 3,05 s |
 | Etapa 4.2 — regressão convencional            | 175/175 aprovados | 2,89 s |
 | Etapa 4.2 — validação final com sanitizadores | 175/175 aprovados | 5,40 s |
+| Etapa 4.3 — referência antes da refatoração | 234/234 aprovados | 7,42 s |
+| Etapa 4.3.3 — regressão convencional | 237/237 aprovados | 7,77 s |
+| Etapa 4.3.3 — validação com sanitizadores | 237/237 aprovados | 11,14 s |
 
 Na etapa 4.1, os 20 cenários internos do ModuleManager também foram aprovados
 isoladamente após a implementação dos aliases nativos.
@@ -944,6 +1068,58 @@ Esses resultados se limitam aos caminhos executados. Não demonstram ausência
 absoluta de erros de memória, não simulam sistematicamente falhas de alocação e
 não substituem a futura validação multiplataforma.
 
+### 7.10. Validação da etapa 4.3.3
+
+A centralização dos registros de funções foi validada em Linux,
+utilizando GCC 14.2.0 e compilação Debug.
+
+| Métrica | Convencional | Com sanitizadores |
+| --- | ---: | ---: |
+| Testes registrados | 237 | 237 |
+| Testes aprovados | 237 | 237 |
+| Testes com falha | 0 | 0 |
+| Taxa de aprovação | 100% | 100% |
+| Tempo registrado | 7,77 s | 11,14 s |
+
+A compilação instrumentada utilizou ASan, UBSan e detecção de
+vazamentos, com PIE desabilitado exclusivamente nessa compilação
+de diagnóstico.
+
+#### Testes de integração adicionados
+
+| Teste | Responsabilidade |
+| --- | --- |
+| `module_dynamic_function_shared_aliases` | Compartilhamento de funções entre aliases |
+| `module_dynamic_function_duplicate` | Rejeição de declarações duplicadas |
+| `module_dynamic_function_isolation` | Isolamento entre módulos distintos |
+
+Execução isolada:
+
+```bash
+ctest --test-dir build --output-on-failure \
+    -R '^module_dynamic_function_'
+```
+
+Os três testes foram aprovados nas duas configurações.
+
+#### Ampliação dos testes unitários
+
+O ModuleManager recebeu três novos cenários internos:
+
+- Compartilhamento do registro de funções entre aliases.
+- Preservação do registro após a remoção de um alias.
+- Limpeza do registro após a remoção do último alias.
+
+Esses cenários integram o teste `module_manager_unit_tests`
+e não aumentam individualmente a contagem do CTest.
+
+#### Limitações da validação
+
+- A validação no Windows permanece pendente.
+- Os resultados abrangem somente os caminhos executados.
+- A propriedade das ASTs e dos ambientes ainda não foi centralizada.
+- Falhas de alocação não foram simuladas sistematicamente.
+
 ## 8. Estado atual das funcionalidades
 
 | Funcionalidade                                                | Situação                |
@@ -968,7 +1144,10 @@ não substituem a futura validação multiplataforma.
 | Centralização dos namespaces Hurtip                           | Implementada e validada |
 | Conflitos entre aliases nativos e módulos Hurtip              | Implementada e validada |
 | Recuperação de falhas aninhadas e preservação de dependências | Implementada e validada |
-| Centralização do ciclo de vida dos módulos                    | Planejada               |
+| Centralização dos registros de funções por módulo | Implementada e validada em Linux |
+| Compartilhamento de funções entre aliases | Implementada e validada em Linux |
+| Detecção de declarações duplicadas entre aliases | Implementada e validada em Linux |
+| Centralização do ciclo de vida dos módulos | Em desenvolvimento |
 | Resolução de bibliotecas externas por nome                    | Planejada               |
 | API nativa pública                                            | Planejada               |
 | ABI versionada                                                | Planejada               |
@@ -1008,15 +1187,18 @@ não substituem a futura validação multiplataforma.
 
 ## 10. Próximos passos imediatos
 
-Antes de iniciar a etapa 4.3:
+Antes de concluir a etapa 4.3.3:
 
-1. Confirmar a documentação atualizada no repositório.
-2. Revisar os arquivos modificados e os novos arquivos.
-3. Incluir no índice do Git somente os arquivos pertinentes à etapa 4.2.
-4. Revisar o diff preparado para commit.
-5. Registrar as alterações da etapa 4.2 em commit.
-6. Prosseguir com a auditoria arquitetural e a centralização do ciclo de vida na
-   etapa 4.3.
+1. Finalizar a revisão da documentação.
+2. Revisar e aprovar a correção semântica dos aliases.
+3. Revisar os arquivos modificados e os novos arquivos de teste.
+4. Incluir no índice do Git somente os arquivos pertinentes à etapa 4.3.3.
+5. Revisar o diff preparado para commit.
+6. Registrar a centralização dos registros de funções em commit local.
+7. Prosseguir com a centralização dos demais recursos do ciclo de vida.
+
+A validação no Windows permanece necessária antes da integração definitiva
+com a main.
 
 A suíte convencional e a suíte com sanitizadores já foram aprovadas. Caso haja
 novas alterações no código ou nos testes, repetir as validações antes do commit.
@@ -1043,8 +1225,12 @@ git diff --cached --stat &&
 git diff --cached
 ```
 
-A etapa 4.3 somente deverá ser iniciada após a consolidação das alterações da
-etapa 4.2.
+As próximas atividades da etapa 4.3 deverão partir de uma revisão
+consolidada da centralização dos registros de funções.
+
+A migração dos ambientes persistentes, das ASTs e dos estados de
+carregamento deverá ocorrer incrementalmente, com validações independentes
+e preservação dos cenários de recuperação já testados.
 
 ## 11. Documentação relacionada
 
@@ -1060,12 +1246,14 @@ etapa 4.2.
 
 - Branch: `feature/library-system`
 - Padrão C++: C++17
-- Etapa atual: 4.2 — Gerenciamento de aliases e namespaces
-- Situação: implementação validada; revisão final e commit pendentes
-- Última suíte convencional: 175/175 testes aprovados
-- Última suíte com sanitizadores: 175/175 testes aprovados, sem diagnósticos
-  encontrados
-- Próxima etapa: 4.3 — Gerenciamento do ciclo de vida dos módulos
+- Etapa atual: 4.3 — Gerenciamento do ciclo de vida dos módulos
+- Atividade atual: 4.3.3 — Centralização dos registros de funções
+- Situação: implementação validada em Linux, semântica aprovada e commit pendente
+- Última suíte convencional: 237/237 testes aprovados
+- Última suíte com sanitizadores: 237/237 testes aprovados
+- Auditoria do log: nenhum diagnóstico pesquisado encontrado
+- Validação no Windows: pendente
+- Próxima atividade: centralização progressiva dos demais recursos dos módulos
 
 > Documento de desenvolvimento em evolução. Atualize a arquitetura, o roteiro,
 > os commits e os resultados de testes conforme cada etapa for concluída.

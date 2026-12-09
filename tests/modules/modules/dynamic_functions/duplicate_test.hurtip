@@ -1,0 +1,5 @@
+load "dynamic.hurtip" as first
+load "dynamic.hurtip" as second
+
+first.initialize()
+second.initialize()
