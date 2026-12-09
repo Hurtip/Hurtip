@@ -1,0 +1,2 @@
+create value = read([1, true, "Test"])
+view(value)

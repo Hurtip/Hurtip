@@ -1,15 +1,16 @@
 
 {
     "name": "hurtip-language",
-    "displayName": "Hurtip Language Support",
-    "description": "Language support for the Hurtip programming language",
-    "version": "0.1.0",
+    "displayName": "Hurtip",
+    "description": "Official language support for Hurtip, an independent, experimental and open-source programming language.",
+    "version": "0.3.0",
     "publisher": "hurtip",
     "engines": {
-        "vscode": "^1.80.0"
+    "vscode": "^1.140.0"
     },
     "categories": [
-        "Programming Languages"
+        "Programming Languages",
+        "Themes"
     ],
     "contributes": {
         "languages": [
@@ -22,7 +23,11 @@
                 "extensions": [
                     ".hurtip"
                 ],
-                "configuration": "./language-configuration.json"
+                "configuration": "./language-configuration.json",
+                "icon": {
+                    "light": "./icons/hurtip-file.png",
+                    "dark": "./icons/hurtip-file.png"
+                }
             }
         ],
         "grammars": [
@@ -39,5 +44,34 @@
                 "path": "./icons/seti/vs-seti-icon-theme.json"
             }
         ]
+    },
+    "icon": "icons/hurtip-file.png",
+    "keywords": [
+        "hurtip",
+        "programming language",
+        "syntax highlighting",
+        "language support",
+        "open source",
+        "learning",
+        "education",
+        "seti"
+    ],
+    "pricing": "Free",
+    "galleryBanner": {
+        "color": "#0B1120",
+        "theme": "dark"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Hurtip/Hurtip.git",
+        "directory": "vscode-extension"
+    },
+    "homepage": "https://github.com/Hurtip/Hurtip",
+    "bugs": {
+        "url": "https://github.com/Hurtip/Hurtip/issues"
+    },
+    "sponsor": {
+        "url": "https://github.com/sponsors/joao01020"
     }
 }

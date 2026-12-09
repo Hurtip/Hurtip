@@ -10,9 +10,6 @@
 #include <type_traits>
 #include <utility>
 
-// For printing floating-point numbers with full precision
-#include <iomanip>
-#include <limits>
 namespace hurtip
 {
 namespace
@@ -52,10 +49,13 @@ void printRuntimeValue(const RuntimeValue& value)
 
                 std::cout << "]";
             }
+            else if constexpr (std::is_same_v<T, double>)
+            {
+                std::cout << formatNumber(result);
+            }
             else
             {
-                std::cout << std::defaultfloat
-                          << std::setprecision(std::numeric_limits<double>::max_digits10) << result;
+                std::cout << result;
             }
         },
         value);
@@ -462,27 +462,6 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
     {
         functionName = identifier->name;
 
-        // Built-in function: view
-
-        if (functionName == "view")
-        {
-            for (std::size_t i = 0; i < expression.arguments.size(); i++)
-            {
-                RuntimeValue value = evaluate(*expression.arguments[i]);
-
-                printRuntimeValue(value);
-
-                if (i + 1 < expression.arguments.size())
-                {
-                    std::cout << " ";
-                }
-            }
-
-            std::cout << '\n';
-
-            return std::string("");
-        }
-
         // Search in the current namespace first.
 
         if (!currentNamespace.empty())
@@ -512,6 +491,65 @@ RuntimeValue Interpreter::executeCall(const CallExpression& expression)
                 function = functionIterator->second;
                 targetNamespace.clear();
             }
+        }
+
+        // Fall back to built-in functions.
+
+        if (!function && functionName == "read")
+        {
+            if (expression.arguments.size() > 1)
+            {
+                throw std::runtime_error(
+                    "Line " + std::to_string(expression.line) +
+                    ": Function 'read' expects 0 or 1 argument(s), but received " +
+                    std::to_string(expression.arguments.size()));
+            }
+
+            if (!expression.arguments.empty())
+            {
+                RuntimeValue value = evaluate(*expression.arguments[0]);
+
+                printRuntimeValue(value);
+            }
+
+            std::cout.flush();
+
+            std::string input;
+
+            if (!std::getline(std::cin, input))
+            {
+                throw std::runtime_error(
+                    "Line " + std::to_string(expression.line) +
+                    ": Function 'read' failed to read input");
+            }
+
+            return input;
+        }
+
+        if (!function && (functionName == "view" || functionName == "write"))
+        {
+            for (std::size_t i = 0; i < expression.arguments.size(); i++)
+            {
+                RuntimeValue value = evaluate(*expression.arguments[i]);
+
+                printRuntimeValue(value);
+
+                if (i + 1 < expression.arguments.size())
+                {
+                    std::cout << " ";
+                }
+            }
+
+            if (functionName == "view")
+            {
+                std::cout << '\n';
+            }
+            else
+            {
+                std::cout.flush();
+            }
+
+            return std::string("");
         }
     }
 

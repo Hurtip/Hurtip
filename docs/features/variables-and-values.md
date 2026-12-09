@@ -99,11 +99,38 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 -0
 ```
 
-A representação textual desses valores pode variar entre plataformas.
+A Hurtip define uma representação textual padronizada
+para esses valores especiais, independentemente da
+formatação utilizada pela biblioteca padrão do sistema.
+
+### Padronização da saída numérica
+
+A representação textual dos valores numéricos é centralizada
+na função interna `formatNumber()`.
+
+| Valor | Representação textual |
+|---|---|
+| NaN | `nan` |
+| Infinito positivo | `inf` |
+| Infinito negativo | `-inf` |
+| Zero positivo | `0` |
+| Zero negativo | `-0` |
+
+O sinal de NaN não é exibido. Essa decisão afeta somente
+a representação textual, sem modificar o valor interno.
+
+Números finitos são exibidos utilizando `max_digits10`,
+preservando a precisão necessária para sua representação.
+
+A formatação utiliza a configuração regional clássica,
+mantendo o ponto como separador decimal.
+
+As mesmas regras são aplicadas aos elementos de arrays,
+inclusive arrays aninhados.
 
 ### Armazenamento e atribuição
 
@@ -130,7 +157,7 @@ Exemplo de saída:
 
 ```text
 inf
--nan
+nan
 -0
 42
 ```
@@ -206,7 +233,7 @@ flutuante e não correspondem, por si só, a erros de execução.
 Para detalhes sobre operações e comparações envolvendo valores
 especiais, consulte [Operadores e expressões](operators-and-expressions.md).
 
-## Exibição de valores
+## Entrada e saída de valores
 
 A função nativa `view()` permite exibir valores no terminal.
 
@@ -225,6 +252,38 @@ Também aceita múltiplos argumentos.
 ```hurtip
 view("Language:", "Hurtip", "Version:", 1)
 ```
+
+A função `write()` utiliza a mesma formatação de valores,
+mas não adiciona automaticamente uma quebra de linha.
+
+    write("Language: ")
+    view(language)
+
+### Entrada de valores
+
+A função interna `read()` recebe uma linha de texto pela
+entrada padrão.
+
+    create name = read("Digite seu nome: ")
+    view(name)
+
+Em caso de sucesso, o valor retornado é uma string, mesmo quando a entrada
+contém uma representação numérica.
+
+A conversão para número pode ser realizada explicitamente
+por meio da biblioteca `string`.
+
+    import "string"
+
+    create input = read("Digite um numero: ")
+    create number = string.toNumber(input)
+
+    view(number * 2)
+
+Não ocorre conversão automática dos valores recebidos.
+
+Para mais detalhes, consulte
+[Entrada e saída de dados](console-io.md).
 
 ## Comentários
 

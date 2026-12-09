@@ -1,0 +1,3 @@
+load "modules/custom_read.hurtip" as custom
+
+view(custom.execute())

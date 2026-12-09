@@ -10,6 +10,7 @@ O objetivo é documentar o estado atual do interpretador sem confundir funcional
 
 - [Interpretador](features/interpreter.md)
 - [Variáveis e valores](features/variables-and-values.md)
+- [Entrada e saída de dados](features/console-io.md)
 - [Operadores e expressões](features/operators-and-expressions.md)
 - [Estruturas de controle](features/control-flow.md)
 - [Funções e escopos](features/functions-and-scopes.md)
@@ -36,6 +37,8 @@ Alguns sistemas possuem documentação própria, com informações mais detalhad
 | Operadores e expressões | Implementados |
 | Estruturas de controle | Implementadas |
 | Funções e escopos | Implementados |
+| Function Shadowing | Implementado |
+| Entrada e saída de dados | Implementada |
 | Arrays | Implementados |
 | Sistema de módulos | Implementado |
 | Bibliotecas nativas | Em desenvolvimento |

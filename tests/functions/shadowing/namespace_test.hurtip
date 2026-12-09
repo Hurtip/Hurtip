@@ -1,0 +1,9 @@
+function write(message)
+{
+    return "Global: " + message
+}
+
+load "modules/local.hurtip" as local
+
+view(local.execute())
+view(write("Hurtip"))

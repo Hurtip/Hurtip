@@ -1,0 +1,9 @@
+function write(message)
+{
+    view(message)
+}
+
+function write(message)
+{
+    view(message)
+}

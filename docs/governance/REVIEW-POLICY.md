@@ -21,6 +21,32 @@ A revisão deve considerar:
 A profundidade da revisão deve ser proporcional à complexidade e ao risco da
 contribuição.
 
+### 1.1 Responsabilidades de revisão
+
+As responsabilidades de revisão são distribuídas conforme os níveis
+de governança da Hurtip:
+
+- **Contributor:** pode apresentar observações, sugestões e feedback técnico.
+- **Reviewer:** realiza avaliações técnicas das contribuições.
+- **Senior Reviewer:** realiza revisões aprofundadas e avalia impactos
+  arquiteturais.
+- **Junior Maintainer:** revisa código, testes, documentação e funcionalidades.
+- **Senior Maintainer:** realiza revisões avançadas, avalia riscos técnicos
+  e orienta outros colaboradores.
+- **Founder / Lead Maintainer:** coordena decisões finais e a integração
+  de alterações na branch principal.
+
+A profundidade da revisão deve considerar a complexidade da contribuição
+e o conhecimento técnico necessário para avaliá-la.
+
+### 1.2 Independência da revisão
+
+O autor de uma contribuição não pode substituir a revisão independente
+pela aprovação do próprio trabalho.
+
+As contribuições da liderança e dos maintainers também estão sujeitas
+aos requisitos obrigatórios de revisão e validação.
+
 ## 2. Resultados da revisão
 
 Uma revisão pode resultar em:
@@ -31,6 +57,15 @@ Uma revisão pode resultar em:
   formal de aprovação ou solicitação de alterações.
 
 Uma aprovação técnica não garante a integração na `main`.
+
+A validade de uma aprovação para fins de proteção da branch depende
+das permissões efetivas do revisor e das regras configuradas no GitHub.
+
+Comentários e recomendações técnicas não substituem as aprovações
+obrigatórias exigidas pelas regras de proteção.
+
+A integração na `main` permanece sob responsabilidade exclusiva do
+Founder / Lead Maintainer, respeitando as verificações obrigatórias.
 
 ## 3. Critérios de aprovação
 
@@ -66,6 +101,30 @@ estabilidade e funcionamento da linguagem.
 
 Quando necessário, uma alteração poderá receber avaliações técnicas adicionais.
 
+### 4.1 Alterações relacionadas à segurança
+
+Alterações que possam afetar a segurança ou a integridade do projeto
+devem receber atenção adicional, especialmente em:
+
+- Workflows do GitHub Actions.
+- Scripts de compilação e automação.
+- Dependências internas e externas.
+- Configurações de permissões e acessos.
+- Arquivos relacionados à responsabilidade pelo código (`CODEOWNERS`).
+- Ferramentas e regras de análise de segurança.
+- Infraestrutura de publicação de versões.
+- Operações de rede e sistema de arquivos.
+- Manipulação de credenciais, tokens e informações sensíveis.
+
+A revisão deve considerar a finalidade, a necessidade e os possíveis
+impactos de segurança das alterações.
+
+Resultados de ferramentas automatizadas devem ser avaliados em conjunto
+com a revisão humana.
+
+Nenhuma ferramenta automatizada garante a identificação de todas
+as vulnerabilidades ou alterações maliciosas.
+
 ## 5. Testes e integridade
 
 Sempre que aplicável, as contribuições devem passar por:
@@ -79,6 +138,17 @@ Os testes não substituem a revisão humana, e a revisão não substitui os test
 
 Alterações relevantes realizadas após uma aprovação devem ser analisadas
 novamente.
+
+As verificações obrigatórias configuradas no repositório devem ser
+concluídas com sucesso antes da integração.
+
+As aprovações invalidadas por novas alterações devem ser obtidas novamente,
+conforme as regras de proteção da branch.
+
+As conversas de revisão devem ser resolvidas antes da integração.
+
+Nenhum colaborador ou maintainer deve contornar os mecanismos
+obrigatórios de revisão, testes ou segurança.
 
 Nenhuma contribuição deve ser aprovada sem análise adequada ou ter problemas
 conhecidos ignorados apenas para acelerar sua integração.
@@ -101,6 +171,11 @@ em `GOVERNANCE.md`.
   responsabilidades e autoridade da Hurtip.
 - [ROLE-PROGRESSION.md](ROLE-PROGRESSION.md) — critérios de progressão e
   requisitos dos níveis de colaboração.
+
+- [MAINTAINERS.md](../../MAINTAINERS.md) — estrutura de manutenção,
+  responsabilidades e permissões dos maintainers.
+- [SECURITY.md](../../SECURITY.md) — política de segurança e comunicação
+  responsável de vulnerabilidades.
 
 Esta política deve ser interpretada em conjunto com os documentos de governança
 da Hurtip.

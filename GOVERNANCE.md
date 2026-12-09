@@ -25,8 +25,9 @@ A Hurtip utiliza a seguinte hierarquia:
 1. Contributor (Contribuidor)
 2. Reviewer (Revisor)
 3. Senior Reviewer (Revisor Sênior)
-4. Maintainer (Mantenedor)
-5. Founder / Lead Maintainer (Fundador / Mantenedor Líder)
+4. Junior Maintainer
+5. Senior Maintainer
+6. Founder / Lead Maintainer
 
 Cada nível possui responsabilidades específicas e diferentes graus de
 participação na administração do projeto.
@@ -86,25 +87,51 @@ Responsabilidades:
 O cargo de Senior Reviewer não concede automaticamente permissão para integrar
 alterações à `main`.
 
-### 3.4 Maintainer (Mantenedor)
+### 3.4 Junior Maintainer
 
-Mantenedores auxiliam na administração e manutenção do projeto.
+Junior Maintainers participam diretamente do desenvolvimento e da manutenção
+da Hurtip, sob a orientação da liderança e dos Senior Maintainers.
 
 Responsabilidades:
 
-- Coordenar atividades de desenvolvimento.
-- Administrar issues e contribuições.
-- Acompanhar o processo de revisão.
-- Preservar a consistência do projeto.
-- Integrar alterações aprovadas dentro das permissões delegadas.
-- Auxiliar na organização do repositório.
-- Manter os padrões de desenvolvimento e documentação.
-- Acompanhar a integridade e a evolução do projeto.
+- Desenvolver funcionalidades e bibliotecas.
+- Corrigir bugs e aprimorar implementações existentes.
+- Revisar Pull Requests.
+- Desenvolver e manter testes automatizados.
+- Aprimorar a documentação.
+- Identificar e reportar vulnerabilidades.
+- Participar de discussões técnicas.
+- Auxiliar contribuidores e integrantes da comunidade.
 
-Mantenedores podem receber permissões administrativas ou de integração conforme
-a autoridade delegada pelo Founder / Lead Maintainer.
+Junior Maintainers recebem permissão `Write` nos repositórios autorizados,
+por meio da equipe `junior-maintainers`.
 
-### 3.5 Founder / Lead Maintainer (Fundador / Mantenedor Líder)
+Essa função não concede autoridade administrativa ou autorização para
+integrar alterações à branch `main`.
+
+### 3.5 Senior Maintainer
+
+Senior Maintainers possuem responsabilidades ampliadas de manutenção,
+coordenação técnica e acompanhamento da qualidade do projeto.
+
+Além das atribuições dos Junior Maintainers, suas responsabilidades incluem:
+
+- Coordenar atividades de desenvolvimento e manutenção.
+- Realizar revisões técnicas aprofundadas.
+- Avaliar decisões arquiteturais e seus impactos.
+- Orientar Junior Maintainers e outros colaboradores.
+- Acompanhar a estabilidade e a segurança do projeto.
+- Auxiliar no planejamento de funcionalidades e versões.
+- Propor melhorias na infraestrutura de desenvolvimento.
+- Identificar riscos técnicos e possíveis regressões.
+
+Senior Maintainers recebem permissão `Maintain` nos repositórios autorizados,
+por meio da equipe `senior-maintainers`.
+
+Essa função não concede propriedade sobre a organização, acesso
+administrativo irrestrito ou autorização para integrar alterações à `main`.
+
+### 3.6 Founder / Lead Maintainer
 
 O Founder / Lead Maintainer possui a autoridade máxima na governança da Hurtip.
 
@@ -124,17 +151,18 @@ as decisões estratégicas do projeto.
 
 ## 4. Processo de revisão de contribuições
 
-Contribuições relevantes devem ser enviadas por meio de Pull Requests.
+Todas as alterações destinadas à branch `main` devem ser enviadas por meio
+de Pull Requests.
 
 O processo geral funciona da seguinte maneira:
 
-1. Um Contributor abre um Pull Request.
-2. Um Reviewer analisa as alterações propostas.
-3. Um Senior Reviewer pode realizar uma avaliação técnica adicional.
-4. Um Maintainer acompanha o processo de integração, dentro das permissões
-   delegadas.
-5. O Founder / Lead Maintainer toma a decisão final sobre a integração na
-   `main`.
+1. Um colaborador abre um Pull Request.
+2. Um Reviewer ou maintainer analisa as alterações propostas.
+3. Um Senior Reviewer ou Senior Maintainer pode realizar uma avaliação
+   técnica adicional.
+4. Os maintainers acompanham as correções, revisões e verificações necessárias.
+5. O Founder / Lead Maintainer toma a decisão final e realiza a integração
+   na `main`, após o cumprimento das proteções obrigatórias.
 
 O processo pode variar conforme a complexidade, o impacto e o nível de risco da
 contribuição.
@@ -160,15 +188,21 @@ As seguintes regras devem ser aplicadas:
 - As permissões do repositório devem seguir o princípio do menor privilégio
   necessário.
 
-A decisão final sobre a integração na `main` pertence ao Founder / Lead
-Maintainer.
+A decisão final e a autorização para integração na `main` pertencem ao
+Founder / Lead Maintainer.
+
+Junior Maintainers e Senior Maintainers não possuem autorização para
+integrar alterações na branch principal na configuração vigente.
+
+A liderança também deve respeitar os requisitos obrigatórios de revisão,
+aprovação e validação estabelecidos pelas regras de proteção.
 
 Alterações nas políticas de segurança e proteção do repositório devem receber
 avaliação cuidadosa e, quando possível, revisão independente.
 
 ## 6. Segurança e integridade do repositório
 
-Todos os contribuidores e mantenedores devem preservar a integridade do projeto.
+Todos os contribuidores e maintainers devem preservar a integridade do projeto.
 
 As contribuições devem ser avaliadas quanto a:
 
@@ -209,6 +243,10 @@ técnico, a consistência, a confiabilidade e a maturidade do colaborador.
 O Founder / Lead Maintainer possui a autoridade final sobre as promoções e
 mudanças de função.
 
+A liderança poderá designar diretamente colaboradores para funções
+compatíveis com suas capacidades e responsabilidades, mediante avaliação
+técnica e de segurança, conforme definido em `ROLE-PROGRESSION.md`.
+
 A posição de Founder / Lead Maintainer não representa uma promoção convencional
 dentro da hierarquia.
 
@@ -228,6 +266,26 @@ permissões quando necessário.
 
 A concessão de permissões administrativas deve ser limitada aos membros que
 realmente necessitam delas para executar suas funções.
+
+A estrutura de acesso adotada para os maintainers é:
+
+| Função | Equipe no GitHub | Permissão no repositório |
+| --- | --- | --- |
+| Junior Maintainer | `junior-maintainers` | Write |
+| Senior Maintainer | `senior-maintainers` | Maintain |
+
+A liderança mantém a propriedade da organização por meio da função `Owner`.
+
+Os cargos de Reviewer e Senior Reviewer representam responsabilidades
+técnicas e não concedem automaticamente permissões de escrita.
+
+A atribuição de uma função não substitui as regras de proteção do repositório.
+
+A publicação de versões oficiais permanece sob responsabilidade da liderança,
+salvo delegação expressa.
+
+Os maintainers ativos e suas responsabilidades estão registrados em
+[MAINTAINERS.md](MAINTAINERS.md).
 
 ## 9. Inatividade e manutenção das responsabilidades
 

@@ -57,6 +57,25 @@ O Interpreter percorre a AST e executa as instruções reconhecidas pelo Parser.
 
 Sua implementação contempla variáveis, expressões, estruturas de controle, funções, arrays, módulos e chamadas de funções nativas.
 
+### Funções internas
+
+O interpretador oferece as funções internas `view()`, `write()`
+e `read()` para interação com o terminal.
+
+Essas funções não necessitam de importação e compartilham
+a infraestrutura de formatação de valores.
+
+### Resolução de funções
+
+As chamadas não qualificadas priorizam as funções declaradas
+pelo usuário antes das funções internas.
+
+Essa característica permite Function Shadowing, respeitando
+os registros de funções do namespace atual e do ambiente global.
+
+Consulte [Arquitetura](../architecture.md) para conhecer
+a ordem completa de resolução.
+
 ## Arquivos de entrada
 
 Os programas Hurtip utilizam a extensão `.hurtip`.
@@ -74,3 +93,4 @@ view("Hello,", language)
 - [Arquitetura](../architecture.md)
 - [Referência da linguagem](../language-reference.md)
 - [Diagnósticos](../diagnostics.md)
+- [Entrada e saída de dados](console-io.md)

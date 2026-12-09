@@ -1,0 +1,9 @@
+function read(message)
+{
+    return "Module: " + message
+}
+
+function execute()
+{
+    return read("Hurtip")
+}

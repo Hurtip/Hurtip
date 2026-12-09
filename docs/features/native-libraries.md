@@ -144,7 +144,30 @@ underflow podem produzir valores subnormais ou zero.
 NaN e infinito são valores numéricos obtidos durante a execução,
 não palavras reservadas ou literais específicos da linguagem.
 
-A representação textual desses valores pode variar entre plataformas.
+A Hurtip padroniza a representação textual de NaN,
+infinitos e zeros com sinal.
+
+### Estabilidade numérica de logHypot
+
+A função `math.logHypot(a, b)` utiliza uma formulação
+escalonada para calcular o logaritmo natural da hipotenusa.
+
+Essa implementação evita o overflow intermediário da
+hipotenusa e melhora a precisão com valores subnormais.
+
+| Operação | Resultado aproximado |
+|---|---:|
+| `math.logHypot(3, 4)` | 1.6094379124341003 |
+| `math.logHypot(1.7e308, 1.7e308)` | 710.07341048350816 |
+| `math.logHypot(1e-320, 1e-320)` | -736.48066730069399 |
+| `math.logHypot(5e-324, 5e-324)` | -744.09349833110127 |
+| `math.logHypot(1, 1e-10)` | 5e-21 |
+
+Os comportamentos especiais de NaN, infinito e zero
+são preservados.
+
+Possíveis cancelamentos numéricos próximos da hipotenusa
+unitária permanecem como uma limitação de precisão.
 
 ### Casos especiais de propagação
 
@@ -222,14 +245,15 @@ Exemplo de saída:
 
 ```text
 inf
--nan
+nan
 -0
 1
 inf
 -0
 ```
 
-A representação textual de NaN e infinito pode variar entre plataformas.
+A saída utiliza `nan`, `inf`, `-inf`, `0` e `-0`
+para representar os respectivos valores especiais.
 
 ## Biblioteca string
 
@@ -300,7 +324,7 @@ A Hurtip possui um módulo numérico compartilhado responsável pela validação
 Os arquivos que compõem esse módulo são:
 
 - `include/hurtip/numeric.hpp`
-- `src/numeric.cpp`
+- `src/numeric/numeric.cpp`
 
 Esse parser é utilizado tanto pela biblioteca `string` quanto pelo interpretador para converter literais numéricos, evitando a duplicação da lógica de validação e conversão.
 

@@ -542,3 +542,140 @@ cenários de validação.
 
 A validação multiplataforma, a revisão final das alterações
 e a decisão de integração permanecem pendentes.
+
+### 9.12. Estabilidade numérica da função logHypot
+
+Durante a auditoria anterior à integração, foi identificada
+uma limitação na implementação de `math.logHypot()`.
+
+O cálculo original utilizava `std::log(std::hypot(first, second))`,
+podendo produzir overflow intermediário e perda de precisão
+com valores subnormais.
+
+A implementação foi substituída por uma formulação escalonada
+utilizando `std::log` e `std::log1p`.
+
+Os comportamentos especiais de NaN, infinito e zero foram
+preservados, assim como a interface pública da função.
+
+#### Comparação dos resultados
+
+| Argumentos | Antes | Depois |
+|---|---:|---:|
+| `1.7e308, 1.7e308` | inf | 710.07341048350816 |
+| `1e-320, 1e-320` | -736.4807959612649 | -736.48066730069399 |
+| `5e-324, 5e-324` | -744.44007192138122 | -744.09349833110127 |
+
+#### Validação
+
+Foram adicionados 15 casos ao teste existente de `logHypot`,
+ampliando sua cobertura de 14 para 29 operações.
+
+Após uma recompilação limpa no Linux, os 188 testes
+registrados no CTest foram aprovados.
+
+A alteração não introduziu dependências externas nem
+modificou a interface pública da biblioteca matemática.
+
+Possíveis cancelamentos numéricos próximos da hipotenusa
+unitária permanecem como uma limitação de precisão.
+
+A validação multiplataforma permanece pendente.
+
+### 9.13. Padronização da representação numérica
+
+Durante a validação multiplataforma, a execução no Windows
+apresentou 19 testes com falha.
+
+Entre as divergências identificadas estava a representação
+de NaN como `-nan(ind)`, em vez de `nan`.
+
+A representação numérica foi centralizada na função
+`hurtip::formatNumber()`, implementada no componente `numeric`
+e integrada à função `printRuntimeValue()`.
+
+A solução estabelece uma representação textual canônica
+para NaN, infinito e zeros com sinal, preservando a precisão
+dos números finitos.
+
+Não foram modificadas as operações matemáticas nem as
+regras de tolerância do comparador numérico.
+
+#### Cobertura de testes
+
+Foi adicionado o teste `numeric_output_special_values`,
+contendo 18 verificações de representação textual.
+
+A suíte passou de 188 para 189 testes registrados.
+
+#### Resultados da validação
+
+| Ambiente | Aprovados | Falhas |
+|---|---:|---:|
+| Linux Debug | 189 | 0 |
+| Linux Release | 189 | 0 |
+
+A validação da correção no GitHub Actions, incluindo
+Linux e Windows, permanece pendente.
+
+### 9.14. Validação final e integração — 02/12/2026
+
+Após a padronização da representação numérica, as validações
+no GitHub Actions foram aprovadas em Linux e Windows na
+branch `feature/math-integration`.
+
+Para preparar a integração com a branch principal, foi
+criada a branch temporária `integration/math-main`.
+
+Durante o processo, foram identificados dois conflitos,
+restritos aos arquivos `CHANGELOG.md` e `CITATION.cff`.
+
+A resolução preservou:
+
+- O histórico de alterações e as novas correções numéricas.
+- Os metadados oficiais de citação da organização Hurtip.
+- A versão pública `0.1.0-alpha.2`.
+- As contribuições existentes nas duas branches.
+
+Nenhum conflito foi identificado no código-fonte ou na
+infraestrutura de testes.
+
+#### Validação da integração
+
+Foram realizadas compilações limpas em configurações
+Debug e Release, utilizando GCC 14.2.0 e Python 3.13.5.
+
+| Ambiente | Aprovados | Falhas | Tempo |
+|---|---:|---:|---:|
+| Linux Debug | 189 | 0 | 6,96 s |
+| Linux Release | 189 | 0 | 6,82 s |
+
+As duas configurações totalizaram 378 execuções de testes,
+sem falhas.
+
+A configuração Release utilizou as opções `-O3` e
+`-DNDEBUG`.
+
+Também foram verificadas a ausência de conflitos restantes,
+a integridade das alterações preparadas e a ausência de
+alterações não preparadas.
+
+#### Estado consolidado da revisão
+
+- Implementação matemática revisada.
+- Comportamento numérico padronizado.
+- Estabilidade numérica de `math.logHypot()` aprimorada.
+- Representação textual de valores especiais padronizada.
+- Cobertura de testes ampliada.
+- Documentação técnica atualizada.
+- Validação multiplataforma da branch matemática aprovada.
+- Validação local da integração aprovada em Debug e Release.
+
+As referências a validações pendentes nas seções anteriores
+representam o estado histórico de cada etapa da revisão.
+
+A validação multiplataforma da branch de integração e sua
+incorporação definitiva à branch principal permanecem
+pendentes.
+
+A versão `0.1.0-alpha.3` permanece não publicada.

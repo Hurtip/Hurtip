@@ -1,0 +1,60 @@
+name: Notify Hurtip Learning
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "CODE_OF_CONDUCT.md"
+      - "GOVERNANCE.md"
+      - ".github/workflows/notify-learning.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    name: Notify learning platform
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    if: github.ref == 'refs/heads/main'
+    environment: learning-sync
+
+    steps:
+      - name: Dispatch documentation update
+        env:
+          LEARNING_SYNC_TOKEN: ${{ secrets.LEARNING_SYNC_TOKEN }}
+          SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          if [ -z "$LEARNING_SYNC_TOKEN" ]; then
+            echo "::error::LEARNING_SYNC_TOKEN is not configured."
+            exit 1
+          fi
+
+          payload=$(jq -n \
+            --arg revision "$SOURCE_REVISION" \
+            '{
+              event_type: "hurtip-docs-updated",
+              client_payload: {
+                source: "Hurtip/Hurtip",
+                revision: $revision
+              }
+            }')
+
+          curl --fail-with-body \
+            --silent \
+            --show-error \
+            --request POST \
+            --url "https://api.github.com/repos/Hurtip/learning/dispatches" \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $LEARNING_SYNC_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$payload"
+
+          echo "Hurtip Learning notified successfully."

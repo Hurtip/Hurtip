@@ -1,7 +1,9 @@
 #include "hurtip/libraries/math.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -427,7 +429,31 @@ void registerMathLibrary(NativeRegistry& registry)
                           const double second =
                               getNumericArgument(arguments, 1, "logHypot", "numeric arguments");
 
-                          return std::log(std::hypot(first, second));
+                          const double a = std::fabs(first);
+                          const double b = std::fabs(second);
+
+                          if (std::isinf(a) || std::isinf(b))
+                          {
+                              return std::numeric_limits<double>::infinity();
+                          }
+
+                          if (std::isnan(a) || std::isnan(b))
+                          {
+                              return std::numeric_limits<double>::quiet_NaN();
+                          }
+
+                          const double high = std::max(a, b);
+                          const double low = std::min(a, b);
+
+                          if (high == 0.0)
+                          {
+                              return -std::numeric_limits<double>::infinity();
+                          }
+
+                          const double ratio = low / high;
+
+                          return std::log(high) +
+                                 0.5 * std::log1p(ratio * ratio);
                       });
 
     functions.emplace("sign",

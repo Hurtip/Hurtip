@@ -6,41 +6,145 @@ Este projeto segue as convenções do
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e utiliza o
 versionamento semântico.
 
-## [0.1.0-alpha.3] - Não publicado
+## [0.1.0-alpha.3] - 2026-12-06
 
 ### Adicionado
 
+- Função interna `read()` para entrada interativa de dados.
+- Função interna `write()` para saída sem quebra de linha.
+- Suporte a Function Shadowing na resolução de funções.
+- Testes automatizados de entrada e saída de dados.
+- Testes de disponibilidade imediata da saída.
+- Testes específicos de resolução de funções.
 - Ampliação da cobertura de testes da biblioteca matemática.
 - Testes de casos extremos envolvendo NaN, infinito e zeros com sinal.
 - Testes de overflow, underflow e valores subnormais.
 - Testes independentes para operadores nativos.
 - Testes unitários para o comparador numérico.
+- Teste de representação textual de valores numéricos.
 
 ### Alterado
 
-- Padronização do comportamento numérico em plataformas compatíveis
-  com IEEE 754.
-- O operador `/` e as funções `math.div()` e `math.inv()` passaram
-  a permitir resultados NaN e infinito em divisões por zero.
+- Funções personalizadas possuem prioridade sobre funções internas durante
+  chamadas não qualificadas.
+- Compartilhamento da formatação de valores entre as funções internas de entrada
+  e saída.
+- Infraestrutura de testes com suporte a arquivos de entrada, comparação exata
+  da saída e limites de tempo.
+- Padronização do comportamento numérico em plataformas compatíveis com
+  IEEE 754.
+- O operador `/` e as funções `math.div()` e `math.inv()` passaram a permitir
+  resultados NaN e infinito em divisões por zero.
 - A função `math.sign()` passou a preservar NaN e zeros com sinal.
 - Reorganização dos testes matemáticos por categoria.
 - Aprimoramento da infraestrutura de comparação numérica.
 
 ### Corrigido
 
+- Overflow intermediário e perda de precisão com valores subnormais na função
+  `math.logHypot()`.
+- Divergências na representação textual de NaN entre plataformas.
+- Centralização da formatação numérica, preservando a precisão e os zeros com
+  sinal.
 - Inconsistências no tratamento da divisão por zero.
 - Perda de NaN e do sinal do zero na função `math.sign()`.
-- Comparações incorretas de valores muito pequenos na infraestrutura
-  de testes.
+- Comparações incorretas de valores muito pequenos na infraestrutura de testes.
 - Exemplos de incremento com sintaxe pós-fixada não suportada.
+- Inconsistências na validação automatizada de caracteres UTF-8 durante a
+  distribuição para Windows.
+
+### Distribuição
+
+- Introdução da distribuição de interpretadores pré-compilados para Linux e
+  Windows x64.
+- Geração automatizada de pacotes pelo GitHub Actions.
+- Distribuição para Windows no formato `.zip`.
+- Distribuição para Linux no formato `.tar.gz`.
+- Scripts de execução simplificada para ambas as plataformas.
+- Inclusão de um programa inicial interativo nos pacotes.
+- Inclusão de instruções de utilização em português.
+- Inclusão da licença MIT nos pacotes de distribuição.
+- Possibilidade de executar programas sem instalar Git, CMake ou compiladores.
+- Geração de checksums SHA-256 para verificação de integridade.
+- Validação automatizada dos pacotes após a extração.
+- Validação explícita da codificação UTF-8 no Windows.
+- Compilação e testes obrigatórios antes do empacotamento.
+- Publicação manual dos pacotes oficiais.
+
+### Testes e integração contínua
+
+- Ampliação de 82 para 226 testes automatizados.
+- Validação multiplataforma em Linux e Windows.
+- Compilação automatizada em modo Release.
+- Validação do interpretador distribuído nos pacotes.
+- Verificação da integridade dos arquivos gerados.
+- Validação da entrada interativa e da saída de dados.
+- Definição de limites de tempo para execução dos testes de distribuição.
+- Aprimoramento dos diagnósticos de falhas durante a validação dos pacotes.
 
 ### Documentação
 
+- Documentação das funções internas `read()` e `write()`.
+- Exemplos de programas interativos.
+- Documentação das regras de Function Shadowing.
+- Propostas técnicas de Console I/O e resolução de funções.
+- Atualização da documentação da arquitetura e dos testes.
 - Ampliação da referência da biblioteca matemática.
 - Documentação dos valores numéricos especiais e limites de precisão.
 - Atualização da referência da linguagem e dos operadores.
 - Atualização da documentação dos testes.
 - Registro da evolução técnica da revisão do Pull Request #8.
+- Aprimoramento das orientações para novos colaboradores.
+
+### Educação e aprendizado
+
+- Introdução de um guia de programação voltado a pessoas sem experiência prévia.
+- Criação de uma trilha introdutória com oito capítulos.
+- Criação de uma trilha de lógica de programação com dez capítulos.
+- Desenvolvimento de materiais de aprendizado em português.
+- Inclusão de exemplos práticos utilizando a linguagem Hurtip.
+- Inclusão de exercícios e desafios de raciocínio lógico.
+- Orientações sobre investigação e resolução de erros.
+- Orientações sobre criação de programas e bibliotecas.
+- Orientações sobre utilização da inteligência artificial como ferramenta de
+  apoio ao aprendizado.
+- Orientações sobre Git, GitHub e publicação de projetos.
+- Incentivo ao aprendizado experimental, independente e colaborativo.
+- Integração da documentação com a plataforma Hurtip Learning.
+- Sincronização automatizada dos materiais de aprendizado entre os repositórios
+  oficiais.
+
+### Comunidade
+
+- Aprimoramento da recepção de novos participantes.
+- Orientações para contribuições de pessoas com diferentes níveis de
+  experiência.
+- Incentivo à colaboração em código, documentação, testes, educação e outras
+  áreas do projeto.
+- Reconhecimento das contribuições da comunidade.
+- Inclusão de suporte ao projeto através do GitHub Sponsors.
+- Fortalecimento da proposta de conhecimento livre e aprendizado acessível.
+
+### Segurança
+
+- Configuração de responsáveis pelo código através do `CODEOWNERS`.
+- Integração de análise automatizada de segurança com CodeQL.
+- Ampliação da análise de segurança para C++, Python e GitHub Actions.
+- Fixação das GitHub Actions por SHA completo.
+- Aprimoramento das permissões dos workflows.
+- Utilização de permissões mínimas necessárias para automações.
+- Desativação da persistência de credenciais do checkout.
+- Isolamento das credenciais utilizadas na sincronização da documentação.
+- Restrição das Actions autorizadas na infraestrutura do projeto.
+
+### Governança
+
+- Definição dos papéis de mantenedores juniores e seniores.
+- Registro do primeiro mantenedor júnior.
+- Padronização da terminologia utilizada na documentação de governança.
+- Aprimoramento dos procedimentos de revisão de código.
+- Definição de responsabilidades dos mantenedores.
+- Aprimoramento das orientações de colaboração e manutenção do projeto.
 
 ## [0.1.0-alpha.2] - Segundo lançamento público
 
@@ -61,8 +165,8 @@ versionamento semântico.
 - Melhorias no gerenciamento dos ambientes dos módulos.
 - Melhorias na organização e manutenção do código-fonte.
 - Ampliação da cobertura de testes automatizados.
-- Testes de dependências circulares, isolamento, persistência de
-  estado e recuperação após falhas nos módulos.
+- Testes de dependências circulares, isolamento, persistência de estado e
+  recuperação após falhas nos módulos.
 
 ### Visual Studio Code
 
@@ -79,16 +183,15 @@ versionamento semântico.
 - Nova identidade visual oficial da Hurtip.
 - Ícones personalizados para arquivos `.hurtip`, extensão e Marketplace.
 - Suporte a temas claros e escuros.
-- Ícones com fundo transparente nas resoluções de 16, 32, 48,
-  64, 128 e 256 pixels.
+- Ícones com fundo transparente nas resoluções de 16, 32, 48, 64, 128 e 256
+  pixels.
 
 ### Documentação e governança
 
 - Documentação sobre arrays e módulos.
 - Atualização da referência da linguagem.
 - Organização da documentação técnica.
-- Estruturação dos procedimentos de governança, colaboração
-  e revisão de código.
+- Estruturação dos procedimentos de governança, colaboração e revisão de código.
 
 ## [0.1.0-alpha.1] - Primeiro lançamento público
 

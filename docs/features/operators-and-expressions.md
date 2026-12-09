@@ -37,10 +37,11 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 ```
 
-A representação textual de NaN e infinito pode variar entre plataformas.
+A Hurtip utiliza `nan`, `inf` e `-inf` como
+representações textuais padronizadas.
 
 ### Operações com valores numéricos especiais
 
@@ -156,13 +157,14 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 nan
 -0
 0
 ```
 
-O sinal textual de NaN pode variar entre plataformas.
+NaN é exibido como `nan`, independentemente do seu
+sinal interno.
 
 ## Operador de incremento
 
@@ -218,7 +220,7 @@ Exemplo de saída:
 ```text
 inf
 -inf
--nan
+nan
 1
 ```
 

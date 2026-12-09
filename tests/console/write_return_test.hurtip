@@ -1,0 +1,2 @@
+create result = write("Test")
+write("[", result, "]")

@@ -82,6 +82,27 @@ diretamente com as funções globais.
 O interpretador também controla conflitos entre aliases de módulos e bibliotecas
 nativas.
 
+### Prioridade na resolução de funções
+
+Dentro de um módulo, chamadas não qualificadas procuram primeiro
+uma função no namespace atual.
+
+Caso nenhuma função correspondente seja encontrada, a resolução
+continua no registro global e, posteriormente, nas funções internas
+da linguagem.
+
+Isso permite que módulos possuam funções com nomes coincidentes
+com funções globais ou internas.
+
+Uma função global também pode ocultar uma função interna utilizada
+por um módulo que não possua uma função local de mesmo nome.
+
+Chamadas qualificadas, como `math.sum()`, continuam selecionando
+a função do namespace explicitamente indicado.
+
+O shadowing não altera o isolamento dos ambientes de variáveis
+dos módulos.
+
 ## Resolução de caminhos
 
 Os caminhos informados em `load` podem ser relativos ao arquivo que contém a
@@ -242,7 +263,7 @@ centralizando a lógica de reconhecimento e conversão de números.
 Arquivos envolvidos:
 
 - `include/hurtip/numeric.hpp`
-- `src/numeric.cpp`
+- `src/numeric/numeric.cpp`
 
 A implementação disponibiliza:
 
