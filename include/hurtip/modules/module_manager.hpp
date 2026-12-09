@@ -63,6 +63,13 @@ public:
     std::shared_ptr<Environment> findModuleEnvironment(
         const std::string& moduleKey) const;
 
+    bool setModuleStatements(
+        const std::string& moduleKey,
+        std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>> statements);
+
+    const std::vector<std::unique_ptr<ASTNode>>* findModuleStatements(
+        const std::string& moduleKey) const;
+
     bool removeModuleNamespace(
         const std::string& alias);
 

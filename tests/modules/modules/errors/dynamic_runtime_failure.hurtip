@@ -1,0 +1,13 @@
+function initialize()
+{
+    function temporaryDynamic()
+    {
+        return 42
+    }
+}
+
+initialize()
+
+create result = temporaryDynamic()
+
+view(undefined_dynamic_variable)

@@ -1260,6 +1260,393 @@ namespace
             "Recreated module retained an old environment");
     }
 
+
+    struct TrackedASTNode : ASTNode
+    {
+        explicit TrackedASTNode(int& counter)
+            : destructionCount(counter)
+        {
+        }
+
+        ~TrackedASTNode() override
+        {
+            ++destructionCount;
+        }
+
+        int& destructionCount;
+    };
+
+    void testModuleStatementsRegistration()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.findModuleStatements(key) == nullptr,
+            "New module should not have an AST");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(std::make_unique<ASTNode>());
+
+        const auto* original = statements.get();
+        const auto* node = statements->front().get();
+
+        require(
+            manager.setModuleStatements(key, std::move(statements)),
+            "Module AST registration failed");
+
+        require(
+            statements == nullptr,
+            "AST ownership was not transferred");
+
+        const ModuleManager& constantManager = manager;
+        const auto* stored = constantManager.findModuleStatements(key);
+
+        require(
+            stored != nullptr && stored == original,
+            "Module AST identity was not preserved");
+
+        require(
+            stored->size() == 1 && stored->front().get() == node,
+            "AST node identity was not preserved");
+    }
+
+    void testUnknownModuleStatements()
+    {
+        int destructionCount = 0;
+        ModuleManager manager;
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(
+            std::make_unique<TrackedASTNode>(destructionCount));
+
+        require(
+            !manager.setModuleStatements(
+                "/modules/unknown.hurtip", std::move(statements)),
+            "Unknown module accepted an AST");
+
+        require(
+            destructionCount == 1,
+            "Rejected AST was not destroyed");
+
+        require(
+            manager.findModuleStatements(
+                "/modules/unknown.hurtip") == nullptr,
+            "Unknown module returned an AST");
+    }
+
+    void testNullModuleStatements()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            !manager.setModuleStatements(key, nullptr),
+            "Module accepted a null AST");
+
+        require(
+            manager.findModuleStatements(key) == nullptr,
+            "Null AST changed module state");
+    }
+
+    void testEmptyModuleStatements()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/empty.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "Empty AST was rejected");
+
+        const auto* statements = manager.findModuleStatements(key);
+
+        require(
+            statements != nullptr && statements->empty(),
+            "Empty AST was not preserved");
+    }
+
+    void testModuleStatementsPreservation()
+    {
+        int originalDestroyed = 0;
+        int replacementDestroyed = 0;
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        auto original =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        original->push_back(
+            std::make_unique<TrackedASTNode>(originalDestroyed));
+
+        const auto* identity = original.get();
+
+        require(
+            manager.setModuleStatements(key, std::move(original)),
+            "Initial AST registration failed");
+
+        auto replacement =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        replacement->push_back(
+            std::make_unique<TrackedASTNode>(replacementDestroyed));
+
+        require(
+            !manager.setModuleStatements(key, std::move(replacement)),
+            "Existing AST was replaced");
+
+        require(
+            replacementDestroyed == 1,
+            "Rejected replacement was not destroyed");
+
+        require(
+            !manager.setModuleStatements(key, nullptr),
+            "Existing module accepted a null AST");
+
+        require(
+            manager.findModuleStatements(key) == identity &&
+            originalDestroyed == 0,
+            "Original AST was not preserved");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Module removal failed");
+
+        require(
+            originalDestroyed == 1,
+            "Original AST was not destroyed");
+    }
+
+
+    void testSharedModuleStatements()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(std::make_unique<ASTNode>());
+
+        const auto* identity = statements.get();
+
+        require(
+            manager.setModuleStatements(key, std::move(statements)),
+            "AST registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        const auto* firstKey = manager.findModuleKey("first");
+        const auto* secondKey = manager.findModuleKey("second");
+
+        require(
+            firstKey != nullptr && secondKey != nullptr,
+            "Module keys were not found");
+
+        require(
+            manager.findModuleStatements(*firstKey) == identity &&
+            manager.findModuleStatements(*secondKey) == identity,
+            "Aliases do not share the same AST");
+    }
+
+    void testModuleStatementsIsolation()
+    {
+        ModuleManager manager;
+
+        const std::string firstKey = "/modules/first.hurtip";
+        const std::string secondKey = "/modules/second.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", firstKey),
+            "First module registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", secondKey),
+            "Second module registration failed");
+
+        auto first =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        auto second =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        first->push_back(std::make_unique<ASTNode>());
+        second->push_back(std::make_unique<ASTNode>());
+
+        first->front()->line = 10;
+        second->front()->line = 20;
+
+        require(
+            manager.setModuleStatements(firstKey, std::move(first)),
+            "First AST registration failed");
+
+        require(
+            manager.setModuleStatements(secondKey, std::move(second)),
+            "Second AST registration failed");
+
+        const auto* firstAST = manager.findModuleStatements(firstKey);
+        const auto* secondAST = manager.findModuleStatements(secondKey);
+
+        require(
+            firstAST != nullptr && secondAST != nullptr,
+            "Module AST was not found");
+
+        require(
+            firstAST != secondAST &&
+            firstAST->front().get() != secondAST->front().get(),
+            "Distinct modules share AST ownership");
+
+        require(
+            firstAST->front()->line == 10 &&
+            secondAST->front()->line == 20,
+            "Module AST contents were not isolated");
+    }
+
+    void testSharedStatementsAliasRemoval()
+    {
+        int destructionCount = 0;
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(
+            std::make_unique<TrackedASTNode>(destructionCount));
+
+        const auto* identity = statements.get();
+
+        require(
+            manager.setModuleStatements(key, std::move(statements)),
+            "AST registration failed");
+
+        require(
+            manager.removeModuleNamespace("first"),
+            "First alias removal failed");
+
+        require(
+            destructionCount == 0,
+            "AST was destroyed while another alias exists");
+
+        const auto* remainingKey = manager.findModuleKey("second");
+
+        require(
+            remainingKey != nullptr &&
+            manager.findModuleStatements(*remainingKey) == identity,
+            "Remaining alias lost its AST");
+
+        require(
+            manager.removeModuleNamespace("second"),
+            "Last alias removal failed");
+
+        require(
+            destructionCount == 1,
+            "AST was not destroyed after last alias removal");
+
+        require(
+            manager.findModuleStatements(key) == nullptr,
+            "Removed module retained its AST");
+    }
+
+    void testLastAliasStatementsCleanup()
+    {
+        int destructionCount = 0;
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(
+            std::make_unique<TrackedASTNode>(destructionCount));
+
+        require(
+            manager.setModuleStatements(key, std::move(statements)),
+            "AST registration failed");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Module removal failed");
+
+        require(
+            destructionCount == 1 &&
+            manager.findModuleStatements(key) == nullptr,
+            "Module AST cleanup failed");
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration after cleanup failed");
+
+        require(
+            manager.findModuleStatements(key) == nullptr,
+            "Recreated module retained an old AST");
+
+        auto replacement =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        replacement->push_back(
+            std::make_unique<TrackedASTNode>(destructionCount));
+
+        require(
+            manager.setModuleStatements(key, std::move(replacement)),
+            "New AST registration failed");
+
+        require(
+            destructionCount == 1,
+            "New AST was destroyed prematurely");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Recreated module removal failed");
+
+        require(
+            destructionCount == 2,
+            "New AST cleanup failed");
+    }
+
 } // namespace
 
 int main()
@@ -1315,6 +1702,15 @@ int main()
         testModuleEnvironmentIsolation();
         testSharedEnvironmentAliasRemoval();
         testLastAliasEnvironmentCleanup();
+        testModuleStatementsRegistration();
+        testUnknownModuleStatements();
+        testNullModuleStatements();
+        testEmptyModuleStatements();
+        testModuleStatementsPreservation();
+        testSharedModuleStatements();
+        testModuleStatementsIsolation();
+        testSharedStatementsAliasRemoval();
+        testLastAliasStatementsCleanup();
 
         std::cout << "All module manager tests passed.\n";
 

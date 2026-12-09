@@ -47,9 +47,6 @@ private:
     // Module manager
     ModuleManager moduleManager;
 
-    // Keeps module ASTs alive at stable addresses.
-    std::vector<std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>>> moduleStatements;
-
     // Module execution context
     std::filesystem::path currentFilePath;
     std::string currentNamespace;

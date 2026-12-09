@@ -3,7 +3,10 @@
 #include "hurtip/lexer/lexer.hpp"
 #include "hurtip/parser/parser.hpp"
 
+#include <chrono>
 #include <filesystem>
+#include <fstream>
+#include <system_error>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -11,6 +14,80 @@
 
 namespace
 {
+
+    class TemporaryDirectory
+    {
+    public:
+        TemporaryDirectory()
+        {
+            const auto base =
+                std::filesystem::temp_directory_path();
+
+            const auto timestamp =
+                std::chrono::steady_clock::now()
+                    .time_since_epoch().count();
+
+            for (int attempt = 0; attempt < 100; ++attempt)
+            {
+                const auto candidate =
+                    base / (
+                        "hurtip-recovery-" +
+                        std::to_string(timestamp) + "-" +
+                        std::to_string(attempt));
+
+                if (std::filesystem::create_directory(candidate))
+                {
+                    directory = candidate;
+                    return;
+                }
+            }
+
+            throw std::runtime_error(
+                "Could not create temporary test directory");
+        }
+
+        ~TemporaryDirectory()
+        {
+            std::error_code error;
+            std::filesystem::remove_all(directory, error);
+        }
+
+        TemporaryDirectory(const TemporaryDirectory&) = delete;
+
+        TemporaryDirectory& operator=(
+            const TemporaryDirectory&) = delete;
+
+        const std::filesystem::path& path() const
+        {
+            return directory;
+        }
+
+    private:
+        std::filesystem::path directory;
+    };
+
+    void writeModule(
+        const std::filesystem::path& path,
+        const std::string& source)
+    {
+        std::ofstream file(path, std::ios::trunc);
+
+        if (!file)
+        {
+            throw std::runtime_error(
+                "Could not open temporary module");
+        }
+
+        file << source;
+        file.close();
+
+        if (!file)
+        {
+            throw std::runtime_error(
+                "Could not write temporary module");
+        }
+    }
+
     void runProgram(
         hurtip::Interpreter &interpreter,
         const std::string &source,
@@ -264,6 +341,170 @@ int main()
             "50\n");
 
         std::cout << "[PASS] Successful dependency preservation\n";
+
+
+        // Scenario 6: recover after dynamic function registration.
+        const std::string dynamicSource =
+            "load \"dynamic_runtime_failure.hurtip\" as dynamic_failed\n";
+
+        for (int attempt = 0; attempt < 2; ++attempt)
+        {
+            const std::string error = expectFailure(
+                recoveryInterpreter,
+                dynamicSource,
+                sourcePath);
+
+            if (error.find(
+                    "Undefined variable: undefined_dynamic_variable") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Unexpected dynamic module failure: " + error);
+            }
+
+            const std::string namespaceError = expectFailure(
+                recoveryInterpreter,
+                "dynamic_failed.temporaryDynamic()\n",
+                sourcePath);
+
+            if (namespaceError.find(
+                    "Unknown namespace: dynamic_failed") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Dynamic namespace cleanup failed: " + namespaceError);
+            }
+
+            const std::string globalError = expectFailure(
+                recoveryInterpreter,
+                "temporaryDynamic()\n",
+                sourcePath);
+
+            if (globalError.find(
+                    "Unknown function: temporaryDynamic") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Dynamic function leaked globally: " + globalError);
+            }
+        }
+
+        // Reuse the failed alias with a valid dynamic module.
+        expectOutput(
+            recoveryInterpreter,
+            "load \"../dynamic_functions/dynamic.hurtip\" as dynamic_failed\n"
+            "dynamic_failed.initialize()\n"
+            "view(dynamic_failed.answer())\n",
+            sourcePath,
+            "42\n");
+
+        const std::string staleFunctionError = expectFailure(
+            recoveryInterpreter,
+            "dynamic_failed.temporaryDynamic()\n",
+            sourcePath);
+
+        if (staleFunctionError.find(
+                "Unknown function 'temporaryDynamic'") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Stale dynamic function survived: " + staleFunctionError);
+        }
+
+        // Previously loaded modules must remain callable.
+        expectOutput(
+            recoveryInterpreter,
+            "view(stable.increment())\n"
+            "view(dependency.add(10, 20))\n",
+            sourcePath,
+            "5\n30\n");
+
+        std::cout << "[PASS] Dynamic function failure recovery\n";
+
+
+        // Scenario 7: reload the same module after correcting its source.
+        TemporaryDirectory temporaryDirectory;
+
+        const auto retryModulePath =
+            temporaryDirectory.path() / "retry.hurtip";
+
+        const auto retrySourcePath =
+            temporaryDirectory.path() / "main.hurtip";
+
+        hurtip::Interpreter retryInterpreter;
+
+        writeModule(
+            retryModulePath,
+            "create value = 100\n"
+            "function obsolete()\n"
+            "{\n"
+            "    return value\n"
+            "}\n"
+            "view(undefined_retry_variable)\n");
+
+        const std::string retrySource =
+            "load \"retry.hurtip\" as retry\n";
+
+        const std::string retryError = expectFailure(
+            retryInterpreter,
+            retrySource,
+            retrySourcePath);
+
+        if (retryError.find(
+                "Undefined variable: undefined_retry_variable") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Unexpected retry failure: " + retryError);
+        }
+
+        // Correct the same file without changing its path or alias.
+        writeModule(
+            retryModulePath,
+            "create value = 42\n"
+            "function answer()\n"
+            "{\n"
+            "    return value\n"
+            "}\n"
+            "function increment()\n"
+            "{\n"
+            "    value = value + 1\n"
+            "    return value\n"
+            "}\n");
+
+        expectOutput(
+            retryInterpreter,
+            retrySource +
+            "view(retry.answer())\n"
+            "view(retry.increment())\n",
+            retrySourcePath,
+            "42\n43\n");
+
+        // Functions from the destroyed AST must not survive.
+        const std::string obsoleteError = expectFailure(
+            retryInterpreter,
+            "retry.obsolete()\n",
+            retrySourcePath);
+
+        if (obsoleteError.find(
+                "Unknown function 'obsolete' in namespace 'retry'") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Obsolete function survived reload: " + obsoleteError);
+        }
+
+        // A new alias must share the successfully recovered module.
+        expectOutput(
+            retryInterpreter,
+            "load \"retry.hurtip\" as recovered\n"
+            "view(recovered.answer())\n"
+            "view(recovered.increment())\n"
+            "view(retry.answer())\n",
+            retrySourcePath,
+            "43\n44\n44\n");
+
+        std::cout << "[PASS] Same module reload after failure\n";
 
         std::cout << "Module recovery test passed.\n";
         return 0;

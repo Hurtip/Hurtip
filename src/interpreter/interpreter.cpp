@@ -594,10 +594,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
         contextRestored = true;
     };
 
-    // Keep the module AST alive during failure recovery.
-
-    std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>> module;
-
     try
     {
         loadingModules.insert(moduleKey);
@@ -629,12 +625,29 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         auto statements = parser.parse();
 
-        // Keep the module AST locally until execution succeeds.
+        // Transfer AST ownership before executing the module.
 
-        module =
-            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>(std::move(statements));
+        auto module =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>(
+                std::move(statements));
 
-        const auto* modulePointer = module.get();
+        if (!moduleManager.setModuleStatements(
+                moduleKey, std::move(module)))
+        {
+            throw std::runtime_error(
+                "Line " + std::to_string(statement.line) +
+                ": Could not initialize module AST: " + alias);
+        }
+
+        const auto* modulePointer =
+            moduleManager.findModuleStatements(moduleKey);
+
+        if (modulePointer == nullptr)
+        {
+            throw std::runtime_error(
+                "Line " + std::to_string(statement.line) +
+                ": Module AST not initialized: " + alias);
+        }
 
         // Execute the module in its own context.
 
@@ -661,10 +674,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         loadedModules.insert(moduleKey);
         loadingModules.erase(moduleKey);
-
-        // Keep the successfully executed module AST alive.
-
-        moduleStatements.push_back(std::move(module));
     }
     catch (...)
     {
