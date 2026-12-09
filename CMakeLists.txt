@@ -26,6 +26,7 @@ add_executable(hurtip
     src/environment/environment.cpp
     src/libraries/math.cpp
     src/libraries/string.cpp
+    src/libraries/array.cpp
     src/libraries/standard_library.cpp
 )
 

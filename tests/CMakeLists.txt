@@ -1274,6 +1274,7 @@ add_executable(interpreter_module_recovery_tests
     ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/array.cpp
     ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
 )
 
