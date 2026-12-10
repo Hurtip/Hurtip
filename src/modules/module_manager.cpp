@@ -6,49 +6,34 @@
 namespace hurtip
 {
 
-ModuleManager::ModuleManager(NativeRegistry registry)
-    : nativeRegistry(std::move(registry))
+ModuleManager::ModuleManager(NativeRegistry registry) : nativeRegistry(std::move(registry)) {}
+
+void ModuleManager::registerNativeLibrary(const std::string& name, NativeFunctionRegistry functions)
 {
+    nativeRegistry.registerLibrary(name, std::move(functions));
 }
 
-void ModuleManager::registerNativeLibrary(
-    const std::string& name,
-    NativeFunctionRegistry functions)
-{
-    nativeRegistry.registerLibrary(
-        name,
-        std::move(functions));
-}
-
-bool ModuleManager::hasNativeLibrary(
-    const std::string& name) const
+bool ModuleManager::hasNativeLibrary(const std::string& name) const
 {
     return nativeRegistry.hasLibrary(name);
 }
 
-const NativeFunction* ModuleManager::findNativeFunction(
-    const std::string& libraryName,
-    const std::string& functionName) const
+const NativeFunction* ModuleManager::findNativeFunction(const std::string& libraryName,
+                                                        const std::string& functionName) const
 {
-    return nativeRegistry.findFunction(
-        libraryName,
-        functionName);
+    return nativeRegistry.findFunction(libraryName, functionName);
 }
 
-bool ModuleManager::registerNativeAlias(
-    const std::string& alias,
-    const std::string& libraryName)
+bool ModuleManager::registerNativeAlias(const std::string& alias, const std::string& libraryName)
 {
     if (alias.empty())
     {
-        throw std::runtime_error(
-            "Native library alias cannot be empty");
+        throw std::runtime_error("Native library alias cannot be empty");
     }
 
     if (!hasNativeLibrary(libraryName))
     {
-        throw std::runtime_error(
-            "Unknown native library: " + libraryName);
+        throw std::runtime_error("Unknown native library: " + libraryName);
     }
 
     if (hasModuleNamespace(alias))
@@ -68,8 +53,7 @@ bool ModuleManager::registerNativeAlias(
     return true;
 }
 
-const std::string* ModuleManager::findNativeAlias(
-    const std::string& alias) const
+const std::string* ModuleManager::findNativeAlias(const std::string& alias) const
 {
     const auto existing = nativeAliases.find(alias);
 
@@ -81,27 +65,22 @@ const std::string* ModuleManager::findNativeAlias(
     return &existing->second;
 }
 
-bool ModuleManager::hasNativeAlias(
-    const std::string& alias) const
+bool ModuleManager::hasNativeAlias(const std::string& alias) const
 {
     return findNativeAlias(alias) != nullptr;
 }
 
-bool ModuleManager::registerModuleNamespace(
-    const std::string& alias,
-    const std::string& moduleKey,
-    FunctionRegistry functions)
+bool ModuleManager::registerModuleNamespace(const std::string& alias, const std::string& moduleKey,
+                                            FunctionRegistry functions)
 {
     if (alias.empty())
     {
-        throw std::runtime_error(
-            "Module namespace alias cannot be empty");
+        throw std::runtime_error("Module namespace alias cannot be empty");
     }
 
     if (moduleKey.empty())
     {
-        throw std::runtime_error(
-            "Module key cannot be empty");
+        throw std::runtime_error("Module key cannot be empty");
     }
 
     if (hasNativeAlias(alias))
@@ -117,15 +96,11 @@ bool ModuleManager::registerModuleNamespace(
     }
 
     const auto [registry, inserted] =
-        modules.try_emplace(
-            moduleKey,
-            ModuleRecord{nullptr, nullptr, std::move(functions)});
+        modules.try_emplace(moduleKey, ModuleRecord{nullptr, nullptr, std::move(functions)});
 
     try
     {
-        moduleNamespaces.emplace(
-            alias,
-            ModuleNamespace{moduleKey});
+        moduleNamespaces.emplace(alias, ModuleNamespace{moduleKey});
     }
     catch (...)
     {
@@ -140,14 +115,12 @@ bool ModuleManager::registerModuleNamespace(
     return true;
 }
 
-bool ModuleManager::hasModuleNamespace(
-    const std::string& alias) const
+bool ModuleManager::hasModuleNamespace(const std::string& alias) const
 {
     return moduleNamespaces.find(alias) != moduleNamespaces.end();
 }
 
-FunctionRegistry* ModuleManager::findModuleNamespace(
-    const std::string& alias)
+FunctionRegistry* ModuleManager::findModuleNamespace(const std::string& alias)
 {
     const auto existing = moduleNamespaces.find(alias);
 
@@ -156,8 +129,7 @@ FunctionRegistry* ModuleManager::findModuleNamespace(
         return nullptr;
     }
 
-    const auto registry =
-        modules.find(existing->second.moduleKey);
+    const auto registry = modules.find(existing->second.moduleKey);
 
     if (registry == modules.end())
     {
@@ -167,8 +139,7 @@ FunctionRegistry* ModuleManager::findModuleNamespace(
     return &registry->second.functions;
 }
 
-const FunctionRegistry* ModuleManager::findModuleNamespace(
-    const std::string& alias) const
+const FunctionRegistry* ModuleManager::findModuleNamespace(const std::string& alias) const
 {
     const auto existing = moduleNamespaces.find(alias);
 
@@ -177,8 +148,7 @@ const FunctionRegistry* ModuleManager::findModuleNamespace(
         return nullptr;
     }
 
-    const auto registry =
-        modules.find(existing->second.moduleKey);
+    const auto registry = modules.find(existing->second.moduleKey);
 
     if (registry == modules.end())
     {
@@ -188,8 +158,7 @@ const FunctionRegistry* ModuleManager::findModuleNamespace(
     return &registry->second.functions;
 }
 
-const std::string* ModuleManager::findModuleKey(
-    const std::string& alias) const
+const std::string* ModuleManager::findModuleKey(const std::string& alias) const
 {
     const auto existing = moduleNamespaces.find(alias);
 
@@ -201,9 +170,8 @@ const std::string* ModuleManager::findModuleKey(
     return &existing->second.moduleKey;
 }
 
-bool ModuleManager::setModuleEnvironment(
-    const std::string& moduleKey,
-    std::shared_ptr<Environment> environment)
+bool ModuleManager::setModuleEnvironment(const std::string& moduleKey,
+                                         std::shared_ptr<Environment> environment)
 {
     auto module = modules.find(moduleKey);
 
@@ -222,8 +190,8 @@ bool ModuleManager::setModuleEnvironment(
     return true;
 }
 
-std::shared_ptr<Environment> ModuleManager::findModuleEnvironment(
-    const std::string& moduleKey) const
+std::shared_ptr<Environment>
+ModuleManager::findModuleEnvironment(const std::string& moduleKey) const
 {
     const auto module = modules.find(moduleKey);
 
@@ -236,8 +204,7 @@ std::shared_ptr<Environment> ModuleManager::findModuleEnvironment(
 }
 
 bool ModuleManager::setModuleStatements(
-    const std::string& moduleKey,
-    std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>> statements)
+    const std::string& moduleKey, std::unique_ptr<std::vector<std::unique_ptr<ASTNode>>> statements)
 {
     auto module = modules.find(moduleKey);
 
@@ -257,8 +224,7 @@ bool ModuleManager::setModuleStatements(
 }
 
 const std::vector<std::unique_ptr<ASTNode>>*
-ModuleManager::findModuleStatements(
-    const std::string& moduleKey) const
+ModuleManager::findModuleStatements(const std::string& moduleKey) const
 {
     const auto module = modules.find(moduleKey);
 
@@ -270,8 +236,40 @@ ModuleManager::findModuleStatements(
     return module->second.statements.get();
 }
 
-bool ModuleManager::removeModuleNamespace(
-    const std::string& alias)
+std::optional<ModuleState> ModuleManager::findModuleState(const std::string& moduleKey) const
+{
+    const auto module = modules.find(moduleKey);
+
+    if (module == modules.end())
+    {
+        return std::nullopt;
+    }
+
+    return module->second.state;
+}
+
+bool ModuleManager::markModuleLoaded(const std::string& moduleKey)
+{
+    auto module = modules.find(moduleKey);
+
+    if (module == modules.end())
+    {
+        return false;
+    }
+
+    auto& record = module->second;
+
+    if (record.state != ModuleState::Loading || !record.environment || !record.statements)
+    {
+        return false;
+    }
+
+    record.state = ModuleState::Loaded;
+
+    return true;
+}
+
+bool ModuleManager::removeModuleNamespace(const std::string& alias)
 {
     const auto existing = moduleNamespaces.find(alias);
 
@@ -280,13 +278,11 @@ bool ModuleManager::removeModuleNamespace(
         return false;
     }
 
-    const auto registry =
-        modules.find(existing->second.moduleKey);
+    const auto registry = modules.find(existing->second.moduleKey);
 
     for (const auto& entry : moduleNamespaces)
     {
-        if (entry.first != alias &&
-            entry.second.moduleKey == existing->second.moduleKey)
+        if (entry.first != alias && entry.second.moduleKey == existing->second.moduleKey)
         {
             moduleNamespaces.erase(existing);
             return true;

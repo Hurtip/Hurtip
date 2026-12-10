@@ -515,6 +515,9 @@ void Interpreter::executeLoad(const LoadStatement& statement)
                                  ": Namespace already imported: " + alias);
     }
 
+    const auto moduleState =
+        moduleManager.findModuleState(moduleKey);
+
     // A namespace cannot be reused for a different module.
 
     const auto* existingModuleKey = moduleManager.findModuleKey(alias);
@@ -522,7 +525,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
     if (existingModuleKey != nullptr)
     {
         if (*existingModuleKey != moduleKey ||
-            loadedModules.find(moduleKey) == loadedModules.end())
+            moduleState != ModuleState::Loaded)
         {
             throw std::runtime_error("Line " + std::to_string(statement.line) +
                                      ": Namespace already declared: " + alias);
@@ -531,7 +534,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     // Reuse an already loaded module.
 
-    if (loadedModules.find(moduleKey) != loadedModules.end())
+    if (moduleState == ModuleState::Loaded)
     {
         if (!moduleManager.registerModuleNamespace(
                 alias, moduleKey))
@@ -545,7 +548,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     // Detect circular dependencies.
 
-    if (loadingModules.find(moduleKey) != loadingModules.end())
+    if (moduleState == ModuleState::Loading)
     {
         throw std::runtime_error("Line " + std::to_string(statement.line) +
                                  ": Circular module dependency: " + moduleKey);
@@ -596,8 +599,6 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
     try
     {
-        loadingModules.insert(moduleKey);
-
         // Create the namespace and persistent environment.
 
         if (!moduleManager.registerModuleNamespace(alias, moduleKey))
@@ -672,17 +673,18 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         restoreContext();
 
-        loadedModules.insert(moduleKey);
-        loadingModules.erase(moduleKey);
+        if (!moduleManager.markModuleLoaded(moduleKey))
+        {
+            throw std::runtime_error(
+                "Line " + std::to_string(statement.line) +
+                ": Could not finalize module loading: " + alias);
+        }
     }
     catch (...)
     {
         // Restore the previous execution context.
 
         restoreContext();
-
-        loadingModules.erase(moduleKey);
-        loadedModules.erase(moduleKey);
 
         moduleManager.removeModuleNamespace(alias);
 

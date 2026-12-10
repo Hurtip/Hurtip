@@ -1647,6 +1647,424 @@ namespace
             "New AST cleanup failed");
     }
 
+
+    void testUnknownModuleState()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/unknown.hurtip";
+
+        require(
+            !manager.findModuleState(key).has_value(),
+            "Unknown module returned a state");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Unknown module was marked as loaded");
+
+        require(
+            !manager.findModuleState(key).has_value(),
+            "Failed transition created a module record");
+    }
+
+    void testInitialModuleState()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        const ModuleManager& constantManager = manager;
+
+        require(
+            constantManager.findModuleState(key) ==
+                ModuleState::Loading,
+            "New module should be in Loading state");
+    }
+
+    void testModuleStateWithoutResources()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Module without resources was marked as loaded");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Rejected transition changed module state");
+    }
+
+    void testModuleStateWithoutEnvironment()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "AST registration failed");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Module without environment was marked as loaded");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Rejected transition changed module state");
+    }
+
+    void testModuleStateWithoutStatements()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Environment registration failed");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Module without AST was marked as loaded");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Rejected transition changed module state");
+    }
+
+    void testModuleStateTransition()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "AST registration failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Module state changed before loading completed");
+
+        require(
+            manager.markModuleLoaded(key),
+            "Valid module state transition failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loaded,
+            "Module did not transition to Loaded");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Repeated state transition was accepted");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loaded,
+            "Repeated transition changed module state");
+    }
+
+
+    void testSharedModuleState()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        const auto* firstKey = manager.findModuleKey("first");
+        const auto* secondKey = manager.findModuleKey("second");
+
+        require(
+            firstKey != nullptr && secondKey != nullptr,
+            "Module keys were not found");
+
+        require(
+            manager.findModuleState(*firstKey) ==
+                ModuleState::Loading &&
+            manager.findModuleState(*secondKey) ==
+                ModuleState::Loading,
+            "Aliases do not share the Loading state");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "AST registration failed");
+
+        require(
+            manager.markModuleLoaded(*firstKey),
+            "Module state transition failed");
+
+        require(
+            manager.findModuleState(*secondKey) ==
+                ModuleState::Loaded,
+            "Second alias did not observe the Loaded state");
+
+        require(
+            manager.registerModuleNamespace("third", key),
+            "Late alias registration failed");
+
+        const auto* thirdKey = manager.findModuleKey("third");
+
+        require(
+            thirdKey != nullptr &&
+            manager.findModuleState(*thirdKey) ==
+                ModuleState::Loaded,
+            "Late alias did not preserve the Loaded state");
+    }
+
+    void testModuleStateIsolation()
+    {
+        ModuleManager manager;
+
+        const std::string firstKey = "/modules/first.hurtip";
+        const std::string secondKey = "/modules/second.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", firstKey),
+            "First module registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", secondKey),
+            "Second module registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                firstKey, std::make_shared<Environment>()),
+            "First environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                firstKey,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "First AST registration failed");
+
+        require(
+            manager.markModuleLoaded(firstKey),
+            "First module state transition failed");
+
+        require(
+            manager.findModuleState(firstKey) ==
+                ModuleState::Loaded &&
+            manager.findModuleState(secondKey) ==
+                ModuleState::Loading,
+            "Module states were not isolated");
+
+        require(
+            !manager.markModuleLoaded(secondKey),
+            "Incomplete second module was marked as loaded");
+
+        require(
+            manager.findModuleState(firstKey) ==
+                ModuleState::Loaded &&
+            manager.findModuleState(secondKey) ==
+                ModuleState::Loading,
+            "Rejected transition affected another module");
+    }
+
+    void testSharedStateAliasRemoval()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("first", key),
+            "First alias registration failed");
+
+        require(
+            manager.registerModuleNamespace("second", key),
+            "Second alias registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "AST registration failed");
+
+        require(
+            manager.markModuleLoaded(key),
+            "Module state transition failed");
+
+        require(
+            manager.removeModuleNamespace("first"),
+            "First alias removal failed");
+
+        require(
+            !manager.hasModuleNamespace("first"),
+            "Removed alias remains accessible");
+
+        const auto* remainingKey = manager.findModuleKey("second");
+
+        require(
+            remainingKey != nullptr &&
+            manager.findModuleState(*remainingKey) ==
+                ModuleState::Loaded,
+            "Remaining alias lost its Loaded state");
+    }
+
+    void testLastAliasStateCleanup()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "AST registration failed");
+
+        require(
+            manager.markModuleLoaded(key),
+            "Module state transition failed");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Last alias removal failed");
+
+        require(
+            !manager.findModuleState(key).has_value(),
+            "Removed module retained its state");
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration after cleanup failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Recreated module retained an obsolete state");
+
+        require(
+            !manager.markModuleLoaded(key),
+            "Recreated module retained obsolete resources");
+    }
+
+    void testLoadingModuleStateRecovery()
+    {
+        ModuleManager manager;
+        const std::string key = "/modules/test.hurtip";
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Initial module registration failed");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Initial environment registration failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Incomplete module should remain Loading");
+
+        require(
+            manager.removeModuleNamespace("m"),
+            "Incomplete module removal failed");
+
+        require(
+            !manager.findModuleState(key).has_value(),
+            "Incomplete module retained its state");
+
+        require(
+            manager.registerModuleNamespace("m", key),
+            "Module registration after failure failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loading,
+            "Recovered module did not start in Loading");
+
+        require(
+            manager.findModuleEnvironment(key) == nullptr &&
+            manager.findModuleStatements(key) == nullptr,
+            "Recovered module retained obsolete resources");
+
+        require(
+            manager.setModuleEnvironment(
+                key, std::make_shared<Environment>()),
+            "Recovered environment registration failed");
+
+        require(
+            manager.setModuleStatements(
+                key,
+                std::make_unique<
+                    std::vector<std::unique_ptr<ASTNode>>>()),
+            "Recovered AST registration failed");
+
+        require(
+            manager.markModuleLoaded(key),
+            "Recovered module state transition failed");
+
+        require(
+            manager.findModuleState(key) ==
+                ModuleState::Loaded,
+            "Recovered module did not reach Loaded");
+    }
+
 } // namespace
 
 int main()
@@ -1711,6 +2129,17 @@ int main()
         testModuleStatementsIsolation();
         testSharedStatementsAliasRemoval();
         testLastAliasStatementsCleanup();
+        testUnknownModuleState();
+        testInitialModuleState();
+        testModuleStateWithoutResources();
+        testModuleStateWithoutEnvironment();
+        testModuleStateWithoutStatements();
+        testModuleStateTransition();
+        testSharedModuleState();
+        testModuleStateIsolation();
+        testSharedStateAliasRemoval();
+        testLastAliasStateCleanup();
+        testLoadingModuleStateRecovery();
 
         std::cout << "All module manager tests passed.\n";
 

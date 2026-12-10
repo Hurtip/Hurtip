@@ -10,7 +10,6 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 namespace hurtip
@@ -50,10 +49,6 @@ private:
     // Module execution context
     std::filesystem::path currentFilePath;
     std::string currentNamespace;
-
-    // Module loading state
-    std::unordered_set<std::string> loadedModules;
-    std::unordered_set<std::string> loadingModules;
 
     void execute(const ASTNode& statement);
 

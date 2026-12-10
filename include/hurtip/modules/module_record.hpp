@@ -11,6 +11,12 @@ namespace hurtip
 
 class Environment;
 
+enum class ModuleState
+{
+    Loading,
+    Loaded
+};
+
 struct ModuleRecord
 {
     // Owns the AST nodes referenced by the function registry.
@@ -19,6 +25,8 @@ struct ModuleRecord
     std::shared_ptr<Environment> environment;
 
     FunctionRegistry functions;
+
+    ModuleState state = ModuleState::Loading;
 };
 
 } // namespace hurtip
