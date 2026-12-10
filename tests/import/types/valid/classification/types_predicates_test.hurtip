@@ -1,0 +1,36 @@
+import "types"
+
+view(types.isNumber(42))
+view(types.isNumber("42"))
+view(types.isNumber(1 == 1))
+view(types.isNumber([42]))
+
+view(types.isString(42))
+view(types.isString("42"))
+view(types.isString(1 == 1))
+view(types.isString([42]))
+
+view(types.isBoolean(42))
+view(types.isBoolean("true"))
+view(types.isBoolean(1 == 1))
+view(types.isBoolean([42]))
+
+view(types.isArray(42))
+view(types.isArray("42"))
+view(types.isArray(1 == 1))
+view(types.isArray([42]))
+
+view(types.isNaN(42))
+view(types.isNaN("nan"))
+view(types.isNaN(1 == 1))
+view(types.isNaN([42]))
+
+view(types.isInfinity(42))
+view(types.isInfinity("inf"))
+view(types.isInfinity(1 == 1))
+view(types.isInfinity([42]))
+
+view(types.isFinite(42))
+view(types.isFinite("42"))
+view(types.isFinite(1 == 1))
+view(types.isFinite([42]))

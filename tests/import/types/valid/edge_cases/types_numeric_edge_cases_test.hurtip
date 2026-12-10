@@ -1,0 +1,28 @@
+import "types"
+
+create nan = 0 / 0
+create positiveInf = 1 / 0
+create negativeInf = -1 / 0
+
+view(types.typeof(nan))
+view(types.typeof(positiveInf))
+view(types.typeof(negativeInf))
+
+view(types.isNumber(nan))
+view(types.isNumber(positiveInf))
+view(types.isNumber(negativeInf))
+
+view(types.isNaN(nan))
+view(types.isNaN(positiveInf))
+view(types.isNaN(negativeInf))
+
+view(types.isInfinity(nan))
+view(types.isInfinity(positiveInf))
+view(types.isInfinity(negativeInf))
+
+view(types.isFinite(nan))
+view(types.isFinite(positiveInf))
+view(types.isFinite(negativeInf))
+view(types.isFinite(42))
+view(types.isFinite(0))
+view(types.isFinite(-0))

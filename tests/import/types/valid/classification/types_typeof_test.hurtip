@@ -1,0 +1,13 @@
+import "types"
+
+view(types.typeof(42))
+view(types.typeof(-42))
+view(types.typeof(3.14))
+view(types.typeof(0))
+view(types.typeof("Hurtip"))
+view(types.typeof(""))
+view(types.typeof(1 == 1))
+view(types.typeof(1 == 2))
+view(types.typeof([1, 2]))
+view(types.typeof([]))
+view(types.typeof([[1], [2]]))

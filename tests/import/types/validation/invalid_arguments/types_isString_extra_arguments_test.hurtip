@@ -1,0 +1,3 @@
+import "types"
+
+view(types.isString(1, 2))

@@ -2313,3 +2313,128 @@ add_hurtip_error_test(
     tests/functions/shadowing/unknown_function_test.hurtip
     "Unknown function: unknownFunction"
 )
+
+# Types library - Integration
+
+add_hurtip_success_test(
+    types_import
+    tests/import/types/valid/integration/types_import_test.hurtip
+    [=[number
+true]=]
+)
+
+add_hurtip_success_test(
+    types_alias
+    tests/import/types/valid/integration/types_alias_test.hurtip
+    [=[string
+true]=]
+)
+
+# Types library - Classification
+
+add_hurtip_success_test(
+    types_typeof
+    tests/import/types/valid/classification/types_typeof_test.hurtip
+    [=[number
+number
+number
+number
+string
+string
+boolean
+boolean
+array
+array
+array]=]
+)
+
+add_hurtip_success_test(
+    types_predicates
+    tests/import/types/valid/classification/types_predicates_test.hurtip
+    [=[true
+false
+false
+false
+false
+true
+false
+false
+false
+false
+true
+false
+false
+false
+false
+true
+false
+false
+false
+false
+false
+false
+false
+false
+true
+false
+false
+false]=]
+)
+
+# Types library - Numeric edge cases
+
+add_hurtip_success_test(
+    types_numeric_edge_cases
+    tests/import/types/valid/edge_cases/types_numeric_edge_cases_test.hurtip
+    [=[number
+number
+number
+true
+true
+true
+true
+false
+false
+false
+true
+true
+false
+false
+false
+true
+true
+true]=]
+)
+
+# Types library - Argument validation
+
+foreach(type_function IN ITEMS
+    typeof
+    isNumber
+    isString
+    isBoolean
+    isArray
+    isNaN
+    isInfinity
+    isFinite
+)
+    add_hurtip_error_test(
+        types_${type_function}_missing_argument
+        tests/import/types/validation/invalid_arguments/types_${type_function}_missing_argument_test.hurtip
+        "Native function '${type_function}' failed: Function '${type_function}' expects exactly 1 argument"
+    )
+
+    add_hurtip_error_test(
+        types_${type_function}_extra_arguments
+        tests/import/types/validation/invalid_arguments/types_${type_function}_extra_arguments_test.hurtip
+        "Native function '${type_function}' failed: Function '${type_function}' expects exactly 1 argument"
+    )
+endforeach()
+
+# Types library - Unknown functions
+
+add_hurtip_error_test(
+    types_isDouble_removed
+    tests/import/types/validation/unknown_functions/types_isDouble_removed_test.hurtip
+    "Unknown function 'isDouble' in library 'types'"
+)

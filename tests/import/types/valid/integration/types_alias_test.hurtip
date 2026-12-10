@@ -1,0 +1,4 @@
+import "types" as classification
+
+view(classification.typeof("Hurtip"))
+view(classification.isString("Hurtip"))

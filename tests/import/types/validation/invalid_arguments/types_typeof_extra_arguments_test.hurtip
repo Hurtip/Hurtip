@@ -1,0 +1,3 @@
+import "types"
+
+view(types.typeof(1, 2))

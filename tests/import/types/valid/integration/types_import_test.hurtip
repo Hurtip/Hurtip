@@ -1,0 +1,4 @@
+import "types"
+
+view(types.typeof(42))
+view(types.isNumber(42))
