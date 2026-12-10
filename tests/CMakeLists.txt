@@ -1324,6 +1324,45 @@ add_test(
 )
 
 
+# Interpreter module isolation tests
+
+add_executable(interpreter_module_isolation_tests
+    modules/interpreter_module_isolation_test.cpp
+    ${PROJECT_SOURCE_DIR}/src/numeric/numeric.cpp
+    ${PROJECT_SOURCE_DIR}/src/lexer/lexer.cpp
+    ${PROJECT_SOURCE_DIR}/src/parser/parser.cpp
+    ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter.cpp
+    ${PROJECT_SOURCE_DIR}/src/interpreter/interpreter_expressions.cpp
+    ${PROJECT_SOURCE_DIR}/src/environment/environment.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/native_registry.cpp
+    ${PROJECT_SOURCE_DIR}/src/modules/module_manager.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/math.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/string.cpp
+    ${PROJECT_SOURCE_DIR}/src/libraries/standard_library.cpp
+)
+
+target_include_directories(interpreter_module_isolation_tests
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
+)
+
+target_compile_definitions(interpreter_module_isolation_tests
+    PRIVATE
+        HURTIP_PROJECT_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
+)
+
+if(MSVC)
+    target_compile_options(interpreter_module_isolation_tests PRIVATE /W4)
+else()
+    target_compile_options(interpreter_module_isolation_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+add_test(
+    NAME interpreter_module_isolation
+    COMMAND interpreter_module_isolation_tests
+)
+
+
 # Math argument validation batch
 
 add_hurtip_error_test(
