@@ -84,24 +84,22 @@ nativas.
 
 ### Prioridade na resolução de funções
 
-Dentro de um módulo, chamadas não qualificadas procuram primeiro
-uma função no namespace atual.
+Dentro de um módulo, chamadas não qualificadas procuram primeiro uma função no
+namespace atual.
 
-Caso nenhuma função correspondente seja encontrada, a resolução
-continua no registro global e, posteriormente, nas funções internas
-da linguagem.
+Caso nenhuma função correspondente seja encontrada, a resolução continua no
+registro global e, posteriormente, nas funções internas da linguagem.
 
-Isso permite que módulos possuam funções com nomes coincidentes
-com funções globais ou internas.
+Isso permite que módulos possuam funções com nomes coincidentes com funções
+globais ou internas.
 
-Uma função global também pode ocultar uma função interna utilizada
-por um módulo que não possua uma função local de mesmo nome.
+Uma função global também pode ocultar uma função interna utilizada por um módulo
+que não possua uma função local de mesmo nome.
 
-Chamadas qualificadas, como `math.sum()`, continuam selecionando
-a função do namespace explicitamente indicado.
+Chamadas qualificadas, como `math.sum()`, continuam selecionando a função do
+namespace explicitamente indicado.
 
-O shadowing não altera o isolamento dos ambientes de variáveis
-dos módulos.
+O shadowing não altera o isolamento dos ambientes de variáveis dos módulos.
 
 ## Resolução de caminhos
 
@@ -252,6 +250,24 @@ As operações atuais trabalham com bytes, utilizando `std::string`. Caracteres
 UTF-8 multibyte podem ocupar mais de uma posição, e o comportamento Unicode
 deverá ser definido em uma especificação futura da linguagem.
 
+## Biblioteca types
+
+A biblioteca nativa `types` permite identificar os tipos dos valores e
+classificar valores numéricos especiais.
+
+```hurtip
+import "types"
+
+view(types.typeof("Hurtip"))
+view(types.isNumber(10))
+view(types.isFinite(1 / 0))
+```
+
+NaN e infinito pertencem ao tipo `number`.
+
+A descrição completa das funções está disponível em
+[Bibliotecas nativas](features/native-libraries.md).
+
 ## Parser numérico compartilhado
 
 A Hurtip possui uma implementação compartilhada para validação e conversão de
@@ -310,7 +326,7 @@ interface interna.
 O registro centralizado é realizado por `registerStandardLibraries()`, mantendo
 a inicialização das bibliotecas separada do ponto de entrada da aplicação.
 
-Atualmente, o registro contempla as bibliotecas `math` e `string`.
+Atualmente, o registro contempla as bibliotecas `math`, `string` e `types`.
 
 ## Diferença entre load e import
 
@@ -349,3 +365,6 @@ Atualmente, o registro contempla as bibliotecas `math` e `string`.
 | Conversão de literais em notação científica pelo interpretador | Implementada     |
 | Carregamento dinâmico de bibliotecas                           | Não implementado |
 | API pública para bibliotecas de terceiros                      | Não implementada |
+| Biblioteca nativa `types`                                      | Implementada     |
+| Identificação de tipos                                         | Implementada     |
+| Classificação de valores numéricos especiais                   | Implementada     |
