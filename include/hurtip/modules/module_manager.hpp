@@ -58,6 +58,10 @@ public:
 
     bool markModuleLoaded(const std::string& moduleKey);
 
+    // Remove an incomplete module and all its aliases.
+    // Successfully loaded modules are preserved.
+    bool rollbackModuleLoad(const std::string& moduleKey) noexcept;
+
     bool removeModuleNamespace(const std::string& alias);
 
 private:

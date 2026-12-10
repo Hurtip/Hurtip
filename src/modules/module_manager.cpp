@@ -269,6 +269,34 @@ bool ModuleManager::markModuleLoaded(const std::string& moduleKey)
     return true;
 }
 
+bool ModuleManager::rollbackModuleLoad(const std::string& moduleKey) noexcept
+{
+    const auto module = modules.find(moduleKey);
+
+    if (module == modules.end() ||
+        module->second.state != ModuleState::Loading)
+    {
+        return false;
+    }
+
+    for (auto entry = moduleNamespaces.begin();
+         entry != moduleNamespaces.end();)
+    {
+        if (entry->second.moduleKey == module->first)
+        {
+            entry = moduleNamespaces.erase(entry);
+        }
+        else
+        {
+            ++entry;
+        }
+    }
+
+    modules.erase(module);
+
+    return true;
+}
+
 bool ModuleManager::removeModuleNamespace(const std::string& alias)
 {
     const auto existing = moduleNamespaces.find(alias);

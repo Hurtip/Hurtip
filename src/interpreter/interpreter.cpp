@@ -580,6 +580,7 @@ void Interpreter::executeLoad(const LoadStatement& statement)
     auto previousEnvironment = currentEnvironment;
 
     bool contextRestored = false;
+    bool moduleLoadStarted = false;
 
     // Restore the previous context without allocating memory.
 
@@ -606,6 +607,8 @@ void Interpreter::executeLoad(const LoadStatement& statement)
             throw std::runtime_error("Line " + std::to_string(statement.line) +
                                      ": Namespace already declared: " + alias);
         }
+
+        moduleLoadStarted = true;
 
         auto moduleEnvironment =
             std::make_shared<Environment>(globalEnvironment);
@@ -686,7 +689,10 @@ void Interpreter::executeLoad(const LoadStatement& statement)
 
         restoreContext();
 
-        moduleManager.removeModuleNamespace(alias);
+        if (moduleLoadStarted)
+        {
+            moduleManager.rollbackModuleLoad(moduleKey);
+        }
 
         throw;
     }

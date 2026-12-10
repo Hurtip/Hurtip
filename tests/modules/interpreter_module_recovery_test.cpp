@@ -506,6 +506,185 @@ int main()
 
         std::cout << "[PASS] Same module reload after failure\n";
 
+        // Scenario 8: recovery after a lexical failure.
+        const auto lexicalModulePath =
+            temporaryDirectory.path() / "lexical.hurtip";
+
+        const std::string lexicalSource =
+            "load \"lexical.hurtip\" as lexical\n";
+
+        writeModule(lexicalModulePath, "@\n");
+
+        const std::string lexicalError = expectFailure(
+            retryInterpreter, lexicalSource, retrySourcePath);
+
+        if (lexicalError.find("Unexpected character") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Unexpected lexical failure: " + lexicalError);
+        }
+
+        const std::string lexicalNamespaceError = expectFailure(
+            retryInterpreter,
+            "lexical.answer()\n",
+            retrySourcePath);
+
+        if (lexicalNamespaceError.find("Unknown namespace: lexical") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Lexical namespace cleanup failed: " +
+                lexicalNamespaceError);
+        }
+
+        writeModule(
+            lexicalModulePath,
+            "function answer()\n"
+            "{\n"
+            "    return 42\n"
+            "}\n");
+
+        expectOutput(
+            retryInterpreter,
+            lexicalSource +
+            "view(lexical.answer())\n",
+            retrySourcePath,
+            "42\n");
+
+        std::cout << "[PASS] Lexical failure recovery\n";
+
+        // Scenario 9: recovery after a syntax failure.
+        const auto syntaxModulePath =
+            temporaryDirectory.path() / "syntax.hurtip";
+
+        const std::string syntaxSource =
+            "load \"syntax.hurtip\" as syntax\n";
+
+        writeModule(syntaxModulePath, ")\n");
+
+        const std::string syntaxError = expectFailure(
+            retryInterpreter, syntaxSource, retrySourcePath);
+
+        if (syntaxError.find("Unexpected token") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Unexpected syntax failure: " + syntaxError);
+        }
+
+        const std::string syntaxNamespaceError = expectFailure(
+            retryInterpreter,
+            "syntax.answer()\n",
+            retrySourcePath);
+
+        if (syntaxNamespaceError.find("Unknown namespace: syntax") ==
+            std::string::npos)
+        {
+            throw std::runtime_error(
+                "Syntax namespace cleanup failed: " +
+                syntaxNamespaceError);
+        }
+
+        writeModule(
+            syntaxModulePath,
+            "function answer()\n"
+            "{\n"
+            "    return 100\n"
+            "}\n");
+
+        expectOutput(
+            retryInterpreter,
+            syntaxSource +
+            "view(syntax.answer())\n"
+            "view(lexical.answer())\n"
+            "view(retry.answer())\n",
+            retrySourcePath,
+            "100\n42\n44\n");
+
+        std::cout << "[PASS] Syntax failure recovery\n";
+
+        // Scenario 10: recovery after a circular dependency.
+        const auto cycleAPath =
+            temporaryDirectory.path() / "cycle_a.hurtip";
+
+        const auto cycleBPath =
+            temporaryDirectory.path() / "cycle_b.hurtip";
+
+        const std::string cycleSource =
+            "load \"cycle_a.hurtip\" as cycle_a\n";
+
+        writeModule(
+            cycleAPath,
+            "load \"cycle_b.hurtip\" as cycle_b\n"
+            "function answer()\n"
+            "{\n"
+            "    return cycle_b.answer() + 1\n"
+            "}\n");
+
+        writeModule(
+            cycleBPath,
+            "load \"cycle_a.hurtip\" as cycle_back\n");
+
+        // Repeated failures must not leave incomplete module records.
+        for (int attempt = 0; attempt < 2; ++attempt)
+        {
+            const std::string cycleError = expectFailure(
+                retryInterpreter, cycleSource, retrySourcePath);
+
+            if (cycleError.find("Circular module dependency:") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Unexpected circular failure: " + cycleError);
+            }
+
+            const std::string cycleAError = expectFailure(
+                retryInterpreter,
+                "cycle_a.answer()\n",
+                retrySourcePath);
+
+            if (cycleAError.find("Unknown namespace: cycle_a") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Circular parent cleanup failed: " + cycleAError);
+            }
+
+            const std::string cycleBError = expectFailure(
+                retryInterpreter,
+                "cycle_b.answer()\n",
+                retrySourcePath);
+
+            if (cycleBError.find("Unknown namespace: cycle_b") ==
+                std::string::npos)
+            {
+                throw std::runtime_error(
+                    "Circular dependency cleanup failed: " + cycleBError);
+            }
+        }
+
+        // Break the cycle without changing either module path.
+        writeModule(
+            cycleBPath,
+            "function answer()\n"
+            "{\n"
+            "    return 41\n"
+            "}\n");
+
+        expectOutput(
+            retryInterpreter,
+            cycleSource +
+            "view(cycle_a.answer())\n"
+            "view(cycle_b.answer())\n"
+            "view(lexical.answer())\n"
+            "view(syntax.answer())\n"
+            "view(retry.answer())\n",
+            retrySourcePath,
+            "42\n41\n42\n100\n44\n");
+
+        std::cout << "[PASS] Circular dependency recovery\n";
+
         std::cout << "Module recovery test passed.\n";
         return 0;
     }

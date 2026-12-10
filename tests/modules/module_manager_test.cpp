@@ -2002,6 +2002,323 @@ namespace
             "Recreated module retained obsolete resources");
     }
 
+    void testUnknownModuleRollback()
+    {
+        ModuleManager manager(NativeRegistry{});
+
+        const std::string key = "/modules/unknown.hurtip";
+
+        require(!manager.rollbackModuleLoad(key),
+                "Unknown module rollback must fail");
+
+        require(!manager.findModuleState(key).has_value(),
+                "Rollback must not create a module");
+    }
+
+    void testLoadingModuleRollback()
+    {
+        ModuleManager manager(NativeRegistry{});
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration must succeed");
+
+        require(manager.findModuleState(key) == ModuleState::Loading,
+                "Module must initially be loading");
+
+        require(manager.rollbackModuleLoad(key),
+                "Loading module rollback must succeed");
+
+        require(!manager.hasModuleNamespace("m"),
+                "Rollback must remove the namespace");
+
+        require(!manager.findModuleState(key).has_value(),
+                "Rollback must remove the module record");
+    }
+
+    void testLoadedModuleRollbackProtection()
+    {
+        ModuleManager manager(NativeRegistry{});
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration must succeed");
+
+        auto environment = std::make_shared<Environment>();
+
+        require(manager.setModuleEnvironment(key, environment),
+                "Environment registration must succeed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        const auto* originalStatements = statements.get();
+
+        require(manager.setModuleStatements(key, std::move(statements)),
+                "AST registration must succeed");
+
+        require(manager.markModuleLoaded(key),
+                "Module finalization must succeed");
+
+        require(!manager.rollbackModuleLoad(key),
+                "Loaded module rollback must fail");
+
+        require(manager.hasModuleNamespace("m"),
+                "Loaded module namespace must be preserved");
+
+        require(manager.findModuleState(key) == ModuleState::Loaded,
+                "Loaded module state must be preserved");
+
+        require(manager.findModuleEnvironment(key) == environment,
+                "Loaded module environment must be preserved");
+
+        require(manager.findModuleStatements(key) == originalStatements,
+                "Loaded module AST must be preserved");
+    }
+
+    void testRepeatedModuleRollback()
+    {
+        ModuleManager manager(NativeRegistry{});
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration must succeed");
+
+        require(manager.rollbackModuleLoad(key),
+                "First rollback must succeed");
+
+        require(!manager.rollbackModuleLoad(key),
+                "Repeated rollback must fail");
+
+        require(!manager.findModuleState(key).has_value(),
+                "Module must remain absent");
+
+        require(!manager.hasModuleNamespace("m"),
+                "Namespace must remain absent");
+    }
+
+    void testRollbackMultipleAliases()
+    {
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("first", key),
+                "First alias registration must succeed");
+
+        require(manager.registerModuleNamespace("second", key),
+                "Second alias registration must succeed");
+
+        require(manager.registerModuleNamespace("third", key),
+                "Third alias registration must succeed");
+
+        require(manager.rollbackModuleLoad(key),
+                "Module rollback must succeed");
+
+        require(!manager.hasModuleNamespace("first"),
+                "First alias must be removed");
+
+        require(!manager.hasModuleNamespace("second"),
+                "Second alias must be removed");
+
+        require(!manager.hasModuleNamespace("third"),
+                "Third alias must be removed");
+
+        require(!manager.findModuleState(key).has_value(),
+                "Module record must be removed");
+    }
+
+    void testRollbackModuleIsolation()
+    {
+        ModuleManager manager;
+
+        const std::string failed = "/modules/failed.hurtip";
+        const std::string stable = "/modules/stable.hurtip";
+        const std::string pending = "/modules/pending.hurtip";
+
+        require(manager.registerModuleNamespace("failed", failed),
+                "Failed module registration must succeed");
+
+        require(manager.registerModuleNamespace("stable", stable),
+                "Stable module registration must succeed");
+
+        require(manager.registerModuleNamespace("pending", pending),
+                "Pending module registration must succeed");
+
+        auto environment = std::make_shared<Environment>();
+
+        require(manager.setModuleEnvironment(stable, environment),
+                "Stable environment registration must succeed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        const auto* originalStatements = statements.get();
+
+        require(manager.setModuleStatements(stable, std::move(statements)),
+                "Stable AST registration must succeed");
+
+        require(manager.markModuleLoaded(stable),
+                "Stable module finalization must succeed");
+
+        require(manager.rollbackModuleLoad(failed),
+                "Failed module rollback must succeed");
+
+        require(!manager.hasModuleNamespace("failed"),
+                "Failed namespace must be removed");
+
+        require(!manager.findModuleState(failed).has_value(),
+                "Failed module record must be removed");
+
+        require(manager.hasModuleNamespace("stable"),
+                "Stable namespace must be preserved");
+
+        require(manager.findModuleState(stable) == ModuleState::Loaded,
+                "Stable module state must be preserved");
+
+        require(manager.findModuleEnvironment(stable) == environment,
+                "Stable environment must be preserved");
+
+        require(manager.findModuleStatements(stable) == originalStatements,
+                "Stable AST must be preserved");
+
+        require(manager.hasModuleNamespace("pending"),
+                "Pending namespace must be preserved");
+
+        require(manager.findModuleState(pending) == ModuleState::Loading,
+                "Unrelated loading module must be preserved");
+    }
+
+    void testRollbackEnvironmentCleanup()
+    {
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration must succeed");
+
+        auto environment = std::make_shared<Environment>();
+
+        std::weak_ptr<Environment> observer = environment;
+
+        require(manager.setModuleEnvironment(key, environment),
+                "Environment registration must succeed");
+
+        environment.reset();
+
+        require(!observer.expired(),
+                "Module must retain its environment");
+
+        require(manager.rollbackModuleLoad(key),
+                "Module rollback must succeed");
+
+        require(observer.expired(),
+                "Rollback must release the owned environment");
+
+        require(manager.findModuleEnvironment(key) == nullptr,
+                "Removed environment must not be accessible");
+    }
+
+    void testRollbackStatementsCleanup()
+    {
+        int destroyed = 0;
+
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration must succeed");
+
+        auto statements =
+            std::make_unique<std::vector<std::unique_ptr<ASTNode>>>();
+
+        statements->push_back(
+            std::make_unique<TrackedASTNode>(destroyed));
+
+        require(manager.setModuleStatements(key, std::move(statements)),
+                "AST registration must succeed");
+
+        require(destroyed == 0,
+                "AST must remain alive before rollback");
+
+        require(manager.rollbackModuleLoad(key),
+                "Module rollback must succeed");
+
+        require(destroyed == 1,
+                "Rollback must destroy the owned AST exactly once");
+
+        require(manager.findModuleStatements(key) == nullptr,
+                "Removed AST must not be accessible");
+
+        require(!manager.rollbackModuleLoad(key),
+                "Repeated rollback must fail");
+
+        require(destroyed == 1,
+                "Repeated rollback must not destroy resources again");
+    }
+
+    void testModuleReloadAfterRollback()
+    {
+        ModuleManager manager;
+
+        const std::string key = "/modules/test.hurtip";
+
+        require(manager.registerModuleNamespace("m", key),
+                "Initial module registration must succeed");
+
+        require(manager.setModuleEnvironment(
+                    key, std::make_shared<Environment>()),
+                "Initial environment registration must succeed");
+
+        require(manager.setModuleStatements(
+                    key,
+                    std::make_unique<std::vector<std::unique_ptr<ASTNode>>>()),
+                "Initial AST registration must succeed");
+
+        require(manager.rollbackModuleLoad(key),
+                "Module rollback must succeed");
+
+        require(manager.registerModuleNamespace("m", key),
+                "Module registration after rollback must succeed");
+
+        require(manager.findModuleState(key) == ModuleState::Loading,
+                "Reloaded module must start in Loading");
+
+        require(manager.findModuleEnvironment(key) == nullptr,
+                "Reloaded module must not retain its old environment");
+
+        require(manager.findModuleStatements(key) == nullptr,
+                "Reloaded module must not retain its old AST");
+
+        const auto* functions = manager.findModuleNamespace("m");
+
+        require(functions != nullptr && functions->empty(),
+                "Reloaded module registry must be empty");
+
+        require(!manager.markModuleLoaded(key),
+                "Incomplete reloaded module must not be finalized");
+
+        require(manager.setModuleEnvironment(
+                    key, std::make_shared<Environment>()),
+                "New environment registration must succeed");
+
+        require(manager.setModuleStatements(
+                    key,
+                    std::make_unique<std::vector<std::unique_ptr<ASTNode>>>()),
+                "New AST registration must succeed");
+
+        require(manager.markModuleLoaded(key),
+                "Reloaded module finalization must succeed");
+
+        require(manager.findModuleState(key) == ModuleState::Loaded,
+                "Reloaded module must be Loaded");
+    }
+
     void testLoadingModuleStateRecovery()
     {
         ModuleManager manager;
@@ -2140,6 +2457,15 @@ int main()
         testSharedStateAliasRemoval();
         testLastAliasStateCleanup();
         testLoadingModuleStateRecovery();
+        testUnknownModuleRollback();
+        testLoadingModuleRollback();
+        testLoadedModuleRollbackProtection();
+        testRepeatedModuleRollback();
+        testRollbackMultipleAliases();
+        testRollbackModuleIsolation();
+        testRollbackEnvironmentCleanup();
+        testRollbackStatementsCleanup();
+        testModuleReloadAfterRollback();
 
         std::cout << "All module manager tests passed.\n";
 
