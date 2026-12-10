@@ -1,262 +1,112 @@
+
 #include "hurtip/libraries/types.hpp"
 
-#include <stdexcept>
-#include <utility>
-#include <vector>
-#include <type_traits>
 #include <cmath>
+#include <memory>
+#include <stdexcept>
 #include <string>
+#include <utility>
+#include <variant>
+#include <vector>
 
 namespace hurtip
 {
-    void registerTypesLibrary(Interpreter &interpreter)
+namespace
+{
+const RuntimeValue& requireSingleArgument(const std::vector<RuntimeValue>& arguments,
+                                          const char* functionName)
+{
+    if (arguments.size() != 1)
     {
-        Interpreter::NativeFunctionRegistry functions;
-
-        functions.emplace(
-            "typeof",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'typeof' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        if (std::isnan(value))
-                        {
-                            return "nan";
-                        }
-
-                        if (std::isinf(value))
-                        {
-                            return "inf";
-                        }
-
-                        return "number";
-                    }
-
-                    if constexpr (std::is_same_v<T, std::string>)
-                    {
-                        return "string";
-                    }
-
-                    if constexpr (std::is_same_v<T, bool>)
-                    {
-                        return "boolean";
-                    }
-
-                    if constexpr (std::is_same_v<T, std::shared_ptr<ArrayValue>>)
-                    {
-                        return "array";
-                    }
-
-                    return "unknown";
-
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isNumber",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isNumber' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        if (std::isnan(value))
-                        {
-                            return false;
-                        }
-
-                        if (std::isinf(value))
-                        {
-                            return false;
-                        }
-
-                        return true;
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isString",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isString' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, std::string>)
-                    {
-                        return true;
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isBoolean",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isBoolean' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, bool>)
-                    {
-                        return true;
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isArray",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isArray' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, std::shared_ptr<ArrayValue>>)
-                    {
-                        return true;
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isNaN",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isNaN' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        if (std::isnan(value))
-                        {
-                            return true;
-                        }
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isInfinity",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isInfinity' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        if (std::isinf(value))
-                        {
-                            return true;
-                        }
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        functions.emplace(
-            "isFinite",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isFinite' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        return std::isfinite(value);
-                    }
-                    
-                    return false;
-                } ,arguments[0]);
-            });
-
-        functions.emplace(
-            "isDouble",
-            [](const std::vector<RuntimeValue> &arguments) -> RuntimeValue
-            {
-                if (arguments.size() != 1)
-                {
-                    throw std::runtime_error(
-                        "Function 'isDouble' expects exactly 1 argument");
-                }
-
-                return std::visit([](const auto &value) -> RuntimeValue
-                {
-                    using T = std::decay_t<decltype(value)>;
-
-                    if constexpr (std::is_same_v<T, double>)
-                    {
-                        return true;
-                    }
-                    return false;
-                }, arguments[0]);
-            });
-
-        interpreter.registerLibrary(
-            "types",
-            std::move(functions));
+        throw std::runtime_error(std::string{"Function '"} + functionName +
+                                 "' expects exactly 1 argument");
     }
+
+    return arguments[0];
 }
+} // namespace
+
+void registerTypesLibrary(Interpreter& interpreter)
+{
+    Interpreter::NativeFunctionRegistry functions;
+
+    functions.emplace("typeof",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          const auto& value = requireSingleArgument(arguments, "typeof");
+
+                          if (std::holds_alternative<double>(value))
+                          {
+                              return std::string{"number"};
+                          }
+
+                          if (std::holds_alternative<std::string>(value))
+                          {
+                              return std::string{"string"};
+                          }
+
+                          if (std::holds_alternative<bool>(value))
+                          {
+                              return std::string{"boolean"};
+                          }
+
+                          if (std::holds_alternative<std::shared_ptr<ArrayValue>>(value))
+                          {
+                              return std::string{"array"};
+                          }
+
+                          return std::string{"unknown"};
+                      });
+
+    functions.emplace(
+        "isNumber", [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+        { return std::holds_alternative<double>(requireSingleArgument(arguments, "isNumber")); });
+
+    functions.emplace("isString",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          return std::holds_alternative<std::string>(
+                              requireSingleArgument(arguments, "isString"));
+                      });
+
+    functions.emplace(
+        "isBoolean", [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+        { return std::holds_alternative<bool>(requireSingleArgument(arguments, "isBoolean")); });
+
+    functions.emplace("isArray",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          return std::holds_alternative<std::shared_ptr<ArrayValue>>(
+                              requireSingleArgument(arguments, "isArray"));
+                      });
+
+    functions.emplace("isNaN",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          const auto* value =
+                              std::get_if<double>(&requireSingleArgument(arguments, "isNaN"));
+
+                          return value != nullptr && std::isnan(*value);
+                      });
+
+    functions.emplace("isInfinity",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          const auto* value =
+                              std::get_if<double>(&requireSingleArgument(arguments, "isInfinity"));
+
+                          return value != nullptr && std::isinf(*value);
+                      });
+
+    functions.emplace("isFinite",
+                      [](const std::vector<RuntimeValue>& arguments) -> RuntimeValue
+                      {
+                          const auto* value =
+                              std::get_if<double>(&requireSingleArgument(arguments, "isFinite"));
+
+                          return value != nullptr && std::isfinite(*value);
+                      });
+
+    interpreter.registerLibrary("types", std::move(functions));
+}
+} // namespace hurtip
