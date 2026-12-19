@@ -4,3 +4,5 @@
 *.vsix
 icons/hurtip-file.svg
 icons/seti/vs-seti-icon-theme.backup.json
+
+test.hurtip

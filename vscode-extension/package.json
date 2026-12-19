@@ -85,5 +85,6 @@
     },
     "sponsor": {
         "url": "https://github.com/sponsors/joao01020"
-    }
+    },
+    "main": "./src/extension.js"
 }
