@@ -12,12 +12,83 @@ versionamento semântico.
 
 - Introdução do Hurtip Origin, tema escuro oficial da Hurtip.
 - Adição de 14 snippets para facilitar a escrita de código.
-- Autocomplete de palavras reservadas e funções internas.
+- Autocomplete de 17 palavras reservadas da linguagem.
+- Autocomplete das funções internas `view()`, `read()` e `write()`.
 - Autocomplete contextual de 47 funções das bibliotecas `math` e `string`.
+- Sugestões de bibliotecas nativas durante a utilização da instrução `import`.
 - Reconhecimento de aliases de bibliotecas.
+- Exibição de assinaturas e descrições de funções nas sugestões.
 - Preenchimento de argumentos com campos editáveis.
+- Navegação entre argumentos e campos dos snippets utilizando a tecla `Tab`.
+- Atualização simultânea das referências à variável de controle no snippet
+  `for`.
 - Melhorias na indentação automática e nos comentários.
+- Aprimoramento do comportamento das sugestões após importações.
 - Introdução de uma arquitetura modular para IntelliSense.
+- Implementação dos recursos de assistência à escrita utilizando a API nativa
+  do Visual Studio Code, sem dependências adicionais de execução.
+
+### Identidade visual
+
+- Introdução de uma identidade visual própria para o editor de código.
+- Personalização das cores de destaque de sintaxe.
+- Utilização da cor `#64FF9A` para constantes numéricas.
+- Utilização da cor `#CCFF33` para o destaque sintático das sequências
+  `++` e `--`.
+- Separação visual das sequências de incremento e decremento dos demais
+  operadores aritméticos.
+- Personalização das cores da interface, do editor e do terminal integrado.
+- Preservação da compatibilidade com o tema de ícones Seti + Hurtip.
+
+### Documentação
+
+- Atualização do README principal com os recursos do ambiente de
+  desenvolvimento da Hurtip.
+- Documentação do Hurtip Origin e de suas instruções de ativação.
+- Documentação dos recursos de IntelliSense.
+- Documentação do autocomplete de palavras reservadas e funções internas.
+- Documentação do autocomplete contextual das bibliotecas nativas.
+- Inclusão de exemplos de utilização de bibliotecas e aliases.
+- Documentação dos 14 snippets oficiais da extensão.
+- Atualização dos READMEs da extensão em inglês e português brasileiro.
+- Criação do histórico de alterações da extensão em português brasileiro.
+- Atualização do histórico de alterações da extensão em inglês.
+- Integração de links para navegação entre os históricos nos dois idiomas.
+- Atualização da documentação técnica da extensão para Visual Studio Code.
+- Documentação da arquitetura modular da extensão.
+- Documentação das responsabilidades dos componentes de IntelliSense.
+- Inclusão de instruções para desenvolvimento, empacotamento e testes locais
+  da extensão.
+- Documentação das limitações atuais do autocomplete.
+- Atualização dos links para a documentação e distribuição da extensão.
+- Esclarecimento sobre a independência entre a extensão e o interpretador.
+
+### Educação e aprendizado
+
+- Atualização do guia introdutório de programação.
+- Apresentação das ferramentas de assistência à escrita de código.
+- Introdução dos recursos de autocomplete e snippets como ferramentas de
+  apoio ao aprendizado.
+- Atualização da documentação introdutória de lógica de programação.
+- Orientações sobre a utilização consciente de ferramentas de assistência
+  ao programador.
+- Incentivo à compreensão das instruções e sugestões apresentadas pelo editor.
+- Preservação do foco no desenvolvimento do raciocínio lógico e da autonomia.
+- Manutenção da etapa de lógica de programação sem instalação obrigatória
+  de ferramentas.
+
+### Observações
+
+- A extensão possui versionamento independente do interpretador Hurtip.
+- As novas funcionalidades estão em preparação para o próximo lançamento
+  da extensão.
+- O catálogo de bibliotecas utilizado pelo autocomplete é estático e deverá
+  acompanhar a evolução das bibliotecas nativas.
+- O reconhecimento contextual de importações utiliza expressões regulares.
+- O destaque sintático de um operador não implica necessariamente suporte
+  à sua execução pelo interpretador.
+- As alterações na extensão não modificam o núcleo ou o comportamento
+  da linguagem.
 
 O histórico detalhado da extensão está disponível em:
 
@@ -209,36 +280,3 @@ O histórico detalhado da extensão está disponível em:
 - Documentação sobre arrays e módulos.
 - Atualização da referência da linguagem.
 - Organização da documentação técnica.
-- Estruturação dos procedimentos de governança, colaboração e revisão de código.
-
-## [0.1.0-alpha.1] - Primeiro lançamento público
-
-### Adicionado
-
-- Arquitetura composta por Lexer, Parser, AST e Interpreter.
-- Declaração e atribuição de variáveis utilizando `create`.
-- Suporte a strings, números e valores booleanos.
-- Operadores aritméticos, relacionais e lógicos.
-- Estruturas condicionais com `if` e `else`.
-- Loops `while` com suporte a `break` e `continue`.
-- Funções, parâmetros, retornos e recursividade.
-- Gerenciamento de escopos.
-- Sistema de carregamento de módulos utilizando `load`.
-- Sistema de importação de bibliotecas nativas utilizando `import`.
-- Biblioteca nativa `math`, com a função `math.sum()`.
-- Diagnósticos iniciais de erros.
-- Extensão experimental para Visual Studio Code.
-
-### Tecnologias
-
-- C++17.
-- CMake para configuração e compilação.
-- GCC / G++ como compiladores.
-- CTest para execução de testes automatizados.
-
-### Observações
-
-- Esta é a primeira versão pública experimental da Hurtip.
-- A linguagem ainda está em desenvolvimento ativo.
-- Funcionalidades, sintaxe e interfaces podem sofrer alterações em versões
-  futuras.
