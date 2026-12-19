@@ -35,6 +35,94 @@ com o desenvolvimento de código aberto.
 - Ícones oficiais dos arquivos Hurtip.
 - Tema de ícones Seti + Hurtip.
 
+## Hurtip Origin
+
+O Hurtip Origin é o tema escuro oficial da Hurtip, desenvolvido para
+proporcionar uma identidade visual própria e melhorar a legibilidade
+do código.
+
+- Destaque de sintaxe personalizado.
+- Constantes numéricas em verde (`#64FF9A`).
+- Destaque das sequências `++` e `--` em verde-lima (`#CCFF33`).
+- Cores personalizadas para o editor e o terminal.
+
+Para ativar o Hurtip Origin:
+
+1. Abra a paleta de comandos com `Ctrl + Shift + P`.
+2. Pesquise por `Preferences: Color Theme`.
+3. Selecione `Hurtip Origin`.
+
+## IntelliSense
+
+A extensão oferece recursos próprios de autocomplete para ajudar
+desenvolvedores a escrever programas em Hurtip com mais produtividade.
+
+- Autocomplete de 17 palavras reservadas.
+- Autocomplete das funções internas `view()`, `read()` e `write()`.
+- Sugestões de bibliotecas nativas durante a importação.
+- Autocomplete contextual de 47 funções das bibliotecas nativas.
+- Reconhecimento de aliases de bibliotecas.
+- Assinaturas e descrições de funções nas sugestões.
+- Campos editáveis para os argumentos das funções.
+- Indentação automática.
+
+### Autocomplete de bibliotecas nativas
+
+Importe uma biblioteca nativa e digite seu nome seguido de um ponto
+para explorar as funções disponíveis.
+
+```hurtip
+import "math"
+
+create resultado = math.sqrt(16)
+view(resultado)
+```
+
+O autocomplete também reconhece aliases:
+
+```hurtip
+import "math" as m
+
+view(m.sum(10, 20))
+```
+
+Pressione `Ctrl + Space` para abrir manualmente as sugestões.
+
+O catálogo atual inclui 37 funções matemáticas e 10 funções da
+biblioteca de manipulação de textos.
+
+## Snippets de código
+
+A Hurtip oferece 14 snippets oficiais para simplificar tarefas comuns
+de programação.
+
+| Prefixo | Descrição |
+| --- | --- |
+| `create` | Declaração de variável |
+| `function` | Declaração de função |
+| `if` | Estrutura condicional |
+| `ifelse` | Estrutura if-else |
+| `else` | Bloco condicional alternativo |
+| `while` | Estrutura de repetição while |
+| `for` | Estrutura de repetição for |
+| `view` | Exibição de valores |
+| `read` | Entrada de dados pelo console |
+| `write` | Saída de dados pelo console |
+| `import` | Importação de biblioteca nativa |
+| `importas` | Importação de biblioteca com alias |
+| `load` | Carregamento de módulo |
+| `loadas` | Carregamento de módulo com alias |
+
+Digite o prefixo do snippet, pressione `Ctrl + Space` e selecione
+a sugestão desejada.
+
+Utilize a tecla `Tab` para navegar entre os campos editáveis.
+
+## Histórico de alterações
+
+- [Português brasileiro](https://github.com/Hurtip/Hurtip/blob/main/vscode-extension/CHANGELOG.pt-BR.md)
+- [English](https://github.com/Hurtip/Hurtip/blob/main/vscode-extension/CHANGELOG.md)
+
 ## Seu primeiro programa
 
 ```hurtip

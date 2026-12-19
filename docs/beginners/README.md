@@ -65,6 +65,33 @@ outras linguagens de programação.
 
 Experimente. Faça perguntas. Mude alguma coisa e veja o que acontece.
 
+## Ferramentas que ajudam você a programar
+
+Quando chegarmos à etapa de programação na prática, poderemos
+utilizar a extensão oficial da Hurtip para o Visual Studio Code.
+
+Ela oferece recursos que facilitam a escrita de código:
+
+- Sugestões de palavras e funções enquanto você escreve.
+- Sugestões de funções das bibliotecas nativas.
+- Estruturas de código prontas para serem preenchidas.
+- Organização automática da indentação.
+- Fechamento automático de aspas, chaves e parênteses.
+- Hurtip Origin, nosso tema oficial de cores.
+
+Você não precisa memorizar todos os comandos para começar.
+
+Essas ferramentas ajudam a explorar as possibilidades da linguagem,
+mas é importante compreender o que cada instrução realiza.
+
+Experimente as sugestões, modifique os exemplos e investigue
+os resultados.
+
+Durante a etapa de lógica de programação, nenhuma dessas
+ferramentas será obrigatória.
+
+[Conheça a extensão da Hurtip](https://github.com/Hurtip/Hurtip/tree/main/vscode-extension)
+
 ## E a inteligência artificial?
 
 Use.
