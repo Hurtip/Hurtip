@@ -1,41 +1,76 @@
 {
     "$schema": "vscode://schemas/language-configuration",
     "comments": {
-        "lineComment": {
-            "comment": "//"
-        }
+        "lineComment": "//"
     },
     "brackets": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"]
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ]
     ],
     "autoClosingPairs": [
         {
             "open": "{",
             "close": "}",
-            "notIn": ["string", "comment"]
+            "notIn": [
+                "string",
+                "comment"
+            ]
         },
         {
             "open": "[",
             "close": "]",
-            "notIn": ["string", "comment"]
+            "notIn": [
+                "string",
+                "comment"
+            ]
         },
         {
             "open": "(",
             "close": ")",
-            "notIn": ["string", "comment"]
+            "notIn": [
+                "string",
+                "comment"
+            ]
         },
         {
             "open": "\"",
             "close": "\"",
-            "notIn": ["string", "comment"]
+            "notIn": [
+                "string",
+                "comment"
+            ]
         }
     ],
     "surroundingPairs": [
-        ["{", "}"],
-        ["[", "]"],
-        ["(", ")"],
-        ["\"", "\""]
-    ]
+        [
+            "{",
+            "}"
+        ],
+        [
+            "[",
+            "]"
+        ],
+        [
+            "(",
+            ")"
+        ],
+        [
+            "\"",
+            "\""
+        ]
+    ],
+    "indentationRules": {
+        "increaseIndentPattern": "^.*\\{\\s*(?://.*)?$",
+        "decreaseIndentPattern": "^\\s*\\}"
+    }
 }

@@ -49,6 +49,12 @@
                 "uiTheme": "vs-dark",
                 "path": "./themes/hurtip-origin-color-theme.json"
             }
+        ],
+        "snippets": [
+            {
+                "language": "hurtip",
+                "path": "./snippets/hurtip.json"
+            }
         ]
     },
     "icon": "icons/hurtip-file.png",
