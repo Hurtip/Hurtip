@@ -1,4 +1,3 @@
-
 {
     "name": "Hurtip",
     "scopeName": "source.hurtip",
@@ -65,8 +64,12 @@
             "match": "="
         },
         {
+            "name": "keyword.operator.increment-decrement.hurtip",
+            "match": "\\+\\+|--"
+        },
+        {
             "name": "keyword.operator.arithmetic.hurtip",
-            "match": "\\+\\+|\\+|-|\\*|/"
+            "match": "\\+|-|\\*|/"
         },
         {
             "name": "variable.other.property.hurtip",
