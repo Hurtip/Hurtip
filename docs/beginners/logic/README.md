@@ -98,6 +98,24 @@ Primeiro, vamos compreender o raciocínio.
 
 Depois, vamos colocá-lo em prática.
 
+## Ferramentas não substituem o raciocínio
+
+Durante a programação na prática, conheceremos ferramentas que
+facilitam a escrita de código, como autocomplete, snippets e
+sugestões de funções.
+
+A extensão oficial da Hurtip oferece esses recursos para ajudar
+você a transformar suas ideias em programas.
+
+Entretanto, escrever código mais rapidamente não significa
+necessariamente compreender melhor um problema.
+
+Por isso, nesta etapa, vamos priorizar a compreensão das
+instruções, das decisões e das possíveis soluções.
+
+Primeiro, desenvolvemos o raciocínio. Depois, utilizamos as
+ferramentas para colocar nossas ideias em prática.
+
 ## Conhecimento livre
 
 Este material é gratuito, aberto e construído coletivamente.

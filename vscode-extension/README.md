@@ -35,6 +35,91 @@ open-source development.
 - Official Hurtip file icons.
 - Seti + Hurtip file icon theme.
 
+## Hurtip Origin
+
+Hurtip Origin is the official dark color theme for Hurtip, designed to
+provide a distinctive visual identity and improve code readability.
+
+- Custom syntax highlighting.
+- Green numeric constants (`#64FF9A`).
+- Lime highlighting for `++` and `--` sequences (`#CCFF33`).
+- Customized editor and terminal colors.
+
+To enable Hurtip Origin:
+
+1. Open the Command Palette.
+2. Search for `Preferences: Color Theme`.
+3. Select `Hurtip Origin`.
+
+## IntelliSense
+
+The extension provides native code completion to help developers write
+Hurtip programs more efficiently.
+
+- Autocomplete for 17 language keywords.
+- Autocomplete for the built-in functions `view()`, `read()` and `write()`.
+- Native library import suggestions.
+- Contextual completion for 47 native library functions.
+- Library alias recognition.
+- Function signatures and descriptions in completion suggestions.
+- Editable function argument placeholders.
+- Automatic indentation.
+
+### Native Library Completion
+
+Import a native library and type its name followed by a dot to explore
+the available functions.
+
+```hurtip
+import "math"
+
+create result = math.sqrt(16)
+view(result)
+```
+
+Library aliases are also supported:
+
+```hurtip
+import "math" as m
+
+view(m.sum(10, 20))
+```
+
+Press `Ctrl + Space` to manually trigger completion suggestions.
+
+The current library catalog includes 37 mathematical functions and
+10 string functions.
+
+## Code Snippets
+
+Hurtip provides 14 official snippets to simplify common programming tasks.
+
+| Prefix | Description |
+| --- | --- |
+| `create` | Variable declaration |
+| `function` | Function declaration |
+| `if` | Conditional statement |
+| `ifelse` | If-else statement |
+| `else` | Alternative conditional block |
+| `while` | While loop |
+| `for` | For loop |
+| `view` | Display values |
+| `read` | Read console input |
+| `write` | Write console output |
+| `import` | Import a native library |
+| `importas` | Import a library with an alias |
+| `load` | Load a module |
+| `loadas` | Load a module with an alias |
+
+Type a snippet prefix, press `Ctrl + Space` and select the suggestion.
+
+Use `Tab` to navigate between editable placeholders.
+
+## Changelog
+
+- [English](https://github.com/Hurtip/Hurtip/blob/main/vscode-extension/CHANGELOG.md)
+- [Brazilian Portuguese](https://github.com/Hurtip/Hurtip/blob/main/vscode-extension/CHANGELOG.pt-BR.md)
+
 ## Your First Program
 
 ```hurtip

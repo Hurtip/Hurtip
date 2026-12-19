@@ -86,6 +86,40 @@ Projetos experimentais que exploram novas possibilidades para a Hurtip:
 Novas bibliotecas, ferramentas e projetos são bem-vindos, dentro ou fora da
 organização Hurtip.
 
+## Ambiente de desenvolvimento
+
+A Hurtip possui uma extensão oficial para o Visual Studio Code,
+desenvolvida para facilitar a escrita de código e melhorar a
+experiência de desenvolvimento.
+
+### Hurtip Origin
+
+Tema escuro oficial da Hurtip, com identidade visual própria,
+destaque de sintaxe personalizado e cores específicas para
+diferentes elementos da linguagem.
+
+### Hurtip IntelliSense
+
+- Autocomplete de palavras reservadas e funções internas.
+- Autocomplete contextual das bibliotecas `math` e `string`.
+- Sugestões para 47 funções das bibliotecas nativas.
+- Reconhecimento de aliases de bibliotecas.
+- Assinaturas e descrições de funções nas sugestões.
+- Preenchimento de argumentos com campos editáveis.
+- 14 snippets para estruturas comuns de programação.
+- Indentação e fechamento automático de delimitadores.
+
+Esses recursos auxiliam tanto iniciantes quanto desenvolvedores
+experientes durante a criação de programas.
+
+A extensão oferece suporte à edição de código e não substitui
+o interpretador da linguagem.
+
+- [Documentação em português](vscode-extension/README.pt-BR.md)
+- [Documentação em inglês](vscode-extension/README.md)
+- [Histórico de alterações](vscode-extension/CHANGELOG.pt-BR.md)
+- [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=hurtip.hurtip-language)
+
 ## Documentação
 
 - [Guia para iniciantes](docs/beginners/README.md)
