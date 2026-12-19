@@ -1,4 +1,3 @@
-
 {
     "name": "hurtip-language",
     "displayName": "Hurtip",
@@ -6,7 +5,7 @@
     "version": "0.3.0",
     "publisher": "hurtip",
     "engines": {
-    "vscode": "^1.140.0"
+        "vscode": "^1.140.0"
     },
     "categories": [
         "Programming Languages",
@@ -42,6 +41,13 @@
                 "id": "seti-hurtip",
                 "label": "Seti + Hurtip",
                 "path": "./icons/seti/vs-seti-icon-theme.json"
+            }
+        ],
+        "themes": [
+            {
+                "label": "Hurtip Origin",
+                "uiTheme": "vs-dark",
+                "path": "./themes/hurtip-origin-color-theme.json"
             }
         ]
     },
