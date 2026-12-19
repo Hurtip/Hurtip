@@ -1,7 +1,41 @@
 # Changelog
 
+[Português brasileiro](CHANGELOG.pt-BR.md)
+
 All notable changes to the Hurtip Visual Studio Code extension will be
 documented in this file.
+
+## [Unreleased]
+
+### Added
+
+- Hurtip Origin, the official dark color theme.
+- Custom numeric highlighting (`#64FF9A`).
+- Custom highlighting for `++` and `--` (`#CCFF33`).
+- 14 official code snippets.
+- Editable placeholders with Tab navigation.
+- Linked loop variable placeholders.
+- Autocomplete for 17 language keywords.
+- Autocomplete for 3 built-in functions.
+- Contextual autocomplete for the `math` and `string` libraries.
+- Completion support for 47 native library functions.
+- Library alias recognition.
+- Function signatures and descriptions in suggestions.
+- Editable function argument placeholders.
+- Automatic indentation rules.
+
+### Changed
+
+- Introduced a modular JavaScript architecture.
+- Centralized language and library metadata.
+- Improved contextual syntax highlighting.
+
+### Fixed
+
+- Line comment configuration.
+- Snippet registration and loading.
+- Completion provider behavior after library imports.
+- Redundant activation event declarations.
 
 ## [0.3.0]
 

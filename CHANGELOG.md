@@ -6,6 +6,24 @@ Este projeto segue as convenções do
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e utiliza o
 versionamento semântico.
 
+## [Não lançado]
+
+### Visual Studio Code
+
+- Introdução do Hurtip Origin, tema escuro oficial da Hurtip.
+- Adição de 14 snippets para facilitar a escrita de código.
+- Autocomplete de palavras reservadas e funções internas.
+- Autocomplete contextual de 47 funções das bibliotecas `math` e `string`.
+- Reconhecimento de aliases de bibliotecas.
+- Preenchimento de argumentos com campos editáveis.
+- Melhorias na indentação automática e nos comentários.
+- Introdução de uma arquitetura modular para IntelliSense.
+
+O histórico detalhado da extensão está disponível em:
+
+- [English](vscode-extension/CHANGELOG.md)
+- [Português brasileiro](vscode-extension/CHANGELOG.pt-BR.md)
+
 ## [0.1.0-alpha.3] - 2026-12-06
 
 ### Adicionado
