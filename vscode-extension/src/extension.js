@@ -2,6 +2,7 @@ const vscode = require("vscode");
 
 const completionProvider = require("./providers/completionProvider");
 const hoverProvider = require("./providers/hoverProvider");
+const signatureHelpProvider = require("./providers/signatureHelpProvider");
 
 function activate(context) {
     const selector = { language: "hurtip" };
@@ -20,7 +21,19 @@ function activate(context) {
             hoverProvider
         );
 
-    context.subscriptions.push(completion, hover);
+    const signatureHelp =
+        vscode.languages.registerSignatureHelpProvider(
+            selector,
+            signatureHelpProvider,
+            "(",
+            ","
+        );
+
+    context.subscriptions.push(
+        completion,
+        hover,
+        signatureHelp
+    );
 }
 
 function deactivate() {}
