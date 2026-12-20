@@ -1,0 +1,12 @@
+import "math"
+
+create tableSize = 4096
+create amplitude = 0.15
+create phaseStep = 2 * math.PI() / tableSize
+
+for(create i = 0; i < tableSize; ++i) {
+    create phase = i * phaseStep
+    create sample = amplitude * math.sin(phase)
+
+    view(sample)
+}
