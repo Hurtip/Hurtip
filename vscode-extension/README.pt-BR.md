@@ -54,8 +54,8 @@ Para ativar o Hurtip Origin:
 
 ## IntelliSense
 
-A extensão oferece recursos próprios de autocomplete para ajudar
-desenvolvedores a escrever programas em Hurtip com mais produtividade.
+A extensão oferece autocomplete, documentação contextual e assistência
+de parâmetros para desenvolvedores Hurtip.
 
 - Autocomplete de 17 palavras reservadas.
 - Autocomplete das funções internas `view()`, `read()` e `write()`.
@@ -90,6 +90,74 @@ Pressione `Ctrl + Space` para abrir manualmente as sugestões.
 
 O catálogo atual inclui 37 funções matemáticas e 10 funções da
 biblioteca de manipulação de textos.
+
+### Documentação contextual (Hover Documentation)
+
+Passe o mouse sobre palavras reservadas, funções internas ou funções
+das bibliotecas nativas para consultar sua documentação.
+
+- Documentação de 17 palavras reservadas.
+- Documentação de 3 funções internas.
+- Documentação de 47 funções das bibliotecas nativas.
+- Exibição de assinaturas e descrições.
+- Reconhecimento de aliases.
+
+```hurtip
+import "math" as m
+
+create result = m.pow(2, 8)
+view(result)
+```
+
+Passe o mouse sobre `pow` para visualizar sua documentação.
+
+### Assistência de parâmetros (Signature Help)
+
+Apresenta as assinaturas das funções e destaca o parâmetro ativo
+durante a escrita dos argumentos.
+
+- Ativação automática ao digitar parênteses e vírgulas.
+- Destaque do parâmetro ativo.
+- Reconhecimento de chamadas aninhadas.
+- Suporte a aliases de bibliotecas.
+- Tratamento de vírgulas dentro de strings e arrays.
+
+Pressione `Ctrl + Shift + Espaço` para solicitar manualmente
+a assistência de parâmetros.
+
+### Autocomplete de símbolos personalizados
+
+A extensão reconhece declarações de variáveis e funções anteriores
+à posição do cursor.
+
+```hurtip
+create frequency = 440
+create amplitude = 0.15
+
+function calculateWave(frequency, amplitude)
+{
+    return frequency * amplitude
+}
+
+view(calculateWave(frequency, amplitude))
+```
+
+Ao digitar `fre`, a extensão sugere `frequency`.
+
+Ao digitar `cal`, a extensão sugere `calculateWave` com campos
+editáveis para seus argumentos.
+
+Utilize a tecla `Tab` para navegar entre os argumentos.
+
+### Limitações atuais do IntelliSense
+
+- Reconhecimento de símbolos baseado em análise textual.
+- Ausência de análise semântica completa dos escopos.
+- Parâmetros locais ainda não são sugeridos individualmente.
+- Declarações posteriores ao cursor não são sugeridas.
+- Possibilidade de sugestões duplicadas em situações de shadowing.
+- Hover e Signature Help de funções personalizadas ainda não disponíveis.
+- Assinaturas simplificadas das funções internas.
 
 ## Snippets de código
 

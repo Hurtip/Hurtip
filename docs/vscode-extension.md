@@ -21,6 +21,10 @@ independentemente do interpretador Hurtip.
 - Suporte a comentários de linha.
 - Snippets de código.
 - Autocomplete contextual.
+- Documentação contextual (Hover Documentation).
+- Assistência de parâmetros (Signature Help).
+- Autocomplete de variáveis e funções personalizadas.
+- Preenchimento automático de argumentos de funções personalizadas.
 - Tema de cores Hurtip Origin.
 - Tema de ícones Seti + Hurtip.
 
@@ -50,8 +54,9 @@ suporte à sua execução pelo interpretador.
 
 ## IntelliSense
 
-A extensão possui um provedor próprio de autocomplete, implementado
-em JavaScript utilizando a API nativa do Visual Studio Code.
+A extensão possui provedores próprios de autocomplete, documentação
+contextual e assistência de parâmetros, implementados em JavaScript
+utilizando a API nativa do Visual Studio Code.
 
 ### Palavras reservadas
 
@@ -100,6 +105,78 @@ As sugestões apresentam assinaturas, descrições e campos editáveis
 para os argumentos das funções.
 
 Pressione `Ctrl + Space` para solicitar sugestões manualmente.
+
+### Documentação contextual (Hover Documentation)
+
+O Hover Documentation permite consultar informações sobre elementos
+da linguagem ao posicionar o mouse sobre o código.
+
+A implementação oferece:
+
+- Documentação de 17 palavras reservadas.
+- Documentação de 3 funções internas.
+- Documentação de 47 funções das bibliotecas nativas.
+- Exibição de assinaturas e descrições.
+- Reconhecimento de aliases de bibliotecas.
+- Reutilização dos metadados do autocomplete.
+
+```hurtip
+import "math" as m
+
+create result = m.pow(2, 8)
+view(result)
+```
+
+Passe o mouse sobre `pow` para consultar sua documentação.
+
+### Assistência de parâmetros (Signature Help)
+
+O Signature Help identifica a chamada de função ativa e destaca
+o parâmetro atualmente selecionado.
+
+A implementação considera:
+
+- Chamadas de funções aninhadas.
+- Delimitadores de arrays e blocos.
+- Strings e caracteres de escape.
+- Comentários de linha.
+- Vírgulas pertencentes à chamada ativa.
+- Funções sem parâmetros.
+- Aliases de bibliotecas nativas.
+
+O recurso é ativado ao digitar parênteses de abertura e vírgulas.
+
+Pressione `Ctrl + Shift + Espaço` para solicitar manualmente
+a assistência de parâmetros.
+
+### Autocomplete de símbolos personalizados
+
+O resolvedor de símbolos identifica declarações de variáveis e funções
+anteriores à posição do cursor.
+
+```hurtip
+create frequency = 440
+create amplitude = 0.15
+
+function calculateWave(frequency, amplitude)
+{
+    return frequency * amplitude
+}
+
+view(calculateWave(frequency, amplitude))
+```
+
+A extensão oferece:
+
+- Sugestões de variáveis declaradas com `create`.
+- Sugestões de funções declaradas com `function`.
+- Identificação dos parâmetros das funções personalizadas.
+- Preenchimento automático de argumentos.
+- Campos editáveis com navegação pela tecla `Tab`.
+- Priorização de símbolos personalizados nas sugestões.
+
+A implementação utiliza análise textual e ainda não realiza
+resolução semântica completa dos escopos.
 
 ## Snippets
 
@@ -167,9 +244,16 @@ vscode-extension/
     ├── extension.js
     ├── data/
     │   ├── language.js
-    │   └── libraries.js
-    └── providers/
-        └── completionProvider.js
+    │   ├── libraries.js
+    │   └── signatures.js
+    ├── providers/
+    │   ├── completionProvider.js
+    │   ├── hoverProvider.js
+    │   └── signatureHelpProvider.js
+    └── utils/
+        ├── imports.js
+        ├── functionCalls.js
+        └── symbols.js
 ```
 
 ### Responsabilidades
@@ -185,9 +269,29 @@ vscode-extension/
 | `language.js` | Metadados da linguagem |
 | `libraries.js` | Catálogo das bibliotecas nativas |
 | `completionProvider.js` | Lógica de autocomplete |
+| `signatures.js` | Metadados de assinaturas das funções internas |
+| `hoverProvider.js` | Documentação contextual |
+| `signatureHelpProvider.js` | Assistência de parâmetros |
+| `imports.js` | Reconhecimento de importações e aliases |
+| `functionCalls.js` | Identificação de chamadas e argumentos ativos |
+| `symbols.js` | Reconhecimento de variáveis e funções personalizadas |
 
 A extensão não necessita de dependências externas de execução
 para fornecer os recursos atuais de IntelliSense.
+
+### Integração dos provedores
+
+O arquivo `extension.js` registra os provedores utilizando a API
+nativa do Visual Studio Code:
+
+- `registerCompletionItemProvider()`.
+- `registerHoverProvider()`.
+- `registerSignatureHelpProvider()`.
+
+Os provedores compartilham metadados e funções auxiliares,
+reduzindo a duplicação de código e facilitando a manutenção.
+
+A arquitetura atual não depende de um Language Server.
 
 ## Desenvolvimento e testes
 
@@ -209,12 +313,34 @@ code --install-extension /tmp/hurtip-dev.vsix --force
 
 Após a instalação, recarregue a janela do Visual Studio Code.
 
+### Validação realizada
+
+- Aprovação de 13 verificações de identificação de chamadas.
+- Validação da identificação do argumento ativo.
+- Validação de chamadas de funções aninhadas.
+- Validação de strings e arrays contendo vírgulas.
+- Validação do reconhecimento de variáveis e funções personalizadas.
+- Validação da extração dos parâmetros de funções.
+- Validação da exclusão de declarações em comentários e strings fechadas.
+- Validação da sintaxe JavaScript com `node --check`.
+- Testes manuais de Hover e autocomplete no Visual Studio Code.
+
+As verificações foram executadas localmente e ainda não constituem
+uma suíte permanente de testes da extensão.
+
 ## Limitações atuais
 
 - O catálogo de bibliotecas é estático.
 - O reconhecimento de importações utiliza expressões regulares.
 - Não existe análise semântica completa do código.
 - O autocomplete ainda não analisa todos os escopos da linguagem.
+- Parâmetros locais ainda não são sugeridos individualmente.
+- Declarações posteriores ao cursor não são sugeridas.
+- Podem ocorrer sugestões duplicadas em situações de shadowing.
+- O Hover pode apresentar documentação dentro de comentários ou strings.
+- Hover e Signature Help de funções personalizadas ainda não disponíveis.
+- As assinaturas das funções internas utilizam metadados simplificados.
+- Não existe validação semântica de tipos e argumentos.
 - A extensão não inclui o interpretador Hurtip.
 - A extensão não executa programas por conta própria.
 
