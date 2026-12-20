@@ -28,6 +28,27 @@ versionamento semântico.
 - Implementação dos recursos de assistência à escrita utilizando a API nativa
   do Visual Studio Code, sem dependências adicionais de execução.
 
+- Adição de documentação contextual ao passar o mouse sobre o código
+  (Hover Documentation).
+- Documentação contextual de palavras reservadas, funções internas e
+  funções das bibliotecas nativas.
+- Introdução do Signature Help para assistência durante chamadas de funções.
+- Destaque automático do argumento atualmente selecionado.
+- Reconhecimento de chamadas de funções aninhadas.
+- Autocomplete de variáveis declaradas pelo programador.
+- Autocomplete de funções personalizadas.
+- Preenchimento automático de argumentos de funções personalizadas.
+- Ampliação da arquitetura modular do IntelliSense.
+- Validação automatizada da identificação de chamadas e símbolos.
+
+### Exemplos
+
+- Adição do gerador de ondas senoidais em `examples/wave.hurtip`.
+- Geração de uma tabela de ondas com 4.096 amostras por ciclo.
+- Demonstração prática das funções `math.sin()` e `math.PI()`.
+- Amplitude configurável.
+- Exemplo desenvolvido inteiramente em Hurtip, sem dependências externas.
+
 ### Identidade visual
 
 - Introdução de uma identidade visual própria para o editor de código.

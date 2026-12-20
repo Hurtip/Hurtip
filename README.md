@@ -106,6 +106,11 @@ diferentes elementos da linguagem.
 - Reconhecimento de aliases de bibliotecas.
 - Assinaturas e descrições de funções nas sugestões.
 - Preenchimento de argumentos com campos editáveis.
+- Documentação contextual ao passar o mouse sobre o código (Hover).
+- Assistência de parâmetros durante chamadas de funções (Signature Help).
+- Autocomplete de variáveis declaradas pelo programador.
+- Autocomplete de funções personalizadas.
+- Preenchimento automático de argumentos de funções personalizadas.
 - 14 snippets para estruturas comuns de programação.
 - Indentação e fechamento automático de delimitadores.
 

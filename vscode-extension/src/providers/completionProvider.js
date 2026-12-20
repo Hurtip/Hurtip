@@ -2,23 +2,8 @@ const vscode = require("vscode");
 const { keywords, builtins } = require("../data/language");
 const { libraries } = require("../data/libraries");
 
-function getImportedLibraries(text) {
-    const imports = new Map();
-
-    const pattern =
-        /^\s*import\s+"([^"]+)"(?:\s+as\s+([a-zA-Z_]\w*))?/gm;
-
-    for (const match of text.matchAll(pattern)) {
-        const library = match[1];
-        const alias = match[2] || library;
-
-        if (Object.hasOwn(libraries, library)) {
-            imports.set(alias, library);
-        }
-    }
-
-    return imports;
-}
+const { getImportedLibraries } = require("../utils/imports");
+const { getDocumentSymbols } = require("../utils/symbols");
 
 function provideCompletionItems(document, position) {
     const line = document.lineAt(position.line).text;
@@ -142,6 +127,57 @@ function provideCompletionItems(document, position) {
 
         item.detail = `Hurtip library: ${libraryName}`;
         items.push(item);
+    }
+
+
+    const symbols = getDocumentSymbols(source);
+
+    for (const symbol of symbols) {
+        if (symbol.kind === "variable") {
+            const item = new vscode.CompletionItem(
+                symbol.name,
+                vscode.CompletionItemKind.Variable
+            );
+
+            item.detail = "Hurtip variable";
+            item.sortText = `0_${symbol.name}`;
+
+            items.push(item);
+        }
+
+        else if (symbol.kind === "function") {
+            const item = new vscode.CompletionItem(
+                symbol.name,
+                vscode.CompletionItemKind.Function
+            );
+
+            item.detail =
+                `${symbol.name}(${symbol.parameters.join(", ")})`;
+
+            item.documentation = new vscode.MarkdownString(
+                "User-defined Hurtip function."
+            );
+
+            const snippet = new vscode.SnippetString();
+
+            snippet.appendText(`${symbol.name}(`);
+
+            symbol.parameters.forEach((parameter, index) => {
+                if (index > 0) {
+                    snippet.appendText(", ");
+                }
+
+                snippet.appendPlaceholder(parameter, index + 1);
+            });
+
+            snippet.appendText(")");
+            snippet.appendTabstop(0);
+
+            item.insertText = snippet;
+            item.sortText = `0_${symbol.name}`;
+
+            items.push(item);
+        }
     }
 
     return items;

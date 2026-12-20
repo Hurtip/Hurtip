@@ -53,8 +53,8 @@ To enable Hurtip Origin:
 
 ## IntelliSense
 
-The extension provides native code completion to help developers write
-Hurtip programs more efficiently.
+The extension provides code completion, contextual documentation and
+function parameter assistance for Hurtip developers.
 
 - Autocomplete for 17 language keywords.
 - Autocomplete for the built-in functions `view()`, `read()` and `write()`.
@@ -89,6 +89,73 @@ Press `Ctrl + Space` to manually trigger completion suggestions.
 
 The current library catalog includes 37 mathematical functions and
 10 string functions.
+
+### Hover Documentation
+
+Hover over supported keywords, built-in functions and native library
+functions to display contextual documentation.
+
+- Documentation for 17 language keywords.
+- Documentation for 3 built-in functions.
+- Documentation for 47 native library functions.
+- Function signatures and descriptions.
+- Library alias recognition.
+
+```hurtip
+import "math" as m
+
+create result = m.pow(2, 8)
+view(result)
+```
+
+Hover over `pow` to display its documentation.
+
+### Signature Help
+
+Displays function signatures and highlights the active parameter
+while writing function arguments.
+
+- Automatic activation when typing parentheses and commas.
+- Active parameter highlighting.
+- Nested function call recognition.
+- Library alias support.
+- Handling of commas inside strings and arrays.
+
+Press `Ctrl + Shift + Space` to manually trigger parameter hints.
+
+### User-defined Symbol Completion
+
+The extension recognizes variable and function declarations
+preceding the cursor.
+
+```hurtip
+create frequency = 440
+create amplitude = 0.15
+
+function calculateWave(frequency, amplitude)
+{
+    return frequency * amplitude
+}
+
+view(calculateWave(frequency, amplitude))
+```
+
+Typing `fre` suggests `frequency`.
+
+Typing `cal` suggests `calculateWave` with editable argument
+placeholders.
+
+Use `Tab` to navigate between arguments.
+
+### Current IntelliSense Limitations
+
+- Text-based symbol recognition.
+- No complete semantic scope analysis.
+- Local function parameters are not independently suggested.
+- Declarations following the cursor are not suggested.
+- Possible duplicate suggestions in shadowing scenarios.
+- Hover and Signature Help for user-defined functions are not yet available.
+- Simplified built-in function signatures.
 
 ## Code Snippets
 

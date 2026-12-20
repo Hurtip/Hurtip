@@ -1,15 +1,39 @@
 const vscode = require("vscode");
+
 const completionProvider = require("./providers/completionProvider");
+const hoverProvider = require("./providers/hoverProvider");
+const signatureHelpProvider = require("./providers/signatureHelpProvider");
 
 function activate(context) {
-    const provider = vscode.languages.registerCompletionItemProvider(
-        { language: "hurtip" },
-        completionProvider,
-        ".",
-        '"'
-    );
+    const selector = { language: "hurtip" };
 
-    context.subscriptions.push(provider);
+    const completion =
+        vscode.languages.registerCompletionItemProvider(
+            selector,
+            completionProvider,
+            ".",
+            '"'
+        );
+
+    const hover =
+        vscode.languages.registerHoverProvider(
+            selector,
+            hoverProvider
+        );
+
+    const signatureHelp =
+        vscode.languages.registerSignatureHelpProvider(
+            selector,
+            signatureHelpProvider,
+            "(",
+            ","
+        );
+
+    context.subscriptions.push(
+        completion,
+        hover,
+        signatureHelp
+    );
 }
 
 function deactivate() {}
