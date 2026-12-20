@@ -3,6 +3,7 @@ const { keywords, builtins } = require("../data/language");
 const { libraries } = require("../data/libraries");
 
 const { getImportedLibraries } = require("../utils/imports");
+const { getDocumentSymbols } = require("../utils/symbols");
 
 function provideCompletionItems(document, position) {
     const line = document.lineAt(position.line).text;
@@ -126,6 +127,57 @@ function provideCompletionItems(document, position) {
 
         item.detail = `Hurtip library: ${libraryName}`;
         items.push(item);
+    }
+
+
+    const symbols = getDocumentSymbols(source);
+
+    for (const symbol of symbols) {
+        if (symbol.kind === "variable") {
+            const item = new vscode.CompletionItem(
+                symbol.name,
+                vscode.CompletionItemKind.Variable
+            );
+
+            item.detail = "Hurtip variable";
+            item.sortText = `0_${symbol.name}`;
+
+            items.push(item);
+        }
+
+        else if (symbol.kind === "function") {
+            const item = new vscode.CompletionItem(
+                symbol.name,
+                vscode.CompletionItemKind.Function
+            );
+
+            item.detail =
+                `${symbol.name}(${symbol.parameters.join(", ")})`;
+
+            item.documentation = new vscode.MarkdownString(
+                "User-defined Hurtip function."
+            );
+
+            const snippet = new vscode.SnippetString();
+
+            snippet.appendText(`${symbol.name}(`);
+
+            symbol.parameters.forEach((parameter, index) => {
+                if (index > 0) {
+                    snippet.appendText(", ");
+                }
+
+                snippet.appendPlaceholder(parameter, index + 1);
+            });
+
+            snippet.appendText(")");
+            snippet.appendTabstop(0);
+
+            item.insertText = snippet;
+            item.sortText = `0_${symbol.name}`;
+
+            items.push(item);
+        }
     }
 
     return items;
